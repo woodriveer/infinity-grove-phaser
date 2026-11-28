@@ -3628,7 +3628,7 @@ body.piece-dragging .piece-tooltip {
 }
 
 /* ══ Ranking (spec rankings): four tabs, the board heading, the boss chapter row and the top 10 ══ */
-.ranking-screen { display: flex; flex-direction: column; gap: 12px; }
+.ranking-screen { display: flex; flex-direction: column; gap: 12px; min-height: 560px; }
 .ranking-tabs { display: flex; gap: 8px; }
 .ranking-tab {
     flex: 1 1 0;
@@ -3687,3 +3687,4 @@ body.piece-dragging .piece-tooltip {
 .ranking-gap { height: 20px; font-weight: 700; text-align: center; color: var(--ink-600); }
 .ranking-none,
 .ranking-loading { margin: 8px 0 0; font-family: var(--font-body); font-size: 15px; font-weight: 600; text-align: center; color: var(--ink-600); }
+.hero-window:has(.ranking-screen) { min-height: 702px; }

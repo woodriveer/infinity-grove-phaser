@@ -270,6 +270,39 @@ test.describe('Rankings', () => {
         expect(size.scrollHeight).toBeLessThanOrEqual(size.clientHeight);
     });
 
+    test('the tabs keep their position across boards', async ({ page }) => {
+        const backend = await startGame(page, {
+            rankings: {
+                'boss-time:4': { entries: entries(10, (position) => position * 1000), me: null },
+                'click-power': { entries: entries(2, (position) => 100 - position), me: null }
+            }
+        });
+        const tabY = async () => (await page.getByTestId('ranking-tab-boss-time').boundingBox()).y;
+
+        await openRanking(page);
+        await expect(page.locator('.ranking-row')).toHaveCount(10);
+
+        const boss = await tabY();
+
+        await page.getByTestId('ranking-tab-click-power').click();
+        await expect(page.locator('.ranking-row')).toHaveCount(2);
+
+        const power = await tabY();
+        const release = backend.holdRankings('fortune');
+
+        await page.getByTestId('ranking-tab-fortune').click();
+        await expect(page.getByTestId('ranking-loading')).toHaveText('Carregando...');
+
+        const loading = await tabY();
+
+        release();
+        await expect(page.getByTestId('ranking-empty')).toBeVisible();
+
+        const empty = await tabY();
+
+        expect([ boss, power, loading, empty ]).toEqual([ boss, boss, boss, boss ]);
+    });
+
     test('a player without a record reads Você ainda não entrou neste ranking.', async ({ page }) => {
         await startGame(page, { rankings: { 'boss-time:4': { entries: entries(3, (position) => position * 1000), me: null } } });
 

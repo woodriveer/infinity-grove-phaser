@@ -1640,7 +1640,7 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 - [x] On the 12-line boss board `.hero-window` has `scrollHeight <= clientHeight` at 1280 x 720.
 - [x] The new e2e test passes and fails with the old `34px`.
 
-#### T23: The Ranking window changes height per board, so the tabs jump under the cursor [ ]
+#### T23: The Ranking window changes height per board, so the tabs jump under the cursor [x]
 
 **Owner**: game-dev
 **Goal**: The four tabs stay at the same screen position when the player switches board or chapter (ui-review finding #2). The window is centred and as tall as its content: the tabs are at y = 126 px on the 10-row boss board (`02-boss-board-desktop.png`), y = 264 px on the 4-row power board (`05-power-board-desktop.png`), y = 306 px while loading (`10-loading-desktop.png`) and y = 227 px on the chapter 15 board with 5 rows (`12-chapter-15-desktop.png`): a jump of up to 180 px between two clicks.
@@ -1652,8 +1652,8 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 **Requirement**: RNK-08
 **Done when**:
 
-- [ ] The Y of the tabs is identical on the boss, story, power and fortune boards, while loading and when empty.
-- [ ] The new e2e test passes.
+- [x] The Y of the tabs is identical on the boss, story, power and fortune boards, while loading and when empty.
+- [x] The new e2e test passes.
 - [ ] `ui-artist` repeats the shots and sets the verdict.
 
 ---
