@@ -3657,6 +3657,28 @@ describe('HeroUi Ranking', () => {
         expect(ctx.testid('ranking-screen')).toBeNull();
     });
 
+    it('the loading line stays while the newest tab is pending when an older answer lands', async () => {
+        const ctx = createUi({ position: CHAPTER_4 });
+        const older = deferred();
+        const newest = deferred();
+
+        await open(ctx, 'rankings');
+        ctx.rankingGateway.get.mockImplementationOnce(() => older.promise).mockImplementationOnce(() => newest.promise);
+        ctx.testid('ranking-tab-story-time').click();
+        ctx.testid('ranking-tab-fortune').click();
+        older.resolve(pageOf('story-time'));
+        await flush();
+
+        expect(ctx.testid('ranking-loading').textContent).toBe('Carregando...');
+        expect(ctx.testid('ranking-table')).toBeNull();
+
+        newest.resolve(pageOf('fortune'));
+        await flush();
+
+        expect(ctx.testid('ranking-loading')).toBeNull();
+        expect(ctx.testid('ranking-name').textContent).toBe('Tesouro do Bosque');
+    });
+
     it('reopening shows the board and chapter shown last', async () => {
         const ctx = createUi({ position: CHAPTER_4 });
 

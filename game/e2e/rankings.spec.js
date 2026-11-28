@@ -349,6 +349,32 @@ test.describe('Rankings', () => {
         await expect(page.getByText('late')).toHaveCount(0);
     });
 
+    test('Carregando... stays while the newest tab is pending when an older answer lands', async ({ page }) => {
+        const backend = await startGame(page, {
+            rankings: { 'story-time': { entries: [ { position: 1, username: 'late', value: 1365000 } ], me: null } }
+        });
+
+        await openRanking(page);
+
+        const releaseStory = backend.holdRankings('story-time');
+        const releaseFortune = backend.holdRankings('fortune');
+
+        await page.getByTestId('ranking-tab-story-time').click();
+        await page.getByTestId('ranking-tab-fortune').click();
+        await expect.poll(() => backend.rankingCalls().filter((call) => call.method === 'GET' && call.path !== '/rankings/boss-time').length).toBe(2);
+
+        releaseStory();
+        await page.waitForTimeout(300);
+
+        await expect(page.getByTestId('ranking-loading')).toHaveText('Carregando...');
+        await expect(page.locator('.ranking-row')).toHaveCount(0);
+
+        releaseFortune();
+
+        await expect(page.getByTestId('ranking-loading')).toHaveCount(0);
+        await expect(page.getByTestId('ranking-name')).toHaveText(FORTUNE.name);
+    });
+
     test('reopening the screen shows the board shown last', async ({ page }) => {
         const backend = await startGame(page);
 
