@@ -135,4 +135,13 @@ class RankingsMigrationIT : IntegrationTestBase() {
     private companion object {
         const val BACKFILL_SCHEMA = "rankings_backfill"
     }
+
+    @Test
+    fun `the power table refuses a negative power`() {
+        users("ana")
+
+        assertFailsWith<DataIntegrityViolationException> {
+            jdbc.update("insert into player_click_power (username, best_power, achieved_at) values ('ana', -1.5, 1)")
+        }
+    }
 }

@@ -8,11 +8,14 @@ import io.restassured.response.ValidatableResponse
 import org.hamcrest.Matchers.contains
 import org.hamcrest.Matchers.equalTo
 import org.hamcrest.Matchers.greaterThanOrEqualTo
+import org.hamcrest.Matchers.hasItem
 import org.hamcrest.Matchers.lessThan
+import org.hamcrest.Matchers.not
 import org.hamcrest.Matchers.nullValue
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.jdbc.core.JdbcTemplate
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class RankingControllerIT : IntegrationTestBase() {
@@ -227,5 +230,30 @@ class RankingControllerIT : IntegrationTestBase() {
         get("/rankings/click-power", caller = "yan")
             .statusCode(200)
             .body("entries.username", contains("yan"))
+    }
+
+    @Test
+    fun `the caller 12th is not among the entries`() {
+        twelveInChapterThree()
+
+        get("/rankings/boss-time?chapter=3", caller = "p12")
+            .statusCode(200)
+            .body("entries.username", not(hasItem("p12")))
+    }
+
+    @Test
+    fun `a player without a cards row gets a null value and stores nothing`() {
+        users("ghost")
+
+        val body =
+            authenticated("ghost")
+                .post("/rankings/click-power")
+                .then()
+                .statusCode(200)
+                .extract()
+                .asString()
+
+        assertTrue(body.contains("\"value\":null") && body.contains("\"best\":null"), body)
+        assertEquals(0, jdbc.queryForObject("select count(*) from player_click_power", Int::class.java))
     }
 }

@@ -154,4 +154,14 @@ class RankingRepositoryIT : IntegrationTestBase() {
 
         assertEquals(listOf("bob", "ana"), rankings.top(RankingBoard.STORY_TIME, null, 10).map { it.username })
     }
+
+    @Test
+    fun `me follows the tie order of the board`() {
+        users("ana", "cid", "Bob")
+        rankings.improveBossTime("ana", 3, 5_000, 20)
+        rankings.improveBossTime("cid", 3, 5_000, 10)
+        rankings.improveBossTime("Bob", 3, 5_000, 20)
+
+        assertEquals(listOf(3, 1, 2), listOf("ana", "cid", "Bob").map { rankings.me(RankingBoard.BOSS_TIME, 3, it)!!.position })
+    }
 }

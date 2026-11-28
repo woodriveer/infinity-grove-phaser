@@ -8,6 +8,7 @@ import br.com.woodriver.infinity_grove_ws.InMemoryResetRepository
 import br.com.woodriver.infinity_grove_ws.InMemoryTalentRepository
 import br.com.woodriver.infinity_grove_ws.InMemoryTeamRepository
 import br.com.woodriver.infinity_grove_ws.InMemoryUserRepository
+import br.com.woodriver.infinity_grove_ws.LogCapture
 import br.com.woodriver.infinity_grove_ws.MutableClock
 import br.com.woodriver.infinity_grove_ws.domain.ChapterDefinition
 import br.com.woodriver.infinity_grove_ws.domain.CopyKey
@@ -295,5 +296,41 @@ class RecordKeeperTest {
 
         assertEquals(41.55, power!!, 1e-9)
         assertEquals(41.55, rankings.powers["ana"]!!.first, 1e-9)
+    }
+
+    @Test
+    fun `a refused boss time is logged as a warning and a kept one is not`() {
+        LogCapture(RecordKeeper::class.java).use { logs ->
+            fight(3, 0, 999)
+
+            assertEquals(listOf("Boss time refused as implausible username=ana chapter=3 ms=999"), logs.warns)
+
+            fight(3, 5_000, 6_000)
+
+            assertEquals(1, logs.warns.size)
+        }
+    }
+
+    @Test
+    fun `a refused story time is logged as a warning with the floor`() {
+        resets.save("ana", 1)
+        clock.millis = 0
+        keeper.onReset("ana")
+
+        LogCapture(RecordKeeper::class.java).use { logs ->
+            fight(15, 1_360_000, 1_364_999)
+
+            assertEquals(listOf("Story time refused as implausible username=ana ms=1364999 floorMs=1365000"), logs.warns)
+        }
+    }
+
+    @Test
+    fun `a chapter boss win records the click power`() {
+        equipment.save(weapon(5))
+        clock.millis = 5_000
+
+        bossWin(3)
+
+        assertEquals(6.0, rankings.powers["ana"]?.first)
     }
 }
