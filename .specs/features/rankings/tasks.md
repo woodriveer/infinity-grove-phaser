@@ -1558,7 +1558,7 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 
 ---
 
-#### T20: Author check of the rankings [ ]
+#### T20: Author check of the rankings [x]
 
 **Owner**: test-engineer
 **Goal**: Every AC and Edge Case of the spec maps to an exact assertion, the riskiest code kills its mutants, and the whole CI run of the branch is green (the feature's test gate).
@@ -1580,7 +1580,7 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 **Gate**: `node scripts/ci-wait.mjs ci/rankings` exits 0
 **Done when**:
 
-- [ ] Every AC and Edge Case maps to a test; every mutant is killed or a fix task is listed; the CI run of the branch head is green.
+- [x] Every AC and Edge Case maps to a test; every mutant is killed or a fix task is listed; the CI run of the branch head is green.
 
 **Commit**: `test: author check of the rankings`
 
@@ -1701,3 +1701,150 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 | T19 | e2e re-pins | e2e | e2e | ✅ OK |
 | T20 | none (runs suites) | - | e2e + unit + integration | ✅ OK |
 | T21 | UI review artifact | none | none | ✅ OK |
+
+---
+
+## Author check
+
+Run on 2026-11-28 by `test-engineer` (T20). Paths: `B` = `backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/`, `G` = `game/src/`, `E` = `game/e2e/rankings.spec.js`. Every row cites the test and the exact value the spec states.
+
+### AC to assertion table
+
+| AC | Spec value | Backend unit / IT (`file:line`) | Game unit (`file:line`) | e2e (`E:line`) |
+| --- | --- | --- | --- | --- |
+| Boss 1 | last miniboss of chapter 3 at 10 000, boss at 22 345 -> 12 345 | `B service/RecordKeeperTest.kt:91` (`assertEquals(12_345L, bossMs(3))`); `B domain/RankingsTest.kt:42` (`bossTime(22_345)` = 12 345); `B adapter/web/RankingControllerIT.kt:181` (real flow: value >= 1100 and < 10 000) | n/a | n/a (the fake backend answers the stored value) |
+| Boss 2 | 12 345 then 15 000 keeps 12 345 | `B service/RecordKeeperTest.kt:99`; `B adapter/repository/RankingRepositoryIT.kt:69` (`assertFalse` for 15 000 and for the equal 12 345, the stored `achieved_at` stays 1) | n/a | n/a |
+| Boss 3 | 12 345 then 9 000 stores 9 000 | `B service/RecordKeeperTest.kt:99` (`assertEquals(9_000L, bossMs(3))`); `B adapter/repository/RankingRepositoryIT.kt:59` | n/a | n/a |
+| Boss 4 | 999 ms refused with a warning, 1 000 ms kept | `B service/RecordKeeperTest.kt:110` (`assertNull(bossMs(3))`, then 1 000); `B service/RecordKeeperTest.kt:306` (warn line `Boss time refused as implausible username=ana chapter=3 ms=999`, added by T20); `B domain/RankingsTest.kt:97` (floor 1 000) | n/a | n/a |
+| Boss 5 | clock 0, `GET /progress` at 50 000, win at 62 000 -> 12 000 | `B service/RecordKeeperTest.kt:119` (`12_000L`); `B service/ProgressServiceTest.kt:604` (the load is reported as `loaded:3:CHAPTER_BOSS`); `B domain/RankingsTest.kt:69` | n/a | n/a |
+| Boss 6 | clock 0, farm win at 30 000, win at 41 500 -> 11 500 | `B service/RecordKeeperTest.kt:131` (`11_500L`); `B service/FarmServiceTest.kt:637` (the farm win is reported with the campaign position); `B domain/RankingsTest.kt:84` | n/a | n/a |
+| Boss 7 | a failed boss stops the clock, the next win is timed from the next start | `B service/RecordKeeperTest.kt:143` (`assertNull(bossReachedAt)`, then `10_000L`); `B domain/RankingsTest.kt:52` | n/a | n/a |
+| Boss 8 | win with the clock stopped stores nothing | `B service/RecordKeeperTest.kt:156` (`assertTrue(rankings.bossTimes.isEmpty())`); `B domain/RankingsTest.kt:64` | n/a | n/a |
+| Boss 9 | a reset stops the clock and keeps every boss time | `B service/RecordKeeperTest.kt:164` (`RunClock("ana", 1_000_000, null)`, boss time 12 345 kept); `B service/AccountResetServiceTest.kt:273` | n/a | n/a |
+| Boss 10 | a refused report (409) moves no clock and no record | `B service/ProgressServiceTest.kt:638`; `B service/FarmServiceTest.kt:659`; `B service/AccountResetServiceTest.kt:282` (`records.events.isEmpty()`) | n/a | n/a |
+| Story 1 | registered at 0, never reset, wins chapter 15 at 7 200 000 -> 7 200 000 | `B service/RecordKeeperTest.kt:177` (`7_200_000L`); `B domain/RankingsTest.kt:112` | n/a | n/a |
+| Story 2 | reset at 1 000 000, win at 4 600 000 -> 3 600 000 | `B service/RecordKeeperTest.kt:185` (`3_600_000L`) | n/a | n/a |
+| Story 3 | 1 364 999 refused with a warning, 1 365 000 stored | `B service/RecordKeeperTest.kt:196` (`assertNull`, then `1_365_000L`); `B service/RecordKeeperTest.kt:323` (warn line `Story time refused as implausible username=ana ms=1364999 floorMs=1365000`, added by T20) | n/a | n/a |
+| Story 4 | a player with a `player_resets` row and no run start stores nothing | `B service/RecordKeeperTest.kt:211` (`assertNull(storyTimes["ana"])`) | n/a | n/a |
+| Story 5 | 3 600 000 vs 4 000 000 keeps, 3 000 000 replaces | `B service/RecordKeeperTest.kt:220` (`3_600_000L`, `3_600_000L`, `3_000_000L`); `B adapter/repository/RankingRepositoryIT.kt:81` | n/a | n/a |
+| Story 6 | floor 1 365 000 from the stored chapters | `B domain/RankingsTest.kt:103` (`1_365_000L`) | n/a | n/a |
+| Power 1 | C1 to C6 = 1, 16.5, 41, 33, 131.75, 241 (1e-9) | `B domain/ClickPowerTest.kt:52` (fixture, `assertEquals(expected, power, 1e-9, name)`); `:71` (refine: 7.63); `:113` (Seraphine only while active) | n/a | n/a |
+| Power 2 | the game computes the same six values from the same file | n/a | `G domain/combat/clickPowerParity.test.js:30` (`expected` `[1, 16.5, 41, 33, 131.75, 241]`) and `:34` (`toBeCloseTo(c.expected, 9)` per case) | n/a |
+| Power 3 | a `CLEARED` miniboss or chapter boss records the power | `B service/RecordKeeperTest.kt:247` (miniboss, `6.0`); `B service/RecordKeeperTest.kt:328` (chapter boss, `6.0`, added by T20); `B service/ProgressServiceTest.kt:615` (an accepted outcome reaches the records) | n/a | n/a |
+| Power 4 | a farm `CLEARED` records the power | `B service/RecordKeeperTest.kt:258` (`6.0`); `B adapter/web/RankingControllerIT.kt:215` (real farm win lists `yan`) | n/a | n/a |
+| Power 5 | a `CLEARED` phase does not compute it | `B service/RecordKeeperTest.kt:247` (`assertTrue(rankings.powers.isEmpty())` after the phase win) | n/a | n/a |
+| Power 6 | `POST /rankings/click-power` answers `{ value, best }` and stores when bigger | `B service/RankingServiceTest.kt:98` (`ClickPowerResult(6.0, 6.0)`); `B adapter/web/RankingControllerIT.kt:197` (`"value":1.0`, `"best":1.0`, then on the board) | n/a | `E:57` (POST then GET, in that order) |
+| Power 7 | best 41, current 33 -> `{ 33, 41 }`, 41 kept | `B service/RankingServiceTest.kt:106` (`ClickPowerResult(33.0, 41.0)`); `B service/RecordKeeperTest.kt:267` (`41.0` kept) | n/a | n/a |
+| Power 8 | no cards row -> `{ null, best or null }`, nothing stored | `B service/RankingServiceTest.kt:129` (`ClickPowerResult(null, null)`, `(null, 41.0)`); `B service/RecordKeeperTest.kt:277`; `B adapter/web/RankingControllerIT.kt:245` (JSON `"value":null`, `"best":null`, 0 rows; added by T20) | n/a | n/a |
+| Fortune 1 | copper 0 -> 500, peak 500 | `B adapter/repository/RankingsMigrationIT.kt:37` (`assertEquals(500L, peak())`) | n/a | n/a |
+| Fortune 2 | 500 -> 200, peak stays 500 | `B adapter/repository/RankingsMigrationIT.kt:37` (same test, after the fall) ; `:48` (equal copper keeps `achieved_at`) | n/a | n/a |
+| Fortune 3 | insert with 700 -> peak 700 | `B adapter/repository/RankingsMigrationIT.kt:28` (`700L`) | n/a | n/a |
+| Fortune 4 | migration over a wallet with 1 234 -> peak 1 234 | `B adapter/repository/RankingsMigrationIT.kt:108` (`1234L`) | n/a | n/a |
+| Fortune 5 | an `update wallets set copper = ...` of the previous backend keeps the peak | `B adapter/repository/RankingsMigrationIT.kt:37` (plain SQL update) | n/a | n/a |
+| API 1 | `GET /rankings/boss-time?chapter=3` shape, at most 10 entries ascending | `B adapter/web/RankingControllerIT.kt:87` (`board`, `chapter` 3, `entries.size()` 10, `entries[0]` `{1, p01, 1000}`, `me` null); `B adapter/repository/RankingRepositoryIT.kt:97` | n/a | n/a |
+| API 2 | the other three boards answer `"chapter": null`, story ascending, power and fortune descending | `B adapter/web/RankingControllerIT.kt:113` (`chapter` null, `contains(1_365_000, 3_600_000)`), `:126` (41.0 before 16.5), `:137` (`contains("cid", "ana")`) | n/a | n/a |
+| API 3 | tie -> earlier `achieved_at`, then smaller username | `B adapter/repository/RankingRepositoryIT.kt:110` (`cid`, `Bob`, `ana`); `:159` (`me` follows the tie, added by T20); `B adapter/web/RankingControllerIT.kt:148` | n/a | n/a |
+| API 4 | 27th/12th -> `me` and entries without the caller | `B adapter/web/RankingControllerIT.kt:102` (`me.position` 12, `p12`, 12 000); `:236` (`not(hasItem("p12"))`, added by T20); `B service/RankingServiceTest.kt:69` | `G domain/rankings/rankings.test.js:97` (position 11 pinned with `11º`); `G adapters/phaser/views/rankingView.test.js:175` (position 27, `27º`) | `E:241` |
+| API 5 | no record -> `me` null | `B adapter/web/RankingControllerIT.kt:87` (`me` nullValue); `B service/RankingServiceTest.kt:85`; `B adapter/repository/RankingRepositoryIT.kt:141` | `G domain/rankings/rankings.test.js:111` | `E:258` |
+| API 6 | `value` an integer except click-power | `B adapter/web/RankingControllerIT.kt:87` (`equalTo(1000)`), `:113`, `:137` (Integer matchers); `:126` (raw text `"value":41.0`) | n/a | n/a |
+| API 7 | fortune leaves out a peak of 0 | `B adapter/web/RankingControllerIT.kt:137` (`bob` with 0 absent); `B adapter/repository/RankingRepositoryIT.kt:120` and `:141` | n/a | n/a |
+| API 8 | unknown board -> 404 `RANKING_NOT_FOUND` | `B adapter/web/RankingControllerIT.kt:159`; `B domain/RankingsTest.kt:119` | n/a | `E:394` (the fake answers 404; the game shows the error line) |
+| API 9 | no chapter, 16, `abc` -> 400 `INVALID_RANKING_REQUEST` | `B adapter/web/RankingControllerIT.kt:166` (three paths); `B service/RankingServiceTest.kt:92`; `B domain/RankingsTest.kt:130` | n/a | n/a |
+| API 10 | no token -> 401 | `B adapter/web/RankingControllerIT.kt:175` (GET and POST) | n/a | n/a |
+| Storage 1 | V21 only creates and backfills | `B adapter/repository/RankingsMigrationSqlTest.kt:19` (5 tables, 4 indexes, 1 function, 1 trigger, 1 backfill) and `:28` (no alter, truncate, delete, update; only its own `drop trigger`; added by T20) | n/a | n/a |
+| Storage 2 | the V20 release starts on the V21 schema | `B adapter/repository/PreviousBackendCompatibilityIT.kt:239` | n/a | n/a |
+| Storage 3 | deleting a user deletes its rows in the five tables | `B adapter/repository/RankingsMigrationIT.kt:60` (`assertEquals(0, count(it), it)` for the five tables) | n/a | n/a |
+| Storage 4 | refuses chapter outside 1 to 15, negative time, non-positive power | `B adapter/repository/RankingsMigrationIT.kt:76` (0 and 16), `:87` (-1 in both time tables), `:99` (0), `:140` (-1.5, added by T20) | n/a | n/a |
+| Screen 1 | seven rail buttons in order, `hud-rankings` | n/a | `G adapters/phaser/HeroUi.test.js:101` (seven buttons) | `E:49` (`toEqual` the seven ids, text `Ranking`); re-pinned rail in `heroTeam`, `heroBagCards`, `equipment`, `uiPolishHud`, `uiRedesign` (T19) |
+| Screen 2 | click -> POST then GET, panel `Ranking` | n/a | `G adapters/phaser/HeroUi.test.js:3552`; `G application/rankings/rankingBoard.test.js:33` (call order) | `E:57` (`[POST click-power, GET boss-time chapter 4]`, `.hero-title` `Ranking`) |
+| Screen 3 | boss board of the campaign chapter, 15 when completed | n/a | `G application/rankings/rankingBoard.test.js:44`; `G adapters/phaser/HeroUi.test.js:3564` | `E:57`, `E:74` (GET chapter 15) |
+| Screen 4 | four tabs in order, selected `aria-pressed`, heading, subtitle | n/a | `G adapters/phaser/views/rankingView.test.js:28`, `:51`; `G domain/rankings/rankings.test.js:12` (names and subtitles) | `E:83` (the four names in order, subtitles of the three other boards) and `E:57` (boss subtitle) |
+| Screen 5 | another tab loads that board | n/a | `G application/rankings/rankingBoard.test.js:71`; `G adapters/phaser/HeroUi.test.js:3572` | `E:83` (`lastGet` path per tab, `chapter` null) |
+| Screen 6 | chapter row, chips 1 to 15, pressed, current, click loads | n/a | `G adapters/phaser/views/rankingView.test.js:62`, `:76`, `:88`; `G adapters/phaser/HeroUi.test.js:3590` | `E:101` (15 chips, GET chapter 7, chip 4 `is-current`, `title` `Capítulo atual`) |
+| Screen 7 | reopening shows the board shown last | n/a | `G application/rankings/rankingBoard.test.js:53`; `G adapters/phaser/HeroUi.test.js:3682` | `E:378` |
+| Screen 8 | late answers are ignored | n/a | `G application/rankings/rankingBoard.test.js:94`, `:111`; `G adapters/phaser/HeroUi.test.js:3630`, `:3645` | `E:328` |
+| Rows 1 | `<n>º`, nick, value formats, headers | n/a | `G domain/rankings/rankings.test.js:43` (1 000 -> `00:01.0`, 12 345 -> `00:12.3`, 61 050, 359 999 -> `05:59.9`, 3 600 000 -> `01:00:00.0`), `:51` (22:45, 59:59, 01:00:00, 02:03:04, 100:00:00), `:58` (1, 16.5, 131.8, 12.5K, 1.2M), `:65` (123/45/67, 12.3K/67/89, 0/0/5); `G adapters/phaser/views/rankingView.test.js:124`, `:133` | `E:117`, `E:138`, `E:151`, `E:164` (rows and headers) |
+| Rows 2 | gold, silver, copper discs | n/a | `G domain/rankings/rankings.test.js:72` (`medal` `[gold, silver, copper, null]`); `G adapters/phaser/views/rankingView.test.js:145` | `E:183` |
+| Rows 3 | own row `is-me` + `Você`, nothing added | n/a | `G domain/rankings/rankings.test.js:80`; `G adapters/phaser/views/rankingView.test.js:159` | `E:194`, `E:210` |
+| Rows 4 | `⋯` then the own row | n/a | `G domain/rankings/rankings.test.js:97`; `G adapters/phaser/views/rankingView.test.js:175` | `E:222` (`⋯`, `11º`, `Você`, order of the list), `E:241` (`27º`, coins 0, 0, 5) |
+| Rows 5 | `Você ainda não entrou neste ranking.` | n/a | `G domain/rankings/rankings.test.js:111`, `:135`; `G adapters/phaser/views/rankingView.test.js:198` | `E:258` |
+| Rows 6 | `Ninguém entrou neste ranking ainda.`, no headers | n/a | `G domain/rankings/rankings.test.js:120`; `G adapters/phaser/views/rankingView.test.js:116` | `E:269` |
+| Rows 7 | text-only name, 360 px ellipsis, `title` | n/a | `G adapters/phaser/views/rankingView.test.js:217` | `E:279` (`<b>x</b>`, `title` 255 characters, `text-overflow: ellipsis`, `max-width: 360px`, `white-space: nowrap`, `overflow: hidden`, same row height) |
+| Loading 1 | `Carregando...` in place of the rows, tabs clickable, also while the newest load waits after an older answer | n/a | `G adapters/phaser/views/rankingView.test.js:98`; `G adapters/phaser/HeroUi.test.js:3572`, `:3660` (`Carregando...` stays, then the board; added by T20) | `E:306`, `E:352` (added by T20) |
+| Loading 2 | failed or 404 -> `Não foi possível carregar.`, no rows | n/a | `G application/rankings/rankingBoard.test.js:126`; `G adapters/phaser/HeroUi.test.js:3601`, `:3611` | `E:394` |
+| Loading 3 | a failed POST still shows the board | n/a | `G application/rankings/rankingBoard.test.js:63` | `E:405` |
+| Loading 4 | a success after a failure hides the line | n/a | `G adapters/phaser/HeroUi.test.js:3611` | `E:417` |
+
+### Edge Cases
+
+| Edge Case | Spec value | Test (`file:line`) |
+| --- | --- | --- |
+| Caller exactly 10th | row highlighted in the list, no `⋯` | `G domain/rankings/rankings.test.js:89` (`rows[9].me` true, `pinned` null); `E:210` (`is-me`, no `ranking-gap`, 10 rows) |
+| Caller 11th | 10 rows, `⋯`, the `11º` row | `G domain/rankings/rankings.test.js:97`; `E:222` (list order: tenth row, `ranking-gap`, `ranking-row-11` with `11º`, `Você`, `00:11.0`) |
+| 3 entries | 3 rows | `E:258` (`.ranking-row` count 3) |
+| Same boss time | the one stored first ranks higher | `B adapter/repository/RankingRepositoryIT.kt:110`; `B adapter/web/RankingControllerIT.kt:148` (`bob`, `ana`) |
+| Complete, reset, complete faster | the faster time | `B service/RecordKeeperTest.kt:220` (`3_600_000L` kept, then `3_000_000L`) |
+| Reload at the chapter boss | counted from the reload | `B service/RecordKeeperTest.kt:119` (`12_000L`); `B service/ProgressServiceTest.kt:604` |
+| Farm at the boss and back | counted from the last farm win | `B service/RecordKeeperTest.kt:131` (`11_500L`) |
+| Boss reached on the previous backend | no boss time (clock null) | `B service/RecordKeeperTest.kt:156` |
+| Power 41, reset drops to 33 | the board keeps 41 | `B service/RecordKeeperTest.kt:267` (`41.0`); `B service/RankingServiceTest.kt:106` (`ClickPowerResult(33.0, 41.0)`) |
+| Spends 300 of 500 copper | the board keeps 500 | `B adapter/repository/RankingsMigrationIT.kt:37` |
+| 0 copper, never earned | not on the fortune board | `B adapter/web/RankingControllerIT.kt:137`; `B adapter/repository/RankingRepositoryIT.kt:141` |
+| `story-time?chapter=3` | `"chapter": null` | `B adapter/web/RankingControllerIT.kt:113`; `B service/RankingServiceTest.kt:80` |
+| `chapter=16` or `abc` | 400 `INVALID_RANKING_REQUEST` | `B adapter/web/RankingControllerIT.kt:166` |
+| User deleted | gone from every board | `B adapter/repository/RankingsMigrationIT.kt:60` (0 rows in the five tables) |
+| 255-character username | one line | `E:279` (`scrollWidth > clientWidth`, `title` of 255 characters, row height equal to the first row) |
+
+### Gaps closed by T20 (tests only)
+
+Boss AC 4 and Story AC 3 did not assert the warning; Power AC 3 had no test for the chapter boss win; the `me` position inside a tie, the caller left out of the entries (API AC 4), the JSON `null` of a player without cards (Power AC 8), the negative power (Storage AC 4) and the expand-only rule (Storage AC 1) had no assertion; mutant M19 showed that nothing pinned `Carregando...` staying while the newest tab waits after an older answer (Loading AC 1). Tests added: backend 9 (`RecordKeeperTest` 3, `RankingRepositoryIT` 1, `RankingControllerIT` 2, `RankingsMigrationIT` 1, the new class `RankingsMigrationSqlTest` 2), game unit 1 (`HeroUi.test.js:3660`), e2e 1 (`E:352`).
+
+### Mutants (`node scripts/sensor.mjs`, scratch files `mutants.json` and `mutants2.json`, not committed)
+
+M1 to M18 and the four controls ran in CI (workflow_dispatch run 46166287900 on `af41c52e`, `suites=false`); M19 to M21 are single Vitest files and ran locally.
+
+| Mutant | Fault | Command | Result |
+| --- | --- | --- | --- |
+| M1 | `RunClock.afterOutcome` without the `CHAPTER_BOSS` stop branch (`Rankings.kt`) | `RecordKeeperTest` | killed |
+| M2 | `BOSS_FLOOR_MS = 0` (`Rankings.kt`) | `RecordKeeperTest` | killed |
+| M3 | `storyFloorMs` without the `+ 1` of the chapter boss (`Rankings.kt`) | `RankingsTest` | killed |
+| M4 | `runStart` with `resets >= 0` (`Rankings.kt`) | `RecordKeeperTest` | killed |
+| M5 | Seraphine boosts while the team is inactive, C4 (`ClickPower.kt`) | `ClickPowerTest` | killed |
+| M6 | `STAR_CLICK_PCT[3] = 30`, C2 (`ClickPower.kt`) | `ClickPowerTest` | killed |
+| M7 | `improveBossTime` with `excluded.best_ms >` (`RankingRepository.kt`) | `RankingRepositoryIT` | killed |
+| M8 | `top` ordering `achieved_at desc` (`RankingRepository.kt`) | `RankingRepositoryIT` | killed |
+| M9 | `RankingPageResponse.from` without `toLong()` (`RankingController.kt`) | `RankingControllerIT` | killed |
+| M10 | `formatDuration` with `Math.round` for the tenths (`rankings.js`) | `rankings.test.js` | killed |
+| M11 | `rankingRows` pins the own row even when listed (`rankings.js`) | `rankings.test.js` | killed |
+| M12 | `rankingBoard.open` without `recordClickPower` (`rankingBoard.js`) | `rankingBoard.test.js` | killed |
+| M13 | `HeroUi.selectRanking` without the `view !== this.view` check (`HeroUi.js`) | `HeroUi.test.js` | **survived, equivalent** (note 1) |
+| M14 | `ProgressService.get` without `onProgressLoaded` (`ProgressService.kt`) | `ProgressServiceTest` | killed |
+| M15 | `record_peak_copper` with `>=` (`V21__rankings.sql`) | `RankingsMigrationIT` | killed |
+| M16 | `RecordKeeper.onOutcome` computes the power on a phase win (`RecordKeeper.kt`) | `RecordKeeperTest` | killed |
+| M17 | spec CSS: `.ranking-player-name` `max-width` 360 px -> 400 px (`style.css`) | `rankings.spec.js` `-g ellipsis` | killed |
+| M18 | spec CSS: `.ranking-player-name` `text-overflow` ellipsis -> clip (`style.css`) | `rankings.spec.js` `-g ellipsis` | killed |
+| M19 | `HeroUi.selectRanking` without the `!fresh` check (`HeroUi.js`) | `HeroUi.test.js` | survived the first time, killed after `HeroUi.test.js:3660` and `E:352` |
+| M20 | `rankingBoard.load` does not bump the generation (`rankingBoard.js`) | `rankingBoard.test.js` | killed |
+| M21 | `rankingRows` `none` without `entries.length > 0` (`rankings.js`) | `rankings.test.js` | killed |
+| C1 to C4 | controls: a comment changed in `Rankings.kt`, `RankingRepository.kt` (the IT runs), `rankings.js` and `style.css` (Playwright runs) | the same commands | survived, as a control must (the commands run and pass in the mutants job, so each kill above is a test failure, not a missing command) |
+
+21 mutants, 20 killed, 1 equivalent survivor (M13), 0 invalid, isolation ok; 4 controls survived.
+
+### CI
+
+| Run | Commit | What | Result |
+| --- | --- | --- | --- |
+| 46164917788 | `af41c52e` | push run | success (every job) |
+| 46166287900 | `af41c52e` | mutants M1 to M18 and controls | M13 survived, the rest as the table says |
+| 46167429784 | `dac72385` | push run of the head of the tests | success: backend 1496 passed / 0 failed (JaCoCo lines 98.61 %, branches 93.91 %); game unit 2796 / 0 (lines 98.74 %, branches 95.24 %); e2e 912 / 0 in 12 shards (lines 93.63 %, branches 77.55 %); deploy-scripts 306 / 0 (lines 98.47 %) |
+
+The known red run 46161232303 on `fffcbbf2` (7 e2e failures counting the rail buttons) is closed by T19: every one of the 7 is re-pinned (4 listed in T19, 3 added by the orchestrator's rule: `uiPolishHud` 1 and `uiRedesign` 2).
+
+### Notes and fix tasks
+
+1. M13 is an equivalent mutant: `this.view` changes only in `show()` (`HeroUi.js:210`) and `close()` (`:308`), and both call `dropRankingLoad()` (`:213`, `:310`) which calls `rankings.cancel()` while the screen is `rankings`, so a load that ends after the view changed already answers `false` and `!fresh` returns first. The guard in `selectRanking` (and the same one in its `catch`) is dead code that no test can observe. No test gap. Optional cleanup for `game-dev`: drop the two `view` checks of `selectRanking`, or keep them as defence; either way nothing to test.
+2. T17 deviation: the fixture is imported as JSON (`import CASES from '...click-power-cases.json'`) because `architecture.test.js` allows a domain test to import only `vitest`; written with `node:fs` as the task said, the first run failed that test. Recorded in T17's contract.
+3. T19 re-pinned 7 tests, not 4: `uiPolishHud.spec.js` (1) and `uiRedesign.spec.js` (2, the second of them the rail geometry `y 164..576` -> `131..609`) were added by the orchestrator's rule (consequence of AD-037).
+4. T20 has three commits instead of one: the two test commits that had to be pushed before the mutants could run (`af41c52e`, `dac72385`) and this record.
+5. For `ui-artist` (T21): spec Q10 says 10 rows fit the 708 px window with no scroll; with the pinned own row the list has 12 lines. No e2e asserts the window height because the spec gives no AC for it; check it in the shots.
+6. Fix tasks for production code: none.
