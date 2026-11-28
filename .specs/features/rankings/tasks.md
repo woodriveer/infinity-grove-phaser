@@ -1626,7 +1626,7 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 
 ### Phase 6: UI review findings (game-dev)
 
-#### T22: The pinned own row makes the Ranking window scroll [ ]
+#### T22: The pinned own row makes the Ranking window scroll [x]
 
 **Owner**: game-dev
 **Goal**: With the player outside the top 10 (10 rows + gap + pinned row = 12 lines) the whole content fits the 708 px `.hero-window` with no scroll and no clipped bottom padding (spec Q10; ui-review finding #1). Measured on `03-boss-pinned-desktop.png`: `.hero-window` scrollHeight 722 px against clientHeight 702 px, so the window scrolls 20 px and the 28 px bottom padding is cut under the pinned row.
@@ -1637,8 +1637,8 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 **Requirement**: RNK-08
 **Done when**:
 
-- [ ] On the 12-line boss board `.hero-window` has `scrollHeight <= clientHeight` at 1280 x 720.
-- [ ] The new e2e test passes and fails with the old `34px`.
+- [x] On the 12-line boss board `.hero-window` has `scrollHeight <= clientHeight` at 1280 x 720.
+- [x] The new e2e test passes and fails with the old `34px`.
 
 #### T23: The Ranking window changes height per board, so the tabs jump under the cursor [ ]
 
