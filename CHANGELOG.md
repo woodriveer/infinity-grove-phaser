@@ -3,6 +3,21 @@
 Todas as mudanças notáveis do Infinity Grove ficam neste arquivo.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.18.0] - 2026-11-28
+
+Rankings (`rankings`): o jogo passa a ter quatro rankings dentro da tela, medidos pelo servidor.
+
+### Adicionado
+
+- Sétimo botão da barra do HUD, Ranking, que abre a tela dos rankings com quatro abas: Caçada Relâmpago (menor tempo para vencer o chefe de cada capítulo, com seletor de capítulo de 1 a 15), Travessia do Bosque (menor tempo para terminar a história), Fúria da Aliança (maior Dano de clique somado ao da Equipe) e Tesouro do Bosque (mais dinheiro já guardado).
+- Cada aba mostra o top 10 com posição, nome e valor, e a sua própria posição: destacada com Você dentro do top 10, ou fixada abaixo das linhas quando você está fora dele. Os três primeiros ganham discos de ouro, prata e cobre.
+- Todos os valores são medidos ou calculados pelo servidor a partir do que ele já sabe do jogo; o navegador nunca envia um valor de ranking, e tempos impossíveis (chefe abaixo de 1 s, história abaixo de 22:45) são recusados.
+- A tela mostra Carregando... enquanto uma aba abre e uma linha de erro quando o ranking não pode ser lido.
+
+### Alterado
+
+- Os nomes de usuário agora aparecem para todos os jogadores nos rankings.
+
 ## [0.17.1] - 2026-11-28
 
 Patch: ícones dos talentos (`talent-icon-fit`) e revisão 4 das cenas da história.

@@ -1588,7 +1588,7 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 
 ### Phase 5: UI review
 
-#### T21: UI review of the Ranking screen [ ]
+#### T21: UI review of the Ranking screen [x]
 
 **Owner**: ui-artist
 **Goal**: The seventh rail button fits, the four tabs, the heading and the rows read clearly in the Grove theme, the own row stands out and the window needs no scroll bar (RNK-08; spec § Player-Facing Texts, § Value Formats, Rows AC 1 to 7).

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rankings</title>
+<style>
+:root { --bg:#faf7f2; --surface:#fff; --text:#2b2622; --muted:#6f655c; --line:#e4dcd1; --ok:#2f7a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1a17; --surface:#27231f; --text:#efe8df; --muted:#a99d90; --line:#3a342e; --ok:#6cc28c; } }
+* { box-sizing: border-box; }
+body { margin:0; padding:32px 16px 64px; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:920px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 12px; }
+.sub { color:var(--muted); margin:8px 0 0; }
+.verdict { display:inline-block; padding:4px 12px; border-radius:999px; background:var(--ok); color:var(--bg); font-weight:700; }
+table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); margin-bottom:12px; }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:13px; color:var(--muted); font-weight:600; }
+td.n { font-variant-numeric:tabular-nums; }
+code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Rankings</h1>
+<p class="sub">Versão v0.18.0 (minor) · 28/11/2026 · <span class="verdict">CONCLUÍDO</span> (checagem na interface de produção pendente, ver o fim)</p>
+
+<h2>Veredito</h2>
+<p>O jogo ganhou a tela Ranking, sétimo botão da barra do HUD, com quatro rankings medidos pelo backend: Caçada Relâmpago (tempo do chefe de cada capítulo), Travessia do Bosque (tempo da história), Fúria da Aliança (Dano de clique somado ao da Equipe) e Tesouro do Bosque (pico de dinheiro). Nenhum valor vem do navegador. As tarefas T1 a T23 estão marcadas, a verificação de autoria não deixa lacuna e a revisão de UI está APROVADA (revisão 2).</p>
+<table>
+<tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Faixa de commits</td><td><code>9d7d778a..a46e4562</code> (27 commits, feitos em <code>ci/rankings</code> e levados a <code>main</code> por fast-forward)</td></tr>
+<tr><td>Verificação de autoria do <code>test-engineer</code></td><td>59 de 59 critérios de aceitação com asserção exata (tabela em <code>tasks.md</code>, § Author check). Sensor: 21 mutantes, 20 mortos, 1 sobrevivente equivalente (M13: a guarda <code>view !== this.view</code> de <code>HeroUi.selectRanking</code> é código morto, pois <code>show()</code> e <code>close()</code> já cancelam a carga); os 4 controles sobreviveram, como devem. Execução dos mutantes: 46166287900.</td></tr>
+<tr><td>Revisão de UI</td><td>APROVADA, revisão 2 (<code>ui-review.html</code>), depois de T22 e T23</td></tr>
+<tr><td>Execução do CI</td><td class="n">46170346845, Tests workflow em <code>ci/rankings</code>, commit <code>b848a024</code>: success. Os commits seguintes até o de release <code>a46e4562</code> só mudam documentação e não têm execução própria; todos os números abaixo vêm da 46170346845.</td></tr>
+</table>
+
+<h2>Código de produção</h2>
+<table>
+<tr><th>Parte</th><th>Linhas adicionadas</th><th>Linhas removidas</th><th>Arquivos</th></tr>
+<tr><td>Backend (<code>backend/src/main</code>, inclui a migração V21)</td><td class="n">865</td><td class="n">0</td><td class="n">14</td></tr>
+<tr><td>Jogo (<code>game/src</code> sem testes, <code>game/public/*.css</code>)</td><td class="n">513</td><td class="n">7</td><td class="n">8 (7 em <code>game/src</code>, mais <code>style.css</code> com 62 linhas)</td></tr>
+</table>
+
+<h2>Código de teste</h2>
+<table>
+<tr><th>Suíte</th><th>Linhas adicionadas / removidas</th><th>Testes adicionados (vs. v0.17.1)</th><th>Total da suíte no CI</th></tr>
+<tr><td>Backend (<code>backend/src/test</code>)</td><td class="n">1664 / 9 (14 arquivos)</td><td class="n">98</td><td class="n">1496 (1496 passaram)</td></tr>
+<tr><td>Jogo unitário (<code>game/src/**/*.test.js</code>)</td><td class="n">809 / 11 (8 arquivos)</td><td class="n">67</td><td class="n">2796 (2796 passaram)</td></tr>
+<tr><td>e2e (<code>game/e2e</code>)</td><td class="n">564 / 14 (7 arquivos)</td><td class="n">26</td><td class="n">914 (914 passaram)</td></tr>
+<tr><td>Scripts de deploy</td><td class="n">0</td><td class="n">0</td><td class="n">306 (306 passaram)</td></tr>
+</table>
+<p class="sub">Testes adicionados = diferença entre os totais do CI e os do relatório da v0.17.1 (1398, 2729, 888). Há também o roteiro de screenshots <code>game/ui-review/rankings.shots.js</code>, que não é suíte.</p>
+
+<h2>Cobertura de testes unitários</h2>
+<table>
+<tr><th>Escopo</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td>Backend, projeto todo (JaCoCo)</td><td class="n">98,61%</td><td class="n">93,91%</td></tr>
+<tr><td>Jogo, projeto todo (Vitest v8)</td><td class="n">98,74%</td><td class="n">95,24%</td></tr>
+<tr><td>Scripts de deploy (lcov)</td><td class="n">98,47%</td><td class="n">96,79%</td></tr>
+</table>
+<table>
+<tr><th>Arquivo alterado</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td>Backend <code>Rankings.kt</code></td><td class="n">100,00%</td><td class="n">97,73%</td></tr>
+<tr><td>Backend <code>ClickPower.kt</code></td><td class="n">100,00%</td><td class="n">90,48%</td></tr>
+<tr><td>Backend <code>RecordKeeper.kt</code></td><td class="n">100,00%</td><td class="n">94,12%</td></tr>
+<tr><td>Backend <code>ProgressService.kt</code></td><td class="n">100,00%</td><td class="n">95,45%</td></tr>
+<tr><td>Backend <code>FarmService.kt</code></td><td class="n">100,00%</td><td class="n">91,67%</td></tr>
+<tr><td>Backend <code>AccountResetService.kt</code></td><td class="n">100,00%</td><td class="n">62,50%</td></tr>
+<tr><td>Backend <code>ApiExceptionHandler.kt</code></td><td class="n">97,30%</td><td class="n">50,00%</td></tr>
+<tr><td>Backend <code>RankingRepository.kt</code>, <code>RankingController.kt</code>, <code>RankingService.kt</code></td><td colspan="2">não medido por arquivo: não apareceram na extração por arquivo do JaCoCo (são exercidos pelos testes de integração; o relatório completo está no artefato <code>backend-reports</code> da execução 46170346845)</td></tr>
+<tr><td>Jogo <code>domain/rankings/rankings.js</code></td><td class="n">100%</td><td class="n">96,66%</td></tr>
+<tr><td>Jogo <code>application/rankings/rankingBoard.js</code></td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Jogo <code>adapters/http/rankingApi.js</code></td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Jogo <code>adapters/phaser/views/rankingView.js</code></td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Jogo <code>adapters/phaser/HeroUi.js</code></td><td class="n">98,52%</td><td class="n">88,46%</td></tr>
+<tr><td>Jogo <code>adapters/phaser/ClickerGame.js</code></td><td class="n">97,99%</td><td class="n">91,58%</td></tr>
+<tr><td>Jogo <code>composition.js</code></td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td><code>style.css</code>, <code>V21__rankings.sql</code></td><td colspan="2">não medido: nem v8 nem JaCoCo medem CSS e SQL (a migração é coberta por <code>RankingsMigrationIT</code> e <code>RankingsMigrationSqlTest</code>)</td></tr>
+</table>
+
+<h2>Cobertura e2e</h2>
+<table>
+<tr><th>Escopo</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td>Código do jogo exercido pelo Playwright (istanbul, limite inferior; 12 shards)</td><td class="n">93,54%</td><td class="n">77,41%</td></tr>
+<tr><td><code>rankingView.js</code></td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td><code>rankings.js</code> / <code>rankingBoard.js</code></td><td class="n">97,5% / 96,77%</td><td class="n">88,46% / 83,33%</td></tr>
+<tr><td><code>HeroUi.js</code> / <code>ClickerGame.js</code></td><td class="n">95,77% / 94,00%</td><td class="n">83,33% / 82,69%</td></tr>
+</table>
+<table>
+<tr><th>Cenário e2e (<code>rankings.spec.js</code>, 26)</th><th>Resultado</th></tr>
+<tr><td>A barra mostra Ranking como sétimo botão</td><td>passou</td></tr>
+<tr><td>Abrir Ranking registra o poder de clique e mostra o ranking de chefe do capítulo da campanha</td><td>passou</td></tr>
+<tr><td>Campanha completa abre o capítulo 15</td><td>passou</td></tr>
+<tr><td>Quatro abas com nome e subtítulo, na ordem</td><td>passou</td></tr>
+<tr><td>Seletor de capítulo carrega o capítulo</td><td>passou</td></tr>
+<tr><td>Linhas de chefe, história, poder e fortuna nos formatos do spec</td><td>passou (4 cenários)</td></tr>
+<tr><td>Três primeiros em discos de ouro, prata e cobre</td><td>passou</td></tr>
+<tr><td>Linha própria destacada com Você; no 10º fica na lista; no 11º e no 27º fica fixada sob a linha de intervalo; o 27º cabe na janela sem rolagem</td><td>passou (5 cenários)</td></tr>
+<tr><td>As abas mantêm a posição entre rankings</td><td>passou</td></tr>
+<tr><td>Sem registro, ranking vazio, nome longo escrito como texto com reticências</td><td>passou (3 cenários)</td></tr>
+<tr><td>Carregando..., resposta de aba abandonada ignorada, Carregando... permanece com a aba mais nova pendente</td><td>passou (3 cenários)</td></tr>
+<tr><td>Reabrir mostra o último ranking</td><td>passou</td></tr>
+<tr><td>Backend sem rankings mostra Não foi possível carregar.; poder de clique que falha ainda mostra o ranking; carga que dá certo depois de falha esconde a linha de erro</td><td>passou (3 cenários)</td></tr>
+</table>
+
+<h2>Testes falhando fora da mudança</h2>
+<p>Nenhum na execução 46170346845. Antes dela houve uma execução vermelha, a 46161232303 em <code>fffcbbf2</code>, com 7 falhas e2e que contavam os botões da barra (seis viraram sete); todas foram corrigidas na T19.</p>
+
+<h2>Desvios e decisões registradas</h2>
+<ul>
+<li><strong>Gatilho da T1 mudado</strong> (<code>fffcbbf2</code>): o gatilho do pico de dinheiro dependia da coluna <code>wallets.copper</code> (<code>after insert or update of copper</code>) e o <code>SchemaValidationIT</code>, que apaga essa coluna, falhou (SQL 2BP01). O gatilho agora dispara em todo update de <code>wallets</code>; a função continua guardando só o maior valor. A V21 ainda não estava em <code>main</code>, então editá-la era permitido (AD-016), e o contrato da T1 foi atualizado.</li>
+<li><strong>Reajustes extras da barra, pelo orquestrador</strong> (<code>713e5d0a</code>): além dos 4 reajustes e2e listados na T19, três foram acrescentados (<code>uiPolishHud</code> 1 e <code>uiRedesign</code> 2), todos por causa do sétimo botão (AD-037); o corpo do commit lista os sete testes.</li>
+<li><strong>TD-015</strong>: os nomes de usuário agora são públicos nos rankings (decisão do dono, Q1) e o login continua sem limite de tentativas. Fica como dívida técnica proposta em <code>STATE.md</code>; bcrypt e o mínimo de 8 caracteres seguem valendo.</li>
+<li><strong>T17</strong>: o fixture do poder de clique é importado como JSON porque <code>architecture.test.js</code> só deixa um teste de domínio importar <code>vitest</code>.</li>
+<li><strong>T20</strong> teve três commits em vez de um (dois commits de teste precisavam estar no remoto antes dos mutantes).</li>
+</ul>
+
+<h2>Implantação e produção</h2>
+<table>
+<tr><th>Item</th><th>Resultado</th></tr>
+<tr><td>Backend</td><td>Commit <code>a46e4562</code> implantado pelo watcher no slot <strong>green</strong> (migração V21, regressão, troca sem parada); o slot blue ficou como anterior. O contêiner <code>infinity-grove-backend-green</code> está no ar.</td></tr>
+<tr><td>Worker</td><td>Republicado: o novo pacote do jogo contém Caçada Relâmpago, Travessia do Bosque, Fúria da Aliança, Tesouro do Bosque e a rota <code>rankings/</code>.</td></tr>
+<tr><td><code>GET /rankings/{board}</code></td><td>Responde 401 sem token (rota e segurança no ar). Não foi chamado com sessão.</td></tr>
+<tr><td>Checagem na interface</td><td><strong>Pendente</strong>: a extensão Claude in Chrome não estava conectada, então o botão Ranking e as quatro abas não foram abertos no navegador, e console e rede não foram lidos.</td></tr>
+</table>
+</main>
+</body>
+</html>
