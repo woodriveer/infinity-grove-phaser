@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão de UI · Rankings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* The Organic look of game/public/style.css: cream rounded panels over the forest, Caprasimo for titles,
+   terracotta for actions and alerts, sage for what passes. */
+:root {
+    --forest: #272e1b;
+    --forest-2: #3d472b;
+    --bg: #f5ead8;
+    --surface: #ebddc5;
+    --panel: #f9f4ed;
+    --text: #201e1d;
+    --muted: #645c50;
+    --line: color-mix(in srgb, #201e1d 16%, transparent);
+    --accent: #c67139;
+    --accent-dark: #8c491a;
+    --accent-soft: #ffe1d0;
+    --sage: #728157;
+    --sage-dark: #3d472b;
+    --sage-soft: #e1eecc;
+    --amber: #a3621b;
+    --amber-soft: #fff2eb;
+    --font-heading: "Caprasimo", system-ui, sans-serif;
+    --font-body: "Figtree", system-ui, sans-serif;
+    --radius-md: 16px;
+    --radius-lg: 28px;
+    --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+    --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 30%, transparent);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 50% -10%, var(--forest-2), var(--forest)) fixed;
+    font: 15px/1.55 var(--font-body);
+}
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+.panel { background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px 28px; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; margin: 0; line-height: 1.2; }
+h1 { font-size: 34px; }
+h2 { font-size: 22px; margin-bottom: 14px; }
+h3 { font-size: 17px; }
+p { margin: 0 0 10px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; }
+.brand { color: var(--sage-soft); font-family: var(--font-heading); font-size: 15px; letter-spacing: .04em; text-align: center; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.meta { color: var(--muted); margin-top: 6px; }
+.chip { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.verdict { font-family: var(--font-heading); font-weight: 400; font-size: 18px; padding: 8px 20px; }
+.ok { background: var(--sage); color: var(--panel); }
+.changes { background: var(--accent); color: var(--panel); }
+.sev-alta { background: var(--accent-dark); color: var(--panel); }
+.sev-media { background: var(--accent-soft); color: var(--accent-dark); }
+.sev-baixa { background: var(--sage-soft); color: var(--sage-dark); }
+.vp { background: var(--surface); color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 14px 16px; }
+.stat .n { font-family: var(--font-heading); font-size: 30px; font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: 13px; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+ul.checks li { background: var(--panel); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; }
+ul.checks li .mark { font-weight: 700; }
+ul.checks li.yes .mark { color: var(--sage); }
+ul.checks li.no .mark { color: var(--accent-dark); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.shots.phone { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+figure { margin: 0; background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; }
+figure a { display: block; background: var(--forest); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 10px 14px 12px; display: grid; gap: 6px; }
+figcaption .t { font-weight: 700; }
+figcaption .d { color: var(--muted); font-size: 13px; }
+figcaption .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.screen + .screen { margin-top: 22px; }
+.screen h3 { margin-bottom: 10px; }
+.finding { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 16px 18px; display: grid; grid-template-columns: 1fr 200px; gap: 16px; }
+.finding + .finding { margin-top: 14px; }
+.finding .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.finding dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; }
+.finding dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.finding dd { margin: 0; }
+.finding img { width: 100%; border-radius: 10px; display: block; }
+.empty { color: var(--muted); font-style: italic; }
+footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: .8; }
+@media (max-width: 640px) {
+    .panel { padding: 20px 18px; border-radius: 22px; }
+    h1 { font-size: 27px; }
+    .finding { grid-template-columns: 1fr; }
+    .finding dl { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="brand">Infinity Grove · Revisão de UI</div>
+
+    <section class="panel">
+        <div class="head">
+            <div>
+                <h1>Rankings</h1>
+                <div class="meta">
+                    <code>.specs/features/rankings</code> · commits <code>9d7d778a..9fb4f4fa</code> · 2026-11-28 · local (<code>npm run dev</code>, backend falso do e2e)
+                </div>
+            </div>
+            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
+        </div>
+        <p style="margin-top:16px">A tela Ranking combina com o jogo: o botão sétimo da lateral cabe, as quatro abas ficam em uma linha, os chips de capítulo são idênticos aos do Mapa, a linha do jogador se destaca e os textos batem com a spec. Dois defeitos: com o jogador fora do top 10 (10 linhas, reticências e a linha fixada, 12 linhas) a janela rola 20 px, contrariando a Q10 (achado #1, bloqueia), e a janela muda de altura a cada ranking, de modo que as abas pulam até 180 px sob o mouse (achado #2). Ambos viraram tarefas T22 e T23 para o game-dev.</p>
+        <div class="stats">
+            <div class="stat"><div class="n">12</div><div class="l">telas e estados verificados</div></div>
+            <div class="stat"><div class="n">12</div><div class="l">capturas (desktop)</div></div>
+            <div class="stat"><div class="n">1</div><div class="l">achados de severidade alta</div></div>
+            <div class="stat"><div class="n">1</div><div class="l">achados médios e baixos</div></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Fidelidade à spec</h2>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span>Sétimo botão <code>Ranking</code> (ícone de troféu) cabe na lateral, dentro do canvas e acima da barra de batalha: a coluna termina em y=570, a barra começa em y=585 <code>spec § HUD rail, shot 01</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Quatro abas em uma linha, sem nome cortado (Travessia do Bosque é a maior); aba ativa em brasa com borda dourada <code>spec § Player-Facing Texts, shots 02, 04, 05, 06</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Título, subtítulo (1 linha em todos os rankings, no máximo 2) e cabeçalhos Posição / Jogador / Tempo, Dano por clique, Moedas <code>spec § Player-Facing Texts</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Valores: 00:01.0, 22:45, 02:03:04, 100:00:00, 1.2M, 12.5K, 16.5, 12.3K de ouro com prata e cobre; coluna de valor alinhada à direita <code>spec § Value Formats</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Posições 1 a 3 em discos de ouro, prata e cobre; linha do jogador com tom de brasa, borda e selo <code>Você</code>; reticências e linha fixada <code>spec § Rows AC 1 a 7, shots 02, 03</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Nome longo (255 caracteres) termina em reticências em uma linha, a altura da linha não muda; <code>&lt;b&gt;x&lt;/b&gt;</code> aparece como texto <code>shot 07</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Vazio, sem registro, carregando e erro com os textos exatos: Ninguém entrou neste ranking ainda. / Você ainda não entrou neste ranking. / Carregando... / Não foi possível carregar. <code>shots 08 a 11</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Chips de capítulo iguais aos do Mapa (mesmo disco escuro, mesmo chip ativo em brasa, ponto no capítulo atual); capítulo 15 pressionado e marcado em campanha concluída <code>shot 12, boss-replay-chapters/ui-review/06</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Todo texto ao jogador em português <code>AD-007</code></span></li>
+            <li class="no"><span class="mark">✗</span><span>10 linhas cabem na janela de 708 px sem rolagem <code>spec Q10</code> — com a linha fixada (12 linhas) a janela rola 20 px (achado #1)</span></li>
+        </ul>
+        <h3 style="margin-top:18px">Contraste medido nas capturas (WCAG)</h3>
+        <ul class="checks" style="margin-top:10px">
+            <li class="yes"><span class="mark">✓</span><span>Texto da linha (<code>--ink-900</code>) sobre a zebra (#ddc69e): <strong>10,09:1</strong>; sobre a linha sem zebra (#efd8af): <strong>12,05:1</strong>; sobre o tom <code>is-me</code> (#eec18d): <strong>10,09:1</strong> (mínimo 4,5)</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Texto de <code>Você</code> (<code>--parchment-100</code> sobre <code>--ember-700</code>): <strong>4,88:1</strong> (mínimo 4,5)</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Numerais 1º a 3º (<code>--wood-900</code>, 13 px negrito) perto do glifo (raio 7 px): ouro <strong>9,58:1</strong>, prata <strong>8,59:1</strong>, cobre <strong>4,54:1</strong> (passa por pouco); na borda escura do disco cobre cai a 3,25:1, mas ali não há texto</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Posições 4º em diante e cabeçalhos (<code>--ink-600</code>): <strong>4,79:1</strong> na zebra, <strong>5,73:1</strong> no pergaminho</span></li>
+        </ul>
+        <h3 style="margin-top:18px">Verificação pedida pelo test-engineer: 12 linhas na janela de 708 px</h3>
+        <p style="margin-top:10px">Medido em <code>03-boss-pinned-desktop.png</code> (jogador em 27º, Caçada Relâmpago, a maior altura). <code>.hero-window</code>: <code>scrollHeight</code> 722 px contra <code>clientHeight</code> 702 px, ou seja, <strong>não cabe</strong>: rola 20 px e os 28 px de respiro inferior ficam cortados sob a linha fixada (a linha termina em y=681,6 e a janela em ~692). Não aparece barra de rolagem na captura, mas a rolagem existe. Correção: T22.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Capturas</h2>
+        <div class="screen">
+            <h3>Lateral e tela Ranking</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/01-rail-desktop.png" target="_blank"><img src="ui-review/01-rail-desktop.png" alt="Lateral com sete botões" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">01 · Lateral com sete botões</span>
+                        <span class="d">Batalha do capítulo 4; Ranking é o sétimo botão e fica acima da barra de batalha.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/02-boss-board-desktop.png" target="_blank"><img src="ui-review/02-boss-board-desktop.png" alt="Caçada Relâmpago com 10 entradas" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">02 · Caçada Relâmpago, jogador em 3º</span>
+                        <span class="d">10 linhas de 1 000 a 95 000 ms, linha do jogador em destaque. Abas em y=126.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/03-boss-pinned-desktop.png" target="_blank"><img src="ui-review/03-boss-pinned-desktop.png" alt="Caçada Relâmpago com linha fixada" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">03 · Jogador em 27º: reticências e linha fixada</span>
+                        <span class="d">12 linhas, a maior altura. A janela rola 20 px (722 contra 702).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/04-story-board-desktop.png" target="_blank"><img src="ui-review/04-story-board-desktop.png" alt="Travessia do Bosque" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">04 · Travessia do Bosque</span>
+                        <span class="d">22:45, 02:03:04 e 100:00:00; sem chips de capítulo.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/05-power-board-desktop.png" target="_blank"><img src="ui-review/05-power-board-desktop.png" alt="Fúria da Aliança" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">05 · Fúria da Aliança</span>
+                        <span class="d">1.2M, 12.5K, 16.5 e 1; cabeçalho Dano por clique. Abas em y=264.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/06-fortune-board-desktop.png" target="_blank"><img src="ui-review/06-fortune-board-desktop.png" alt="Tesouro do Bosque" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">06 · Tesouro do Bosque</span>
+                        <span class="d">Moedas de ouro, prata e cobre com o ícone do HUD; 12.3K, 123 e 0 de ouro.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/07-long-names-desktop.png" target="_blank"><img src="ui-review/07-long-names-desktop.png" alt="Nomes longos" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">07 · Nomes longos</span>
+                        <span class="d">255 letras a, 40 letras b e <code>&lt;b&gt;x&lt;/b&gt;</code>: reticências em uma linha, altura das linhas igual.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/08-empty-desktop.png" target="_blank"><img src="ui-review/08-empty-desktop.png" alt="Ranking vazio" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">08 · Ranking vazio</span>
+                        <span class="d">Caixa com Ninguém entrou neste ranking ainda., sem cabeçalho de colunas.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/09-none-desktop.png" target="_blank"><img src="ui-review/09-none-desktop.png" alt="Jogador sem registro" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">09 · Jogador sem registro</span>
+                        <span class="d">3 entradas e a linha Você ainda não entrou neste ranking. centralizada.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10-loading-desktop.png" target="_blank"><img src="ui-review/10-loading-desktop.png" alt="Carregando" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">10 · Carregando...</span>
+                        <span class="d">Aba Tesouro do Bosque pedida e resposta retida. A janela encolhe e as abas descem para y=306.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/11-error-desktop.png" target="_blank"><img src="ui-review/11-error-desktop.png" alt="Erro ao carregar" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">11 · Não foi possível carregar.</span>
+                        <span class="d">Backend sem a rota de rankings: faixa de erro de brasa sob o título, mesmo estilo dos outros painéis.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/12-chapter-15-desktop.png" target="_blank"><img src="ui-review/12-chapter-15-desktop.png" alt="Capítulo 15" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">12 · Campanha concluída: capítulo 15</span>
+                        <span class="d">Chip 15 pressionado e marcado como atual; 5 entradas.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Achados</h2>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-alta">#1 · Alta</span><strong>Com a linha fixada a janela rola 20 px</strong> <code>T22</code></div>
+                <dl>
+                    <dt>Tela</dt><dd>Caçada Relâmpago, jogador fora do top 10 (Desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>10 linhas, reticências e a linha fixada somam 12 linhas. <code>.hero-window</code> tem <code>scrollHeight</code> 722 px e <code>clientHeight</code> 702 px: rola 20 px e o respiro inferior de 28 px fica cortado. A Q10 pede que caiba sem rolagem.</dd>
+                    <dt>Como deveria ficar</dt><dd>Conteúdo de cerca de 696 px, sem rolagem e com o respiro inferior visível: <code>.ranking-row { height: 32px }</code> (era 34px, ganha 22 px) e <code>.ranking-name { margin: 0 }</code> (era <code>4px 0 0</code>, ganha 4 px).</dd>
+                    <dt>Arquivo</dt><dd><code>game/public/style.css</code> (bloco Ranking, linhas ~3653 e ~3661); teste e2e novo em <code>game/e2e/rankings.spec.js</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/03-boss-pinned-desktop.png" target="_blank"><img src="ui-review/03-boss-pinned-desktop.png" alt="Captura do achado #1"></a>
+        </article>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-media">#2 · Média</span><strong>As abas mudam de lugar a cada ranking</strong> <code>T23</code></div>
+                <dl>
+                    <dt>Tela</dt><dd>Todas as abas e estados (Desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>A janela é centralizada e tem a altura do conteúdo. As abas ficam em y=126 (boss, 10 linhas), y=264 (poder, 4 linhas), y=227 (capítulo 15, 5 linhas) e y=306 (carregando): saltam até 180 px entre dois cliques, e a janela encolhe e cresce a cada troca.</dd>
+                    <dt>Como deveria ficar</dt><dd>As abas no mesmo y em todos os rankings, carregando e vazio. Depois do T22, <code>.ranking-screen { min-height: 560px }</code> (a maior altura fica em ~548 px) e, se a janela ainda ficar menor que a do boss, <code>.hero-window:has(.ranking-screen) { min-height: &lt;altura da janela do boss&gt; }</code>. O estado de erro pode continuar curto.</dd>
+                    <dt>Arquivo</dt><dd><code>game/public/style.css</code> (bloco Ranking); teste e2e novo em <code>game/e2e/rankings.spec.js</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/05-power-board-desktop.png" target="_blank"><img src="ui-review/05-power-board-desktop.png" alt="Captura do achado #2"></a>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Sugestões</h2>
+        <ul class="checks">
+            <li><span class="mark">✦</span><span>Tesouro do Bosque: os discos de moeda não formam colunas entre linhas (o disco de ouro fica em x=870, 885 e 915 nas três linhas, pois o valor é alinhado à direita e os números têm larguras diferentes). Larguras fixas para cada grupo moeda + número em <code>.ranking-value .coin</code> deixariam o quadro mais limpo. Não é defeito: dentro de cada linha tudo se alinha.</span></li>
+            <li><span class="mark">✦</span><span>O numeral do 3º (cobre) tem 4,54:1, o menor contraste da tela e só passa por 0,04. Escurecer um pouco o fim do degradê <code>.ranking-position.is-copper</code> ou clarear o primeiro ponto daria folga.</span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Console e recursos</h2>
+        <p class="empty">O console não foi lido em separado; o script de capturas espera todas as imagens carregarem (<code>naturalWidth > 0</code>) antes de cada captura e as 12 passaram, sem imagem quebrada. Ferramenta: <code>game/ui-review/rankings.shots.js</code> usa só o backend falso do e2e, sem rotas simuladas.</p>
+    </section>
+
+    <footer>Revisão do ui-artist · 2026-11-28</footer>
+</main>
+</body>
+</html>

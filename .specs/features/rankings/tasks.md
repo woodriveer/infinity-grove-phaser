@@ -1620,7 +1620,41 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 **Gate**: `cd game && npm run ui:shots -- rankings`
 **Done when**:
 
-- [ ] `ui-review.html` lists the 12 shots with `APROVADO`, or each finding as a new task in this file with its owner.
+- [x] `ui-review.html` lists the 12 shots with `APROVADO`, or each finding as a new task in this file with its owner. Verdict REPROVADO (2026-11-28): finding #1 became T22 and finding #2 became T23; after both, the `ui-artist` repeats shots 02, 03 and 05 (`npm run ui:shots -- rankings`) and rewrites the verdict.
+
+---
+
+### Phase 6: UI review findings (game-dev)
+
+#### T22: The pinned own row makes the Ranking window scroll [ ]
+
+**Owner**: game-dev
+**Goal**: With the player outside the top 10 (10 rows + gap + pinned row = 12 lines) the whole content fits the 708 px `.hero-window` with no scroll and no clipped bottom padding (spec Q10; ui-review finding #1). Measured on `03-boss-pinned-desktop.png`: `.hero-window` scrollHeight 722 px against clientHeight 702 px, so the window scrolls 20 px and the 28 px bottom padding is cut under the pinned row.
+**Where**: `game/public/style.css`, block `/* ══ Ranking`
+**Change**: in `.ranking-row` set `height: 32px` (was 34px; 11 rows x 2 px = 22 px saved) and in `.ranking-name` set `margin: 0` (was `margin: 4px 0 0`; 4 px saved). Content becomes about 696 px, under the 702 px of the window. Leave the 30 px discs of `.ranking-position.is-gold/is-silver/is-copper` as they are (they fit a 32 px row).
+**Tests**: add to `game/e2e/rankings.spec.js` one test, "the own row at 27th fits the window without scroll": the setup of "the own row at 27th is pinned with its fortune" but on `boss-time:4` (the tallest content, with the chapter chips), then assert that `await page.locator('.hero-window').evaluate((n) => n.scrollHeight <= n.clientHeight)` is `true`. No existing test pins the row height (checked: no `34px` in `rankings.spec.js` or `src`).
+**Gate**: `cd game && npx playwright test e2e/rankings.spec.js`, then `npm run ui:shots -- rankings` and compare `03-boss-pinned-desktop.png`.
+**Requirement**: RNK-08
+**Done when**:
+
+- [ ] On the 12-line boss board `.hero-window` has `scrollHeight <= clientHeight` at 1280 x 720.
+- [ ] The new e2e test passes and fails with the old `34px`.
+
+#### T23: The Ranking window changes height per board, so the tabs jump under the cursor [ ]
+
+**Owner**: game-dev
+**Goal**: The four tabs stay at the same screen position when the player switches board or chapter (ui-review finding #2). The window is centred and as tall as its content: the tabs are at y = 126 px on the 10-row boss board (`02-boss-board-desktop.png`), y = 264 px on the 4-row power board (`05-power-board-desktop.png`), y = 306 px while loading (`10-loading-desktop.png`) and y = 227 px on the chapter 15 board with 5 rows (`12-chapter-15-desktop.png`): a jump of up to 180 px between two clicks.
+**Where**: `game/public/style.css`, block `/* ══ Ranking`
+**Change**: after T22, add `min-height: 560px` to `.ranking-screen` (the tallest content, the boss board with the chip row and 12 lines, is about 548 px after T22; confirm in the shot). If the window is still shorter than the boss-board window, also set `.hero-window:has(.ranking-screen) { min-height: <the boss-board window height> }`. Goal: the Y of `[data-testid="ranking-tab-boss-time"]` is the same on the boss, story, power and fortune boards, while loading and when empty. The error state (`11-error`, no `.ranking-screen`) may stay short.
+**Tests**: add to `game/e2e/rankings.spec.js` "the tabs keep their position across boards": read `boundingBox().y` of `ranking-tab-boss-time` on a boss board with 10 rows, after clicking `ranking-tab-click-power` with 2 rows, and while `Carregando...` shows (use `backend.holdRankings`); expect the three values equal.
+**Gate**: `cd game && npx playwright test e2e/rankings.spec.js`, then `npm run ui:shots -- rankings` and compare shots 02, 05 and 10.
+**Depends on**: T22
+**Requirement**: RNK-08
+**Done when**:
+
+- [ ] The Y of the tabs is identical on the boss, story, power and fortune boards, while loading and when empty.
+- [ ] The new e2e test passes.
+- [ ] `ui-artist` repeats the shots and sets the verdict.
 
 ---
 
@@ -1649,6 +1683,8 @@ CSS (append to `game/public/style.css`, exactly these rules; tokens of AD-022):
 | T19: e2e re-pins | 3 one-line re-pins | ⚠️ OK, cohesive |
 | T20: author check | review | ✅ |
 | T21: UI review | review | ✅ |
+| T22: pinned row scroll | 1 CSS block + 1 e2e test | ✅ Granular |
+| T23: stable tabs | 1 CSS block + 1 e2e test | ✅ Granular |
 
 ## Diagram-Definition Cross-Check
 
