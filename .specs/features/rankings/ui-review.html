@@ -107,18 +107,29 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
             <div>
                 <h1>Rankings</h1>
                 <div class="meta">
-                    <code>.specs/features/rankings</code> · commits <code>9d7d778a..9fb4f4fa</code> · 2026-11-28 · local (<code>npm run dev</code>, backend falso do e2e)
+                    <code>.specs/features/rankings</code> · commits <code>9d7d778a..b848a024</code> · 2026-11-28 · local (<code>npm run dev</code>, backend falso do e2e)
                 </div>
             </div>
-            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
+            <span class="chip verdict ok">APROVADO</span>
         </div>
-        <p style="margin-top:16px">A tela Ranking combina com o jogo: o botão sétimo da lateral cabe, as quatro abas ficam em uma linha, os chips de capítulo são idênticos aos do Mapa, a linha do jogador se destaca e os textos batem com a spec. Dois defeitos: com o jogador fora do top 10 (10 linhas, reticências e a linha fixada, 12 linhas) a janela rola 20 px, contrariando a Q10 (achado #1, bloqueia), e a janela muda de altura a cada ranking, de modo que as abas pulam até 180 px sob o mouse (achado #2). Ambos viraram tarefas T22 e T23 para o game-dev.</p>
+        <p style="margin-top:16px"><strong>Revisão 2: APROVADO.</strong> T22 e T23 corrigiram os achados #1 e #2 (ver a seção Revisão 2 abaixo). Texto da revisão 1: A tela Ranking combina com o jogo: o botão sétimo da lateral cabe, as quatro abas ficam em uma linha, os chips de capítulo são idênticos aos do Mapa, a linha do jogador se destaca e os textos batem com a spec. Dois defeitos: com o jogador fora do top 10 (10 linhas, reticências e a linha fixada, 12 linhas) a janela rola 20 px, contrariando a Q10 (achado #1, bloqueia), e a janela muda de altura a cada ranking, de modo que as abas pulam até 180 px sob o mouse (achado #2). Ambos viraram tarefas T22 e T23 para o game-dev.</p>
         <div class="stats">
             <div class="stat"><div class="n">12</div><div class="l">telas e estados verificados</div></div>
             <div class="stat"><div class="n">12</div><div class="l">capturas (desktop)</div></div>
-            <div class="stat"><div class="n">1</div><div class="l">achados de severidade alta</div></div>
-            <div class="stat"><div class="n">1</div><div class="l">achados médios e baixos</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">achados de severidade alta</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">achados médios e baixos</div></div>
         </div>
+    </section>
+
+    <section class="panel">
+        <h2>Revisão 2 (T22 e T23, commits 8a30829f e b848a024)</h2>
+        <p>Todas as 12 capturas foram refeitas porque a altura das linhas mudou em todos os rankings. As imagens da seção Capturas são as da revisão 2.</p>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span>Achado #1 corrigido: com o jogador em 27º (12 linhas) a janela não rola, sem nenhum elemento com rolagem (<code>03-boss-pinned</code>). A linha fixada termina em y=660 e o respiro inferior da janela está visível.</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Achado #2 corrigido: as abas ficam no mesmo lugar (y=110,6) nos rankings boss, poder, fortuna, carregando e vazio; a janela tem altura fixa de 702 px (shots 02, 05, 06, 08, 10).</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Linhas de 30 px: os discos de ouro, prata e cobre (30 px) ocupam a altura inteira da linha e continuam nítidos e legíveis; o selo <code>Você</code> segue centralizado na linha (shots 02 e 03); o nome longo continua terminando em reticências em uma linha, com as três linhas de mesma altura (shot 07); as moedas do Tesouro do Bosque seguem alinhadas dentro de cada linha (shot 06).</span></li>
+            <li class="yes"><span class="mark">✓</span><span>Estados curtos (vazio, sem registro, carregando, nomes longos, fortuna): a janela fica com a mesma altura e sobra pergaminho em branco abaixo do conteúdo, mas as abas não se mexem. Aceito como troca consciente da T23; o estado de erro continua curto (sem <code>.ranking-screen</code>).</span></li>
+        </ul>
     </section>
 
     <section class="panel">
@@ -133,7 +144,7 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
             <li class="yes"><span class="mark">✓</span><span>Vazio, sem registro, carregando e erro com os textos exatos: Ninguém entrou neste ranking ainda. / Você ainda não entrou neste ranking. / Carregando... / Não foi possível carregar. <code>shots 08 a 11</code></span></li>
             <li class="yes"><span class="mark">✓</span><span>Chips de capítulo iguais aos do Mapa (mesmo disco escuro, mesmo chip ativo em brasa, ponto no capítulo atual); capítulo 15 pressionado e marcado em campanha concluída <code>shot 12, boss-replay-chapters/ui-review/06</code></span></li>
             <li class="yes"><span class="mark">✓</span><span>Todo texto ao jogador em português <code>AD-007</code></span></li>
-            <li class="no"><span class="mark">✗</span><span>10 linhas cabem na janela de 708 px sem rolagem <code>spec Q10</code> — com a linha fixada (12 linhas) a janela rola 20 px (achado #1)</span></li>
+            <li class="yes"><span class="mark">✓</span><span>10 linhas cabem na janela de 708 px sem rolagem <code>spec Q10</code> — corrigido na revisão 2: com a linha fixada (12 linhas) <code>scrollHeight</code> 696 = <code>clientHeight</code> 696</span></li>
         </ul>
         <h3 style="margin-top:18px">Contraste medido nas capturas (WCAG)</h3>
         <ul class="checks" style="margin-top:10px">
@@ -163,16 +174,16 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
                     <a href="ui-review/02-boss-board-desktop.png" target="_blank"><img src="ui-review/02-boss-board-desktop.png" alt="Caçada Relâmpago com 10 entradas" loading="lazy"></a>
                     <figcaption>
                         <span class="t">02 · Caçada Relâmpago, jogador em 3º</span>
-                        <span class="d">10 linhas de 1 000 a 95 000 ms, linha do jogador em destaque. Abas em y=126.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                        <span class="d">10 linhas de 1 000 a 95 000 ms, linha do jogador em destaque. Abas em y=110,6.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
                     <a href="ui-review/03-boss-pinned-desktop.png" target="_blank"><img src="ui-review/03-boss-pinned-desktop.png" alt="Caçada Relâmpago com linha fixada" loading="lazy"></a>
                     <figcaption>
                         <span class="t">03 · Jogador em 27º: reticências e linha fixada</span>
-                        <span class="d">12 linhas, a maior altura. A janela rola 20 px (722 contra 702).</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #1</span></span>
+                        <span class="d">12 linhas, a maior altura. Sem rolagem (696 = 696).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
@@ -180,15 +191,15 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
                     <figcaption>
                         <span class="t">04 · Travessia do Bosque</span>
                         <span class="d">22:45, 02:03:04 e 100:00:00; sem chips de capítulo.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
                     <a href="ui-review/05-power-board-desktop.png" target="_blank"><img src="ui-review/05-power-board-desktop.png" alt="Fúria da Aliança" loading="lazy"></a>
                     <figcaption>
                         <span class="t">05 · Fúria da Aliança</span>
-                        <span class="d">1.2M, 12.5K, 16.5 e 1; cabeçalho Dano por clique. Abas em y=264.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                        <span class="d">1.2M, 12.5K, 16.5 e 1; cabeçalho Dano por clique. Abas em y=110,6.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
@@ -227,8 +238,8 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
                     <a href="ui-review/10-loading-desktop.png" target="_blank"><img src="ui-review/10-loading-desktop.png" alt="Carregando" loading="lazy"></a>
                     <figcaption>
                         <span class="t">10 · Carregando...</span>
-                        <span class="d">Aba Tesouro do Bosque pedida e resposta retida. A janela encolhe e as abas descem para y=306.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                        <span class="d">Aba Tesouro do Bosque pedida e resposta retida. A janela mantém a altura e as abas ficam em y=110,6.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
@@ -244,7 +255,7 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
                     <figcaption>
                         <span class="t">12 · Campanha concluída: capítulo 15</span>
                         <span class="d">Chip 15 pressionado e marcado como atual; 5 entradas.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #2</span></span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
             </div>
@@ -252,10 +263,10 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
     </section>
 
     <section class="panel">
-        <h2>Achados</h2>
+        <h2>Achados da revisão 1 (ambos corrigidos; imagens abaixo são as da revisão 2)</h2>
         <article class="finding">
             <div>
-                <div class="top"><span class="chip sev-alta">#1 · Alta</span><strong>Com a linha fixada a janela rola 20 px</strong> <code>T22</code></div>
+                <div class="top"><span class="chip sev-alta">#1 · Alta</span><strong>[corrigido na revisão 2] Com a linha fixada a janela rola 20 px</strong> <code>T22</code></div>
                 <dl>
                     <dt>Tela</dt><dd>Caçada Relâmpago, jogador fora do top 10 (Desktop 1280×720)</dd>
                     <dt>O que está errado</dt><dd>10 linhas, reticências e a linha fixada somam 12 linhas. <code>.hero-window</code> tem <code>scrollHeight</code> 722 px e <code>clientHeight</code> 702 px: rola 20 px e o respiro inferior de 28 px fica cortado. A Q10 pede que caiba sem rolagem.</dd>
@@ -267,7 +278,7 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
         </article>
         <article class="finding">
             <div>
-                <div class="top"><span class="chip sev-media">#2 · Média</span><strong>As abas mudam de lugar a cada ranking</strong> <code>T23</code></div>
+                <div class="top"><span class="chip sev-media">#2 · Média</span><strong>[corrigido na revisão 2] As abas mudam de lugar a cada ranking</strong> <code>T23</code></div>
                 <dl>
                     <dt>Tela</dt><dd>Todas as abas e estados (Desktop 1280×720)</dd>
                     <dt>O que está errado</dt><dd>A janela é centralizada e tem a altura do conteúdo. As abas ficam em y=126 (boss, 10 linhas), y=264 (poder, 4 linhas), y=227 (capítulo 15, 5 linhas) e y=306 (carregando): saltam até 180 px entre dois cliques, e a janela encolhe e cresce a cada troca.</dd>
@@ -283,6 +294,9 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
         <h2>Sugestões</h2>
         <ul class="checks">
             <li><span class="mark">✦</span><span>Tesouro do Bosque: os discos de moeda não formam colunas entre linhas (o disco de ouro fica em x=870, 885 e 915 nas três linhas, pois o valor é alinhado à direita e os números têm larguras diferentes). Larguras fixas para cada grupo moeda + número em <code>.ranking-value .coin</code> deixariam o quadro mais limpo. Não é defeito: dentro de cada linha tudo se alinha.</span></li>
+            <li><span class="mark">✦</span><span>Nas listas curtas (vazio, carregando, nomes longos) sobra bastante pergaminho em branco abaixo do conteúdo (cerca de 340 px no vazio). Aceitável para manter as abas fixas; se incomodar, um ornamento ou o texto vazio mais centralizado na altura preencheria.</span></li>
+            <li><span class="mark">✦</span><span>Nas capturas com a janela alta aparece uma emenda horizontal discreta da textura do pergaminho em y=513 (repetição do <code>--texture-parchment</code>); só se nota nos estados vazios.</span></li>
+            <li><span class="mark">✦</span><span>Com as linhas de 30 px a zebra encosta nos discos de 30 px do top 3; um disco de 28 px daria um respiro de 1 px.</span></li>
             <li><span class="mark">✦</span><span>O numeral do 3º (cobre) tem 4,54:1, o menor contraste da tela e só passa por 0,04. Escurecer um pouco o fim do degradê <code>.ranking-position.is-copper</code> ou clarear o primeiro ponto daria folga.</span></li>
         </ul>
     </section>
