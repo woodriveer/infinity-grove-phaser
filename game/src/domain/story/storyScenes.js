@@ -219,16 +219,19 @@ export const validateCatalog = (scenes, backdrops) => [
 ];
 
 //  The scene a move from chapter `from` (null on the first encounter) to chapter `to` (null when the campaign is completed) opens,
-//  unless it is in `seen`
+//  unless it is in `seen`. The first encounter after a login opens the first chapter-start scene the account has not seen of a
+//  chapter it already reached, so an account that never watched the prologue watches it whatever chapter it is in.
 export const sceneToPlay = (scenes, { from, to, seen }) =>
 {
+    if (from === null)
+    {
+        return scenes.find((candidate) => candidate.trigger.kind === 'chapter-start' && (to === null || candidate.trigger.chapter <= to)
+            && !seen.includes(candidate.id)) ?? null;
+    }
+
     let scene;
 
-    if (from === null && to !== null)
-    {
-        scene = scenes.find((candidate) => candidate.trigger.kind === 'chapter-start' && candidate.trigger.chapter === to);
-    }
-    else if (from !== null && (to === from + 1 || to === null))
+    if (to === from + 1 || to === null)
     {
         scene = scenes.find((candidate) => candidate.trigger.kind === 'chapter-boss' && candidate.trigger.chapter === from);
     }

@@ -5,7 +5,7 @@ import { chapterDefinition, hitButton, noPlay } from '../e2e/support/story';
 import { shot } from './support/shots';
 
 //  Screenshots of the story-scenes review (.specs/features/story-scenes/ui-review/). Audio is refused so every line types by the clock.
-const SEEN = 'infinity-grove.story-seen';
+const SEEN = 'infinity-grove.story-seen.yan';
 
 const start = async (page, { seen, backend = {} }) => {
     await page.addInitScript(([ key, value ]) => {

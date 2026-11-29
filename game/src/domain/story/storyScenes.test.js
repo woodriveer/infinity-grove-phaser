@@ -191,12 +191,24 @@ describe('sceneToPlay', () => {
         expect(play(null, 1, [ 'prologue' ])).toBeNull();
     });
 
-    it('the first encounter at chapter 2 opens nothing', () => {
-        expect(play(null, 2)).toBeNull();
+    it('the first encounter at chapter 2 opens the prologue the account never watched', () => {
+        expect(play(null, 2)).toBe(PROLOGUE);
     });
 
-    it('a completed campaign on load opens nothing', () => {
-        expect(play(null, null)).toBeNull();
+    it('the first encounter at chapter 2 with the prologue seen opens nothing', () => {
+        expect(play(null, 2, [ 'prologue' ])).toBeNull();
+    });
+
+    it('a completed campaign on load opens the prologue the account never watched', () => {
+        expect(play(null, null)).toBe(PROLOGUE);
+    });
+
+    it('a completed campaign on load with the prologue seen opens nothing', () => {
+        expect(play(null, null, [ 'prologue' ])).toBeNull();
+    });
+
+    it('the first encounter never opens a boss scene, seen or not', () => {
+        expect(play(null, 3, [ 'prologue' ])).toBeNull();
     });
 
     it('moving from chapter 1 to 2 opens the chapter 1 boss scene', () => {

@@ -8,6 +8,9 @@ import { STORY_SCENES } from '../../src/domain/story/storyCatalog.js';
 
 const collecting = process.env.VITE_COVERAGE === 'true';
 const SEEN = JSON.stringify(STORY_SCENES.map((scene) => scene.id));
+//  The seen list is kept per account (infinity-grove.story-seen.<username>); these are the accounts the specs log in with
+const PREFIX = 'infinity-grove.story-seen.';
+const ACCOUNTS = [ 'yan', 'newbie', 'novo', 'ghost' ];
 
 export const test = base.extend({
     //  Every spec starts with every catalog scene seen (spec story-scenes D23), so a chapter 1 battle opens on the fight;
@@ -15,17 +18,29 @@ export const test = base.extend({
     storySeen: [ true, { option: true } ],
     //  A context a test opens itself (browser.newContext) never gets the init script of `page`; the seeded storage reaches it through here
     storageState: async ({ storageState, storySeen, baseURL }, use) => {
-        const seeded = { cookies: [], origins: [ { origin: new URL(baseURL).origin, localStorage: [ { name: 'infinity-grove.story-seen', value: SEEN } ] } ] };
+        const localStorage = ACCOUNTS.map((account) => ({ name: PREFIX + account, value: SEEN }));
+        const seeded = { cookies: [], origins: [ { origin: new URL(baseURL).origin, localStorage } ] };
 
         await use(storySeen && baseURL && typeof storageState !== 'string' ? seeded : storageState);
     },
+    //  On `page` any account counts as having seen every scene: a missing list of an account reads as the seeded one
     page: async ({ page, storySeen }, use, testInfo) => {
         if (storySeen) {
-            await page.addInitScript((seen) => {
-                if (localStorage.getItem('infinity-grove.story-seen') === null) {
-                    localStorage.setItem('infinity-grove.story-seen', seen);
-                }
-            }, SEEN);
+            await page.addInitScript(([ seen, prefix ]) => {
+                const getItem = Storage.prototype.getItem;
+
+                Storage.prototype.getItem = function (key) {
+                    const value = getItem.call(this, key);
+
+                    if (value === null && typeof key === 'string' && key.startsWith(prefix)) {
+                        this.setItem(key, seen);
+
+                        return seen;
+                    }
+
+                    return value;
+                };
+            }, [ SEEN, PREFIX ]);
         }
 
         await use(page);

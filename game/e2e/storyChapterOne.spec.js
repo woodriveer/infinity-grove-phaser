@@ -26,7 +26,7 @@ const bar = (page, which) => page.locator(`.story-bar.is-${which}`);
 
 //  The chapter boss of chapter 1 has 1 health, so the click that follows wins it and chapter 2 opens (the pattern of campaignChapters.spec.js)
 const openChapterOne = async (page) => {
-    await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen', '["prologue"]'));
+    await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
     await noPlay(page);
 
     const started = await startBattle(page, {

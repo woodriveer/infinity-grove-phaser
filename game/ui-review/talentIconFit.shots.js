@@ -10,7 +10,7 @@ const IDS = [ 'COMBO_FURY', 'MINIBOSS_TIME', 'BOSS_DAMAGE', 'CLICK_DAMAGE', 'COM
 
 const start = async (page) => {
     await mockBackend(page, { users: { yan: 'secret123' } });
-    await page.addInitScript((seen) => { localStorage.setItem('infinity-grove.auto-click', 'off'); localStorage.setItem('infinity-grove.story-seen', seen); }, JSON.stringify(STORY_SCENES.map((scene) => scene.id)));
+    await page.addInitScript((seen) => { localStorage.setItem('infinity-grove.auto-click', 'off'); localStorage.setItem('infinity-grove.story-seen.yan', seen); }, JSON.stringify(STORY_SCENES.map((scene) => scene.id)));
 
     const menu = await openMainMenu(page);
 

@@ -191,7 +191,7 @@ test.describe('The Mapa tab and the story replay', () => {
         test.use({ storySeen: false });
 
         test.beforeEach(async ({ page }) => {
-            await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen', '["prologue"]'));
+            await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
         });
 
         test('a player past chapter 1 who never saw the chapter 1 scene finds it on the Mapa', async ({ page }) => {
@@ -205,6 +205,16 @@ test.describe('The Mapa tab and the story replay', () => {
         });
 
         test('at chapter 1 an unseen chapter 1 scene is not listed', async ({ page }) => {
+            await startGame(page);
+
+            await openMapa(page);
+
+            await expect(chip(page)).toBeVisible();
+            await expect(page.getByTestId('story-replay-chapter-1')).toHaveCount(0);
+        });
+
+        test('at chapter 1 the chapter 1 scene another account of this browser saw is not listed', async ({ page }) => {
+            await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.ghost', '["prologue","chapter-1"]'));
             await startGame(page);
 
             await openMapa(page);

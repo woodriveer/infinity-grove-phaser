@@ -36,7 +36,7 @@ export const held = (page) => page.evaluate(() => {
     return [ scene.paused, scene.time.paused, scene.tweens.paused ];
 });
 
-export const seenKey = (page) => page.evaluate(() => localStorage.getItem('infinity-grove.story-seen'));
+export const seenKey = (page) => page.evaluate(() => localStorage.getItem('infinity-grove.story-seen.yan'));
 
 //  The audio of every line is refused, so the lines type and end by the clock
 export const noPlay = (page) => page.addInitScript(() => {

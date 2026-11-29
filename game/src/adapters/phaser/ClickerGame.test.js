@@ -7292,15 +7292,30 @@ describe('ClickerGame story scenes', () => {
         expect(ctx.scene.paused).toBe(false);
     });
 
-    it('a battle that loads at chapter 2 plays nothing and marks nothing', async () => {
+    it('a battle that loads at chapter 2 plays the prologue the account never watched and marks it', async () => {
         await createScene({ seen: [], start: atChapter(2) });
 
-        expect(story.play).not.toHaveBeenCalled();
-        expect(storySeen.list).toEqual([]);
+        expect(story.play).toHaveBeenCalledTimes(1);
+        expect(story.play.mock.calls[0][0].id).toBe('prologue');
+        expect(storySeen.list).toEqual([ 'prologue' ]);
     });
 
-    it('a battle that loads a completed campaign plays nothing', async () => {
+    it('a battle that loads at chapter 2 with the prologue seen plays nothing and marks nothing', async () => {
+        await createScene({ seen: [ 'prologue' ], start: atChapter(2) });
+
+        expect(story.play).not.toHaveBeenCalled();
+        expect(storySeen.list).toEqual([ 'prologue' ]);
+    });
+
+    it('a battle that loads a completed campaign plays the prologue the account never watched', async () => {
         await createScene({ seen: [], start: progress(10, 'CHAPTER_BOSS', 1, true) });
+
+        expect(story.play).toHaveBeenCalledTimes(1);
+        expect(story.play.mock.calls[0][0].id).toBe('prologue');
+    });
+
+    it('a battle that loads a completed campaign with the prologue seen plays nothing', async () => {
+        await createScene({ seen: [ 'prologue' ], start: progress(10, 'CHAPTER_BOSS', 1, true) });
 
         expect(story.play).not.toHaveBeenCalled();
     });
@@ -7336,7 +7351,7 @@ describe('ClickerGame story scenes', () => {
     });
 
     it('an account reset back to chapter 1 plays no scene and keeps the seen list', async () => {
-        const ctx = await createScene({ seen: [], start: atChapter(4) });
+        const ctx = await createScene({ seen: [ 'prologue' ], start: atChapter(4) });
         resetGateway.reset.mockResolvedValue({ reward: 4, crystals: 4, resets: 1, progress: progress() });
 
         ctx.hud('[data-testid="reset-account"]').click();
@@ -7345,7 +7360,7 @@ describe('ClickerGame story scenes', () => {
 
         expect(ctx.scene.session.chapter).toBe(1);
         expect(story.play).not.toHaveBeenCalled();
-        expect(storySeen.list).toEqual([]);
+        expect(storySeen.list).toEqual([ 'prologue' ]);
     });
 
     it('a farm win of a chapter boss plays no scene', async () => {

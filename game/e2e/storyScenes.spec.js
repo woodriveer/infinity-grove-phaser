@@ -216,6 +216,7 @@ test.describe('The prologue', () => {
     });
 
     test('T and B open nothing while a replay plays', async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
         await startQuiet(page, { progress: { yan: { chapter: 2 } } });
 
         await page.getByTestId('hud-farm').click();
@@ -248,21 +249,45 @@ test.describe('The prologue', () => {
         await expect(overlay(page)).toHaveCount(0);
     });
 
-    test('a battle that loads at chapter 2 opens no prologue and writes nothing', async ({ page }) => {
+    test('an account that never watched the prologue watches it on login at chapter 2', async ({ page }) => {
+        await openPrologue(page, { progress: { yan: { chapter: 2 } } });
+
+        await expect(page.locator('.story-kicker')).toHaveText('Ato 1 — Bosque Desperto · Prólogo');
+        expect(await seenKey(page)).toBe('["prologue"]');
+    });
+
+    test('an account that already watched the prologue opens no prologue at chapter 2 and writes nothing', async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
         await startQuiet(page, { progress: { yan: { chapter: 2 } } });
 
         await expect(overlay(page)).toHaveCount(0);
-        expect(await seenKey(page)).toBeNull();
+        expect(await seenKey(page)).toBe('["prologue"]');
     });
 
-    test('a completed campaign opens no prologue', async ({ page }) => {
+    test('an account that never watched the prologue watches it on login with the campaign completed', async ({ page }) => {
+        await openPrologue(page, { progress: { yan: { stage: 1, encounter: 'CHAPTER_BOSS', phase: 1, completed: true } } });
+
+        expect(await seenKey(page)).toBe('["prologue"]');
+    });
+
+    test('a completed campaign with the prologue seen opens no prologue', async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
         await startQuiet(page, { progress: { yan: { stage: 1, encounter: 'CHAPTER_BOSS', phase: 1, completed: true } } });
 
         await expect(overlay(page)).toHaveCount(0);
     });
 
+    test('a new account opens the prologue on a browser where another account already watched every scene', async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.ghost', '["prologue","chapter-1"]'));
+
+        await openPrologue(page);
+
+        expect(await seenKey(page)).toBe('["prologue"]');
+        expect(await page.evaluate(() => localStorage.getItem('infinity-grove.story-seen.ghost'))).toBe('["prologue","chapter-1"]');
+    });
+
     test('a stored value that is not a list opens the prologue and is rewritten', async ({ page }) => {
-        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen', '{"x":1}'));
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '{"x":1}'));
 
         await openPrologue(page);
 
@@ -274,7 +299,7 @@ test.describe('The prologue', () => {
             const setItem = Storage.prototype.setItem;
 
             Storage.prototype.setItem = function (key, value) {
-                if (key === 'infinity-grove.story-seen') { throw new DOMException('refused', 'QuotaExceededError'); }
+                if (key === 'infinity-grove.story-seen.yan') { throw new DOMException('refused', 'QuotaExceededError'); }
 
                 return setItem.call(this, key, value);
             };
@@ -290,7 +315,7 @@ test.describe('The prologue', () => {
     });
 
     test('an account reset back to chapter 1 does not open the prologue', async ({ page }) => {
-        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen', '["prologue"]'));
+        await page.addInitScript(() => localStorage.setItem('infinity-grove.story-seen.yan', '["prologue"]'));
         await startQuiet(page, { progress: { yan: { chapter: 2 } } });
 
         await page.getByTestId('auto-click-button').click();

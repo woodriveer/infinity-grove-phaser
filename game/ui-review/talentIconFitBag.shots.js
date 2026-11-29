@@ -11,7 +11,7 @@ const piece = (id, slot, rarity, heroId = null) => ({ id, slot, rarity, refine: 
 test('bag and hud icons', async ({ page }, testInfo) => {
     await mockBackend(page, { users: { yan: 'secret123' }, wallets: { yan: 50 }, cards: { yan: { copies: { 'kael:0': 1, 'lyra:0': 1 } } },
         equipment: { yan: [ piece('w1', 'WEAPON', 'RARE', 'kael'), piece('l1', 'WEAPON', 'LEGENDARY'), piece('e1', 'RING', 'EPIC'), piece('c1', 'AMULET', 'COMMON') ] }, gifts: { yan: true } });
-    await page.addInitScript((seen) => { localStorage.setItem('infinity-grove.auto-click', 'off'); localStorage.setItem('infinity-grove.story-seen', seen); }, JSON.stringify(STORY_SCENES.map((scene) => scene.id)));
+    await page.addInitScript((seen) => { localStorage.setItem('infinity-grove.auto-click', 'off'); localStorage.setItem('infinity-grove.story-seen.yan', seen); }, JSON.stringify(STORY_SCENES.map((scene) => scene.id)));
     const menu = await openMainMenu(page);
 
     await fillCredentials(menu, 'yan', 'secret123');

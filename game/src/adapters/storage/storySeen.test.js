@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createStorySeen } from './storySeen';
+import { createStorySeen as create, storySeenKey } from './storySeen';
 
-const KEY = 'infinity-grove.story-seen';
+const KEY = 'infinity-grove.story-seen.yan';
+const local = () => globalThis.localStorage;
+//  The list of yan unless a test names another storage or account
+const createStorySeen = (storage = local, owner = () => 'yan') => create(storage, owner);
 const broken = () => ({
     getItem: () => { throw new Error('denied'); },
     setItem: () => { throw new Error('denied'); }
@@ -16,7 +19,7 @@ describe('storySeen', () => {
         expect(createStorySeen().seen()).toEqual([]);
     });
 
-    it('stores a scene under infinity-grove.story-seen and a new instance reads it', () => {
+    it('stores a scene under infinity-grove.story-seen.<username> and a new instance reads it', () => {
         createStorySeen().markSeen('prologue');
 
         expect(localStorage.getItem(KEY)).toBe('["prologue"]');
@@ -95,5 +98,58 @@ describe('storySeen', () => {
         seen.seen().push('chapter-1');
 
         expect(seen.seen()).toEqual([ 'prologue' ]);
+    });
+
+    it('keys the list by the username', () => {
+        expect(storySeenKey('ana')).toBe('infinity-grove.story-seen.ana');
+    });
+
+    it('a new account on the same browser starts with nothing seen', () => {
+        createStorySeen(local, () => 'yan').markSeen('prologue');
+        createStorySeen(local, () => 'yan').markSeen('chapter-1');
+
+        expect(createStorySeen(local, () => 'novo').seen()).toEqual([]);
+        expect(createStorySeen(local, () => 'yan').seen()).toEqual([ 'prologue', 'chapter-1' ]);
+    });
+
+    it('ignores the list of the old browser-wide key', () => {
+        localStorage.setItem('infinity-grove.story-seen', '["prologue","chapter-1"]');
+
+        expect(createStorySeen().seen()).toEqual([]);
+    });
+
+    it('follows the account that is logged in now', () => {
+        let who = 'ana';
+        const seen = createStorySeen(local, () => who);
+
+        seen.markSeen('prologue');
+        who = 'bob';
+
+        expect(seen.seen()).toEqual([]);
+
+        seen.markSeen('chapter-1');
+        who = 'ana';
+
+        expect(seen.seen()).toEqual([ 'prologue' ]);
+        expect(localStorage.getItem('infinity-grove.story-seen.bob')).toBe('["chapter-1"]');
+    });
+
+    it('with no account logged in keeps the list in memory only', () => {
+        const seen = createStorySeen(local, () => null);
+
+        seen.markSeen('prologue');
+
+        expect(seen.seen()).toEqual([ 'prologue' ]);
+        expect(localStorage.length).toBe(0);
+    });
+
+    it('reads the username of the stored session by default', () => {
+        localStorage.setItem('infinity-grove.session', JSON.stringify({
+            user: { username: 'ana' }, accessToken: 'a', refreshToken: 'r', accessTokenExpiresAt: 1, refreshTokenExpiresAt: 2
+        }));
+
+        create().markSeen('prologue');
+
+        expect(localStorage.getItem('infinity-grove.story-seen.ana')).toBe('["prologue"]');
     });
 });
