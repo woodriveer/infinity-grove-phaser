@@ -598,7 +598,8 @@ test.describe('Drag to equip edge scroll', () => {
 
         await drag(page, page.getByTestId('equip-piece-a1'), { x: box.x + box.width / 2, y: box.y + 10 }, { release: false });
 
-        await expect.poll(() => win.evaluate((node) => node.scrollTop)).toBe(0);
+        //  The scroll steps on a 16 ms interval, which a loaded CI runner stretches well past 5 s for the whole window
+        await expect.poll(() => win.evaluate((node) => node.scrollTop), { timeout: 20000 }).toBe(0);
 
         const kael = await centre(page.getByTestId('equip-hero-kael'));
 
@@ -651,7 +652,8 @@ test.describe('Drag to equip edge scroll', () => {
 
         await drag(page, page.getByTestId('equip-slot-kael-WEAPON'), { x: box.x + box.width / 2, y: box.y + box.height - 10 }, { release: false });
 
-        await expect.poll(() => win.evaluate((node) => node.scrollTop)).toBeGreaterThanOrEqual(end - 1);
+        //  The scroll steps on a 16 ms interval, which a loaded CI runner stretches well past 5 s for the whole window
+        await expect.poll(() => win.evaluate((node) => node.scrollTop), { timeout: 20000 }).toBeGreaterThanOrEqual(end - 1);
 
         const last = page.locator('.equip-hero').last();
         const heroId = await last.getAttribute('data-drop-hero');
@@ -685,7 +687,8 @@ test.describe('Drag to equip edge scroll', () => {
         const first = await litHero();
 
         await expect.poll(litHero).not.toBe(first);
-        await expect.poll(() => win.evaluate((node) => node.scrollTop)).toBe(0);
+        //  The scroll steps on a 16 ms interval, which a loaded CI runner stretches well past 5 s for the whole window
+        await expect.poll(() => win.evaluate((node) => node.scrollTop), { timeout: 20000 }).toBe(0);
 
         //  The lit block is the one under the pointer, not only some block that changed. At the top of the window the pointer is over
         //  the header (the leader panel scrolls above the heroes), so nothing is lit: null must match too
