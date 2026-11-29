@@ -15,6 +15,7 @@ import { leaderAttacker } from '../../domain/combat/leaderAttacker';
 import { bossTimeBonusMs, walletCopper, wornBy } from '../../domain/equipment/equipment';
 import { defenseOf, healthText, Monster } from '../../domain/combat/monster';
 import { AffixState, affixDefense, affixText } from '../../domain/combat/monsterAffix';
+import { monsterArtOf, monsterTextureKey } from '../../domain/combat/monsterArt';
 import { clickHits } from '../../domain/heroes/leaderBonus';
 import { ELEMENT_LABELS } from '../../domain/heroes/heroes';
 import { activePassives, fightingAllies, teamActive } from '../../domain/heroes/team';
@@ -47,8 +48,15 @@ const FORMATION = {
 const ALLY_MOVE = { distance: 24, duration: 100 };
 //  Scaled to fit the box and keep the aspect ratio
 const fitScale = (image, box) => Math.min(box.width / image.width, box.height / image.height);
-//  The monster is a translucent cream placeholder until its art arrives
+//  The monster box; an encounter without art yet shows it as a translucent cream placeholder
 const MONSTER = { x: 670, y: 440, width: 220, height: 250, color: 0xf5ead8, fillAlpha: 0.35 };
+//  The painted monster stands on the bottom of the box, fit inside a box of its rank: a common monster is smaller than the box,
+//  a miniboss fills it and a chapter boss spreads wider and a little taller (its top stays under the health bar)
+const MONSTER_ART_BOX = {
+    common: { width: 190, height: 210 },
+    miniboss: { width: 260, height: 250 },
+    boss: { width: 320, height: 265 }
+};
 const HEALTH_BAR = { width: 240, height: 16, gap: 18, backColor: 0x2a1410, fillColor: 0xc0392b };
 const DAMAGE_TEXT = { rise: 40, duration: 800 };
 const DEATH = { fadeDuration: 500, respawnDelay: 1000 };
@@ -224,6 +232,9 @@ export class ClickerGame extends Scene
         this.allySprites = new Map();
         const body = this.add.rectangle(MONSTER.x, MONSTER.y, MONSTER.width, MONSTER.height, MONSTER.color, MONSTER.fillAlpha);
 
+        this.monsterBody = body;
+        this.monsterArt = this.add.image(MONSTER.x, MONSTER.y + MONSTER.height / 2, '__DEFAULT').setOrigin(0.5, 1);
+
         //  The bar is centred above the monster's head
         const barX = MONSTER.x - HEALTH_BAR.width / 2;
         const barY = MONSTER.y - MONSTER.height / 2 - HEALTH_BAR.gap - HEALTH_BAR.height;
@@ -232,7 +243,7 @@ export class ClickerGame extends Scene
 
         const back = this.add.rectangle(barX, barY, HEALTH_BAR.width, HEALTH_BAR.height, HEALTH_BAR.backColor).setOrigin(0, 0);
         this.healthFill = this.add.rectangle(barX, barY, HEALTH_BAR.width, HEALTH_BAR.height, HEALTH_BAR.fillColor).setOrigin(0, 0);
-        this.monsterParts = [ body, back, this.healthFill ];
+        this.monsterParts = [ body, this.monsterArt, back, this.healthFill ];
         this.monsterParts.forEach((part) => part.setAlpha(0));
         this.damageTextY = barY - 8;
         //  The text sits on the bar, same size and centre; it is HTML like every other HUD text (ADR 0004)
@@ -926,6 +937,7 @@ export class ClickerGame extends Scene
         this.showAdds();
         this.updateHealthBar();
         this.monsterParts.forEach((part) => part.setAlpha(1));
+        this.showMonsterArt(encounter);
         renderStageLabel(this.stageHud, encounter.label);
         this.chapterHud.textContent = `Capítulo ${this.session.chapter}`;
         this.showAutoClick();
@@ -1047,6 +1059,26 @@ export class ClickerGame extends Scene
                 .setDepth(TARGET_MARKER.depth);
             this.placeMarker();
         }
+    }
+
+    //  The painted art of the encounter in place of the placeholder box, or the box when it has no art yet
+    showMonsterArt (encounter)
+    {
+        const name = monsterArtOf(encounter, this.session.chapter);
+
+        if (!name || !this.textures.exists(monsterTextureKey(name)))
+        {
+            this.monsterArt.setAlpha(0);
+            return;
+        }
+
+        this.monsterBody.setAlpha(0);
+        this.monsterArt.setTexture(monsterTextureKey(name));
+
+        const kind = encounter.kind === 'FARM' ? encounter.boss?.kind : encounter.kind;
+        const box = { PHASE: MONSTER_ART_BOX.common, MINIBOSS: MONSTER_ART_BOX.miniboss }[kind] ?? MONSTER_ART_BOX.boss;
+
+        this.monsterArt.setScale(fitScale(this.monsterArt, box));
     }
 
     //  The marker stands over the target: a Phaser triangle is centred on its 16 x 10 box, so its centre is 5 px above the tip

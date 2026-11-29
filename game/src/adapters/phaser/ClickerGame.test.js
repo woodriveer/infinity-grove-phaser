@@ -184,6 +184,8 @@ const createScene = async ({ wallet, start = progress(), heroes = heroesResponse
             image.setTexture = (texture) => { image.key = texture; Object.assign(image, size(texture)); return image; };
             image.setScale = (value) => { image.scale = value; return image; };
             image.setDepth = (depth) => { image.depth = depth; return image; };
+            image.alpha = 1;
+            image.setAlpha = (a) => { image.alpha = a; return image; };
             images.push(image);
             return image;
         }),
@@ -241,6 +243,7 @@ const createScene = async ({ wallet, start = progress(), heroes = heroesResponse
         })
     };
     scene.registry = { get: vi.fn(() => services) };
+    scene.textures = { exists: vi.fn((key) => key in textures) };
     scene.sys = { isActive: vi.fn(() => true) };
     scene.tweens = { add: vi.fn((config) => { tweens.push(config); }), killTweensOf: vi.fn() };
     scene.time = {
@@ -544,6 +547,34 @@ describe('ClickerGame ranking board', () => {
     });
 });
 
+describe('ClickerGame monster art', () => {
+    const ART = { 'monster_a1-fire-monster': { width: 512, height: 411 }, 'monster_a1-fire-monster-v2': { width: 512, height: 505 } };
+
+    it('shows the painted monster of the encounter in place of the placeholder box, standing on the bottom of the box', async () => {
+        const ctx = await createScene({ textures: ART });
+
+        expect(ctx.scene.monsterArt.key).toBe('monster_a1-fire-monster');
+        expect(ctx.scene.monsterArt.alpha).toBe(1);
+        expect(ctx.monster.alpha).toBe(0);
+        expect(ctx.scene.monsterArt.y).toBe(440 + 125);
+        expect(ctx.scene.monsterArt.originY).toBe(1);
+        expect(ctx.scene.monsterArt.scale).toBeCloseTo(Math.min(190 / 512, 210 / 411));
+    });
+
+    it('shows the v2 variation on an even phase', async () => {
+        const ctx = await createScene({ textures: ART, start: progress(1, 'PHASE', 2) });
+
+        expect(ctx.scene.monsterArt.key).toBe('monster_a1-fire-monster-v2');
+    });
+
+    it('keeps the placeholder box when the encounter has no art loaded', async () => {
+        const ctx = await createScene();
+
+        expect(ctx.scene.monsterArt.alpha).toBe(0);
+        expect(ctx.monster.alpha).toBe(1);
+    });
+});
+
 describe('ClickerGame monster death', () => {
     const kill = (ctx) => {
         for (let i = 0; i < 10; i++)
@@ -564,7 +595,7 @@ describe('ClickerGame monster death', () => {
         ctx.click();
 
         expect(fadeTween(ctx)).toEqual(expect.objectContaining({ alpha: 0, duration: 500 }));
-        expect(fadeTween(ctx).targets).toEqual([ ctx.monster, ctx.back, ctx.fill ]);
+        expect(fadeTween(ctx).targets).toEqual([ ctx.monster, ctx.scene.monsterArt, ctx.back, ctx.fill ]);
     });
 
     it('sets the health bar fill to 0 px wide on death', async () => {

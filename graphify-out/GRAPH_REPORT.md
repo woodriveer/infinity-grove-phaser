@@ -1,17 +1,17 @@
-# Graph Report - infinity-grove-phaser  (2026-11-28)
+# Graph Report - infinity-grove-phaser  (2026-11-29)
 
 ## Corpus Check
-- 1506 files · ~1,977,035 words
+- 1569 files · ~2,081,120 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: (none) 14, .toml 11, .cmd 2)
 
 ## Summary
-- 17934 nodes · 34763 edges · 1072 communities (968 shown, 104 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 2972 edges (avg confidence: 0.92)
+- 18659 nodes · 36864 edges · 1096 communities (985 shown, 111 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 3263 edges (avg confidence: 0.92)
 - Token cost: 2,481,280 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3f4cb18b`
+- Built from commit: `c51f8a03`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,25 +24,25 @@
 - ClickerGame Combat Loop
 - uiRedesign.spec.js
 - ClickerGame.js
-- Fakes.kt
+- EquipmentRules
 - EquipmentServiceTest
 - ApiExceptionHandler
 - Spec Lessons Playbook
-- teamView.js
+- teamView.test.js
 - E2E Test Helpers
 - Execution Plan
 - Progress Service Tests
 - TalentRules
 - Monster
-- heroes.js
-- PlayerAutoClick
+- Fluxo de Trabalho
+- AutoClickRules
 - ProgressRepository.kt
 - cloudRunRelease.mjs
 - tlc-spec-driven skill (Spec-Driven Development)
 - E2E Fake Backend
 - AutoClickRules
 - composition.js
-- Encounter
+- RankingBoard
 - ProgressControllerIT
 - copyToSupabase.mjs
 - Decisions Log and Agent Team
@@ -53,7 +53,7 @@
 - HeroUi Equipment Panel
 - SessionServiceTest
 - HeroControllerIT
-- HeroUi.test.js
+- Hero Bag Cards Validation
 - talentsView.js
 - Wallet Feature Spec
 - Kael Rig Art Tools
@@ -67,7 +67,7 @@
 - SecurityConfig.kt
 - TeamView
 - PlayerTalents
-- WalletControllerIT
+- storyScenes.spec.js
 - Lessons Script
 - Task Breakdown
 - connectSSE
@@ -75,7 +75,7 @@
 - Normalized Schema Spec
 - Persistent Session Spec
 - AccountResetControllerIT
-- perLevel
+- .first
 - Test
 - SchemaConstraintsIT
 - el
@@ -87,9 +87,9 @@
 - GiftServiceTest
 - connectSSE
 - PreviousBackendCompatibilityIT
-- IntegrationTestBase.kt
+- .users
 - .agents/skills/impeccable/scripts/modern-screenshot.umd.js
-- farmEncounterOf
+- rankings.js
 - backendDeploymjs
 - validate_spec.py
 - .claude/skills/impeccable/scripts/modern-screenshot.umd.js
@@ -153,12 +153,12 @@
 - Kael Cutout Rig body-part sprites on mag
 - Backend ADR 0007: Hero cards
 - FarmServiceTest
-- EquipmentTest
+- PieceRollerTest
 - initGlobalBar
 - TalentRepository
 - setLiveState
 - game
-- ProgressService
+- Encounter
 - setLiveState
 - Bulk sell of bag pieces (Vender varias)
 - Characters Tasks T1-T53
@@ -169,7 +169,7 @@
 - Characters Hero Cards, Bag and Fusion Sp
 - Hero Skills Design
 - Hero Skills Specification
-- Boss Replay Chapters Tasks
+- storyPlayback.test.js
 - Team
 - ProgressTest
 - EquipmentControllerIT
@@ -182,7 +182,7 @@
 - Kael Sheet 2 Index arm parts
 - Game ADR 0007: Modular hexagonal game
 - TeamRepository
-- elementWheel.js
+- UI Redesign (Grove Theme) Design
 - secrets.test.mjs
 - HeroConflictException
 - ApiError
@@ -195,9 +195,9 @@
 - .agents/skills/impeccable/SKILL.md
 - .claude/skills/impeccable/SKILL.md
 - .agents/skills/impeccable/reference/live.md
-- Components
-- Task Breakdown
-- Early Game Rebalance Specification
+- Story Scenes Specification
+- dragEquip.test.js
+- RecordKeeperTest
 - architecturetestjs
 - Game ADR 0001: HTTP client and API layer
 - .claude/skills/impeccable/reference/live.md
@@ -209,7 +209,7 @@
 - Kael Sheet 1 Index 6 numbered part boxes
 - backend-green
 - postgres
-- ResetLegacyTest
+- loggerfactory
 - Game ADR 0004: Testing strategy
 - Entrevista
 - backend
@@ -230,9 +230,9 @@
 - Pre-existing ClickerGame farm mode failures (9e11bf9)
 - EquipmentService
 - publishsh
-- LegacyRepositoryIT
+- RunClock
 - AutoClickServiceTest
-- authApi.test.js
+- Rankings Specification
 - showToast
 - backgroundFight.test.js
 - env
@@ -243,13 +243,13 @@
 - .agents/skills/reversa-designer/SKILL.md
 - proxy
 - .agents/skills/reversa-screen-translator/SKILL.md
-- DropRule
+- DropRuleRepositoryIT.kt
 - UI Polish Tasks
 - .claude/skills/reversa-designer/SKILL.md
 - ProgressRepositoryIT
 - .claude/skills/reversa-screen-translator/SKILL.md
 - ClickerGame.test.js
-- ChapterRepositoryIT
+- ChapterDefinition
 - backend-blue
 - .agents/skills/reversa-pricing-research/SKILL.md
 - talentTreeRework.spec.js
@@ -282,7 +282,7 @@
 - Cenários de Erro e Tratamento
 - Spec: [Nome da Feature]
 - HeroSeedTest
-- Wallet
+- DropRule
 - .heroes
 - TalentTreeReworkMigrationIT
 - Game ADR 0006: Wallet and drops in the game
@@ -327,7 +327,7 @@
 - .agents/skills/reversa-reconstructor/SKILL.md
 - .agents/skills/reversa-reviewer/SKILL.md
 - Guia de Metodologia — Spec-Driven Development
-- Preloader
+- storyScenes.js
 - TalentControllerIT
 - Agentes do Reversa — guia com analogias
 - Politica de pesquisa (research-policy.md)
@@ -354,7 +354,7 @@
 - .agents/skills/reversa-pricing-estimate/SKILL.md
 - Formula de dimensionamento (sizing-formula.md)
 - .agents/skills/reversa-writer/SKILL.md
-- WalletTest
+- DropQueueTest
 - actOnAgentTarget
 - Code City
 - .claude/skills/reversa-curator/SKILL.md
@@ -400,7 +400,7 @@
 - Padrões Highcharts.js
 - .agents/skills/reversa-ideator/SKILL.md
 - Reclassificação durante revisão
-- Talent Tree Rework Design
+- ApiExceptionHandler.kt
 - Catálogo de Gráficos Highcharts
 - New visual work
 - .claude/skills/impeccable/reference/optimize.md
@@ -440,7 +440,7 @@
 - .claude/skills/reversa-pricing/SKILL.md
 - Passo 3, Organização das specs
 - Especificação
-- AutoClickRules
+- RankingControllerIT
 - Requirements: <NOME DA FEATURE>
 - Roadmap: <NOME DA FEATURE>
 - .agents/skills/impeccable/reference/critique.md
@@ -519,7 +519,7 @@
 - Nielsen's 10 Heuristics
 - .claude/skills/impeccable/reference/polish.md
 - .claude/skills/impeccable/reference/quieter.md
-- heroBagCards.spec.js
+- WalletController.kt
 - .claude/skills/reversa-add/SKILL.md
 - Fluxo de Trabalho
 - .claude/skills/reversa-decouple/SKILL.md
@@ -632,10 +632,10 @@
 - Exemplos de Specs: Boa vs. Ruim
 - Rubrica de Avaliação de Specs
 - Estratégias
-- AutoClickConfig.kt
+- main
 - Android platform
 - Persona-Based Design Testing
-- changes.mjs
+- HeroSeederIT
 - Registro de Bugs (Reversa Bugs)
 - .agents/skills/reversa-depth-inspection/SKILL.md
 - Checklist de honra ao paradigma alvo
@@ -686,7 +686,7 @@
 - Impeccable Asset Producer
 - talentTreeBranches.spec.js
 - installation
-- Task Breakdown
+- Combo
 - LegacyRepository.kt
 - interface
 - interface
@@ -826,7 +826,7 @@
 - Template — _reversa_sdd/questions.md
 - interface
 - interface
-- Platform Detection
+- WalletRepository.kt
 - interface
 - interface
 - interface
@@ -950,70 +950,77 @@
 - with
 - Phase 2: Game
 - Operate
-- heroAscension.shots.js
-- heroTeamCombat.spec.js
+- heroTeamPassives.spec.js
+- WalletTest
 - Operate mode depth (and Read notes)
-- Boss Replay Chapters Specification
+- .beaten
 - AutoClickControllerIT
 - Defense Contract Tasks
 - Operate mode depth (and Read notes)
 - Portuguese Text Design
 - talentTreeBranchesCard.spec.js
 - Ato 1 — Bosque Desperto
-- Module `campaign`
+- WalletRepositoryIT
 - StageAddsMigrationIT
-- revealTalent
+- Talent Tree Branches Specification
 - .agents/skills/reversa-docs-publisher/SKILL.md
-- Early Game Rebalance Tasks
+- storyPlayer.test.js
 - ci-summary.mjs
-- Hero Team Tasks
-- createFarmSession
-- .beaten
+- GiftControllerIT
+- TeamServiceTest
+- autoClickState.test.js
 - formatDamage
 - Reset Legacy Drops Tasks
 - .agents/skills/reversa-resume/SKILL.md
-- BossRecordTest
+- Player tables (cascade with `users`)
 - EnemyRepositoryIT
 - .claude/skills/reversa-resume/SKILL.md
 - Infinity Grove — Prompts de Assets dos Monstros (Gemini)
-- heroesApi.test.js
+- EquipmentRefineIT
 - .from
 - uiPolishTalents.spec.js
+- Task Breakdown
 - Execution Plan
 - Talent Tree Rework Specification
 - Fakes.kt
 - minibossAddsSkills.spec.js
-- heroTeamPassives.spec.js
+- minibossAddsTarget.spec.js
 - Round 2 (re-verification, 2026-11-16)
-- SecurityProperties
 - talentTreeRework.shots.js
 - Round 5
 - jobs
 - minibossAdds.spec.js
 - mountVersionLabel
+- HeroUi.test.js
 - Inventory — infinity-grove
+- Drag to Equip Tasks
+- HeroSeeder
 - TeamRepositoryIT
 - TalentConfig.kt
 - sessionStore.js
 - heroTeamField.spec.js
+- ResetRepositoryIT
 - bossReplayChapters.spec.js
 - WalletFlowIT
+- storyCatalog.js
 - heroTeamCombat.spec.js
 - AutoClickRepositoryIT
+- talentTreeBranches.shots.js
 - Diagnostic Scan
 - unifiedDamage.spec.js
 - Diagnostic Scan
 - Miniboss Adds Tasks
 - AutoClickRepository
 - CrystalRepository.kt
-- .users
-- talents.js
+- RefreshTokenRepositoryIT
+- vitest
 - InfinityGroveWsApplicationTests
 - Visualize: Direction Comps & Asset Production
 - Diagnostic Scan
 - Diagnostic Scan
 - Visualize: Direction Comps & Asset Production
 - campaignSession.test.js
+- minibossAdds.shots.js
 - Adaptation Strategies
 - Region map
 - Adaptation Strategies
@@ -1030,52 +1037,66 @@
 - e2e-shard
 - Tech Debt Polish Specification
 - Equipment UI Specification
-- Components
-- TalentRepositoryPort
+- Drag to Equip Validation
+- Rankings Tasks
+- Phase 2: Domain and storage
+- RecordKeeper
+- EquipmentRepository
 - clickPower.spec.js
 - JdbcDatabaseHealthTest.kt
-- ADR 0015: Talent tree rework (retired talents, Fúria crescente and a prerequisite on every talent)
+- HeroRepositoryIT
 - teamClickDamage.shots.js
 - e2e
 - deploy-scripts
 - game-unit
 - mutants
 - Talent Tree Branches Tasks
-- skillCombat.test.js
-- Drag to Equip Design
+- Task Breakdown
+- Phase 3: Game
 - Game Version Label Specification
-- Test
-- Boss Replay Chapters Design
-- AutoClickController.kt
+- SecurityProperties
+- rankings.spec.js
+- equipmentCollection.js
+- Game Version Label Validation
+- UI Redesign (Grove Theme) Tasks
+- .today
 - TalentService
+- portugueseText.spec.js
+- .upgrade
 - heroTeam.shots.js
-- 0016. Several talent levels in one upgrade
-- Equipment Tasks
-- equipmentApi.test.js
+- .levelOf
+- defenseContract.test.js
+- Spec-Anchored Acceptance Criteria
+- Spec-Anchored Acceptance Criteria
+- RankingsMigrationSqlTest
+- ghost
+- Data Model
+- startDrag
+- Fix Plans (route to the user; this is round 3 of 3)
 
 ## God Nodes (most connected - your core abstractions)
-1. `mockBackend()` - 175 edges
-2. `openMainMenu()` - 152 edges
-3. `ClickerGame` - 148 edges
-4. `IntegrationTestBase` - 145 edges
-5. `fillCredentials()` - 144 edges
-6. `activeSceneKeys()` - 134 edges
-7. `Team` - 102 edges
-8. `vitest` - 101 edges
-9. `HeroUi` - 95 edges
-10. `Progress` - 89 edges
+1. `mockBackend()` - 195 edges
+2. `openMainMenu()` - 172 edges
+3. `fillCredentials()` - 161 edges
+4. `IntegrationTestBase` - 152 edges
+5. `ClickerGame` - 152 edges
+6. `activeSceneKeys()` - 151 edges
+7. `Progress` - 122 edges
+8. `vitest` - 115 edges
+9. `Team` - 108 edges
+10. `HeroUi` - 100 edges
 
 ## Surprising Connections (you probably didn't know these)
 - ``drop_rules` (seeded by `ChapterSeeder`, 3 per chapter)` --references--> `ChapterSeeder`  [INFERRED]
   _reversa_sdd/data-dictionary.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/config/ChapterSeeder.kt
 - `Architecture Overview` --references--> `ChapterSeeder`  [INFERRED]
   .specs/features/boss-replay-chapters/design.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/config/ChapterSeeder.kt
-- ``heroes` (seeded by `HeroSeeder`)` --references--> `HeroSeeder`  [INFERRED]
-  _reversa_sdd/data-dictionary.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/config/HeroSeeder.kt
-- ``POST /heroes/{id}/fuse-all` response` --references--> `HeroResponse`  [INFERRED]
-  .specs/features/hero-bag-cards/design.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/HeroController.kt
 - `Backend web` --references--> `StageResponse`  [INFERRED]
   .specs/features/miniboss-adds/design.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/ProgressController.kt
+- `Talent response (`TalentController.kt`)` --references--> `TalentResponse`  [INFERRED]
+  .specs/features/talent-tree-rework/design.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/TalentController.kt
+- `Upgrade request (backend `TalentController`)` --references--> `TalentController`  [INFERRED]
+  .specs/features/ui-polish/design.md → backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/TalentController.kt
 
 ## Import Cycles
 - None detected.
@@ -1137,31 +1158,27 @@
 - **Orina character and skill art set** — art_orina_position_orina, art_orina_meteor_storm_meteor_storm, art_orina_tempest_tempest, art_orina_side_view_magic_image, art_orina_side_view_no_magic_image [INFERRED 0.95]
 - **Seraphine character and skill art set** — art_seraphine_position_seraphine, art_seraphine_bell_ringing_bell_ringing, art_seraphine_blessing_blessing, art_seraphine_holy_light_holy_light, art_seraphine_protection_globe_protection_globe [INFERRED 0.95]
 
-## Communities (1072 total, 104 thin omitted)
+## Communities (1096 total, 111 thin omitted)
 
 ### Community 0 - "RefreshToken"
 Cohesion: 0.07
-Nodes (8): RefreshTokenEntity, JpaRefreshTokenRepository, RefreshTokenRepository, IssuedRefreshToken, RefreshToken, RefreshTokenRepositoryPort, RefreshTokenTest, InMemoryRefreshTokenRepository
+Nodes (8): RefreshTokenEntity, JpaRefreshTokenRepository, RefreshTokenRepository, IssuedRefreshToken, RefreshToken, RefreshTokenTest, InMemoryRefreshTokenRepository, SessionServiceTest
 
 ### Community 1 - ".agents/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
 Nodes (137): applyGlobalBarLabelState(), applyLiveBarPreference(), applyPlaceholderDimensions(), applyPlaceholderSizingStyles(), averageRgb01(), beginEditPin(), bindEditBadgeProxy(), bufferToBase64() (+129 more)
 
-### Community 2 - "HeroServiceTest"
-Cohesion: 0.13
-Nodes (3): CopyKey, PlayerCardsRepositoryIT, HeroServiceTest
-
 ### Community 3 - "SkillCombat"
-Cohesion: 0.07
-Nodes (41): skillOf(), SKILLS, COOLDOWNS, NO_USE, SkillCombat, combat(), clickDamage(), factorOf() (+33 more)
+Cohesion: 0.04
+Nodes (78): SkillCombat, combat(), tickDamage(), Skills (`domain/skills/*`) 🟢, Architecture Overview, Backend: payload (`ProgressController.kt`), Backend: `TalentCatalog` (change), Components (+70 more)
 
 ### Community 4 - "PlayerCards"
-Cohesion: 0.08
-Nodes (8): NothingToFuseException, FuseAllOutcome, PlayerCards, PlayerCardsTest, PlayerCardsRepositoryPort, Backend: `PlayerCards.fuseAll` (domain), T1: PlayerCards.fuseAll and NothingToFuseException [x], Test Coverage Matrix
+Cohesion: 0.10
+Nodes (3): CopyKey, PlayerCardsRepositoryIT, PlayerCardsTest
 
 ### Community 5 - "ClickerGame Combat Loop"
-Cohesion: 0.05
-Nodes (25): ClickerGame, fitScale(), hasModifier(), resetNoticeText(), T18: Claim the gift when the battle starts (`ClickerGame`) [x], Game: `farmView`, `HeroUi`, `ClickerGame`, T11: Earlier chapter farm fight in the scene [x], Game: `ClickerGame` (change) (+17 more)
+Cohesion: 0.04
+Nodes (47): ClickerGame, fitScale(), resetNoticeText(), formatDamage(), T18: Claim the gift when the battle starts (`ClickerGame`) [x], Game: `farmView`, `HeroUi`, `ClickerGame`, T11: Earlier chapter farm fight in the scene [x], Game: `ClickerGame` (change) (+39 more)
 
 ### Community 6 - "uiRedesign.spec.js"
 Cohesion: 0.06
@@ -1169,75 +1186,79 @@ Nodes (38): colorOf(), autoClickOpen(), channels(), chapter(), css(), EMBER_PILL
 
 ### Community 7 - "ClickerGame.js"
 Cohesion: 0.02
-Nodes (94): ADR-0004, ADD_BAR, ADD_BOXES, ADD_BUFF_FONT, ADD_SIZE, AFFIX, ALLY_MOVE, ALLY_TEXT (+86 more)
+Nodes (99): ADR-0004, ADD_BAR, ADD_BOXES, ADD_BUFF_FONT, ADD_SIZE, AFFIX, ALLY_MOVE, ALLY_TEXT (+91 more)
 
-### Community 8 - "Fakes.kt"
-Cohesion: 0.03
-Nodes (58): EquipmentConfig, EquipmentProperties, UuidIdGenerator, AccountResetController, AfterResetResponse, LegacyChapterResponse, LegacyResponse, ResetResponse (+50 more)
-
-### Community 10 - "ApiExceptionHandler"
-Cohesion: 0.08
-Nodes (31): ApiExceptionHandler, ResetChapterMismatchException, ResetConflictException, ResetLockedException, ResetRequestException, AutoClickConflictException, AutoClickLevelMismatchException, AutoClickLockedException (+23 more)
+### Community 8 - "EquipmentRules"
+Cohesion: 0.06
+Nodes (24): EquipmentConfig, EquipmentProperties, UuidIdGenerator, EquipmentRules, EquipmentRepositoryPort, IdGeneratorPort, LegacyRepositoryPort, EquipmentRewards (+16 more)
 
 ### Community 11 - "Spec Lessons Playbook"
 Cohesion: 0.04
 Nodes (59): Candidate to confirmed promotion and quarantine, Confirmed lessons (L-010, L-039), L-001: Assert realised end state of a tween, L-002: Prove fail-fast startup by booting context, L-003: Test cross-module edge case at the boundary, L-004: Assert placeholder entity dimensions from Assumptions, L-005: Put sizes and positions into the AC, L-006: Test adapter omits extra stored data (+51 more)
 
-### Community 12 - "teamView.js"
-Cohesion: 0.06
-Nodes (45): team(), teamModel(), ACTIVE, byId(), cardText(), heroes(), IDS, modelOf() (+37 more)
+### Community 12 - "teamView.test.js"
+Cohesion: 0.23
+Nodes (10): ACTIVE, byId(), cardText(), heroes(), IDS, modelOf(), NAMES, PRICES (+2 more)
 
 ### Community 13 - "E2E Test Helpers"
-Cohesion: 0.03
+Cohesion: 0.02
 Nodes (93): CHAPTER, startGame(), CHAPTER, startGame(), AT_STAGE_4, PIXEL, startGame(), PIECES (+85 more)
 
 ### Community 14 - "Execution Plan"
-Cohesion: 0.09
-Nodes (21): Acceptance (product-owner, 2026-11-17), Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 10: Review fixes, Phase 11: Verifier round 2 fixes, Phase 1: Foundation (+13 more)
+Cohesion: 0.17
+Nodes (12): Execution Plan, Phase 10: Review fixes, Phase 11: Verifier round 2 fixes, Phase 1: Foundation, Phase 2: Skill thumbnails, Phase 3: Battle HUD, top and enemy, Phase 4: Battle controls and overlays, Phase 5: Main menu and preloader (+4 more)
+
+### Community 15 - "Progress Service Tests"
+Cohesion: 0.07
+Nodes (13): Outcome, CLEARED, FAILED, Progress, ProgressPosition, TalentRules, CardRewards, RecordingRecordKeeping (+5 more)
 
 ### Community 16 - "TalentRules"
-Cohesion: 0.12
-Nodes (24): Decision, NotEnoughTalentPointsException, TalentConflictException, TalentLevelMismatchException, TalentLockedException, TalentMaxLevelException, TalentRequestException, TalentAward (+16 more)
+Cohesion: 0.11
+Nodes (25): ADR 0015: Talent tree rework (retired talents, Fúria crescente and a prerequisite on every talent), Consequences, Context, Decision, Expand only, NotEnoughTalentPointsException, TalentConflictException, TalentLevelMismatchException (+17 more)
 
 ### Community 17 - "Monster"
-Cohesion: 0.04
-Nodes (75): addsOf(), MAX_ADD_BUFF, MAX_ADDS, WATER, validBuff(), validHealth(), addName(), Fight (+67 more)
+Cohesion: 0.03
+Nodes (89): calculateDamage(), critOverflow(), effectiveCritChance(), PLAYER, addName(), Fight, guardedDefense(), MAIN_NAME (+81 more)
 
-### Community 18 - "heroes.js"
-Cohesion: 0.07
-Nodes (58): Diretrizes de código, renderBagCards(), renderHeroCard(), renderBagHero(), renderConfirm(), renderFuseAllResult(), renderRow(), draw() (+50 more)
+### Community 18 - "Fluxo de Trabalho"
+Cohesion: 0.14
+Nodes (13): 1. Receber o seed, 2. Escolher paleta, 3. Escolher padrão generativo, 4. Gerar o código, 5. Variantes de tamanho, 6. Salvar e entregar, Diretrizes de código, Diretrizes de qualidade (+5 more)
 
-### Community 19 - "PlayerAutoClick"
-Cohesion: 0.31
-Nodes (4): PlayerAutoClick, AutoClickService, GetAutoClickUseCase, UpgradeAutoClickUseCase
+### Community 19 - "AutoClickRules"
+Cohesion: 0.13
+Nodes (13): AutoClickController, AutoClickResponse, AutoClickStepResponse, AutoClickRules, AutoClickStep, autoClickUnlocked(), PlayerAutoClick, AutoClickService (+5 more)
+
+### Community 20 - "ProgressRepository.kt"
+Cohesion: 0.15
+Nodes (3): JpaProgressRepository, ProgressRepository, ProgressRepositoryPort
 
 ### Community 21 - "cloudRunRelease.mjs"
-Cohesion: 0.07
-Nodes (49): DESCRIBE_ARGS, DESCRIBE_ERROR, describeService(), GCLOUD_SHELL, githubOutput(), HEALTH_TIMEOUT_MS, healthCommit(), imageArgs() (+41 more)
+Cohesion: 0.10
+Nodes (38): DESCRIBE_ARGS, DESCRIBE_ERROR, describeService(), GCLOUD_SHELL, githubOutput(), HEALTH_TIMEOUT_MS, healthCommit(), imageArgs() (+30 more)
 
 ### Community 22 - "tlc-spec-driven skill (Spec-Driven Development)"
-Cohesion: 0.03
-Nodes (40): CHANGELOG.md in Keep a Changelog format (Portuguese), gitops agent (release engineer, Sonnet), report.html release report, SemVer releases from v0.1.0 with GitHub release, Mode 1: test tasks (AC to test map), Mode 2: Verifier, test-engineer agent (Haiku), Test suites (backend JUnit/JaCoCo, game Vitest, Playwright e2e, deploy node --test) (+32 more)
+Cohesion: 0.04
+Nodes (39): CHANGELOG.md in Keep a Changelog format (Portuguese), gitops agent (release engineer, Sonnet), report.html release report, SemVer releases from v0.1.0 with GitHub release, Mode 1: test tasks (AC to test map), Mode 2: Verifier, test-engineer agent (Haiku), Test suites (backend JUnit/JaCoCo, game Vitest, Playwright e2e, deploy node --test) (+31 more)
 
 ### Community 23 - "E2E Fake Backend"
-Cohesion: 0.05
-Nodes (60): LINES, startGame(), AFFIX_TYPES, afterOutcome(), AUTO_CLICK_INTERVALS, AUTO_CLICK_PRICES, beatenBosses(), chapterElements() (+52 more)
+Cohesion: 0.04
+Nodes (65): LINES, startGame(), copiesText(), FULL_BAG, KAEL_LADDER, LAYERS, openBag(), openHero() (+57 more)
 
 ### Community 25 - "composition.js"
-Cohesion: 0.06
-Nodes (35): createAccountResetApi(), createAutoClickApi(), state, createGiftApi(), createHealthApi(), healthApi, httpClient, WAKE_TIMEOUT_MS (+27 more)
+Cohesion: 0.04
+Nodes (44): createAccountResetApi(), createAutoClickApi(), state, createEquipmentApi(), change, equipment, createFarmApi(), state (+36 more)
 
-### Community 26 - "Encounter"
-Cohesion: 0.13
-Nodes (8): CardConfig, CardProperties, RandomChanceRoller, CardDropper, CardDropRates, CardRewards, CardConfigTest, What the code does today (facts, not decisions)
+### Community 26 - "RankingBoard"
+Cohesion: 0.05
+Nodes (22): Own, RankingRepository, Source, ClickPowerResponse, RankingController, RankingEntryResponse, RankingMeResponse, RankingPageResponse (+14 more)
 
 ### Community 27 - "ProgressControllerIT"
-Cohesion: 0.09
-Nodes (25): ProgressControllerIT, Code Quality, Discrimination Sensor, Discrimination Sensor, round 2, Edge Cases, Failures not caused by the feature, Fix 1: Pin the aimed shot under Prisão and Bênção (Minor, owner `test-engineer`), Fix 1: the aimed shot under Prisão and Bênção (+17 more)
+Cohesion: 0.10
+Nodes (20): ProgressControllerIT, Code Quality, Discrimination Sensor, Discrimination Sensor, round 2, Edge Cases, Failures not caused by the feature, Fix 1: Pin the aimed shot under Prisão and Bênção (Minor, owner `test-engineer`), Fix 1: the aimed shot under Prisão and Bênção (+12 more)
 
 ### Community 28 - "copyToSupabase.mjs"
-Cohesion: 0.13
-Nodes (30): check(), copy(), main(), preflight(), LOCAL, runs(), steps(), SUPABASE (+22 more)
+Cohesion: 0.09
+Nodes (43): check(), copy(), main(), preflight(), LOCAL, runs(), steps(), SUPABASE (+35 more)
 
 ### Community 29 - "Decisions Log and Agent Team"
 Cohesion: 0.09
@@ -1248,8 +1269,8 @@ Cohesion: 0.09
 Nodes (37): ADD_BUFFS, AFFIX_TABLE, affixAmount(), AFTER_BOSS, AFTER_PHASE, BEATS, bossElement(), bossEnemy() (+29 more)
 
 ### Community 31 - "el"
-Cohesion: 0.06
-Nodes (57): BADGED, DEFAULT_POSITION, HUD, ICONS, LEADER, NOTICE, PANEL, SCREENS (+49 more)
+Cohesion: 0.03
+Nodes (130): Diretrizes de código, BADGED, badgeHtml(), buttonHtml(), DEFAULT_POSITION, HUD, ICONS, keyHtml() (+122 more)
 
 ### Community 32 - "Bulk Sell Feature"
 Cohesion: 0.09
@@ -1257,35 +1278,35 @@ Nodes (33): BatchSaleResponse { equipment, wallet, sold, earned }, Bulk Sell Tas
 
 ### Community 33 - "FarmBoss"
 Cohesion: 0.08
-Nodes (20): FarmBossResponse, FarmController, FarmResultResponse, FarmStateResponse, FarmBoss, FarmResult, FarmState, Outcome (+12 more)
+Nodes (17): FarmBossResponse, FarmController, FarmResultResponse, FarmStateResponse, DropResponse, FarmResult, FarmState, FarmService (+9 more)
 
 ### Community 34 - "HeroUi Equipment Panel"
-Cohesion: 0.06
-Nodes (21): HeroUi, createUi(), cancel(), farmMapPosition(), T17: Gift notice in `HeroUi` [x], Assumptions & Open Questions, T10: Rever chefes loads, switches and reopens chapters [x], T20: Closing Rever chefes drops a pending chapter load [x] (+13 more)
+Cohesion: 0.05
+Nodes (41): HeroUi, createUi(), cancel(), Phase 5: Game wiring and views, T14: Gift API adapter and composition [x], T15: Gift claim service (`giftClaim.js`) [x], T16: Staff tile icon and style [x], T17: Gift notice in `HeroUi` [x] (+33 more)
 
 ### Community 35 - "SessionServiceTest"
-Cohesion: 0.10
-Nodes (5): Sha256RefreshTokenSecrets, RefreshTokenSecretPort, Sha256RefreshTokenSecretsTest, FakeRefreshTokenSecrets, SessionServiceTest
+Cohesion: 0.12
+Nodes (4): Sha256RefreshTokenSecrets, RefreshTokenSecretPort, Sha256RefreshTokenSecretsTest, FakeRefreshTokenSecrets
 
 ### Community 36 - "HeroControllerIT"
 Cohesion: 0.14
 Nodes (8): HeroControllerIT, P1: Centered rarity gems ⭐ MVP, P1: Fundir tudo on the screen ⭐ MVP, P1: Fundir tudo on the server ⭐ MVP, P1: Fusion ladder of a hero ⭐ MVP, P1: One card per hero ⭐ MVP, P2: One way into the cards, User Stories
 
-### Community 37 - "HeroUi.test.js"
-Cohesion: 0.05
-Nodes (41): badgeHtml(), buttonHtml(), keyHtml(), catalog(), CHAPTER_5, flush(), hero(), open() (+33 more)
+### Community 37 - "Hero Bag Cards Validation"
+Cohesion: 0.11
+Nodes (17): Discrimination Sensor, Edge Cases, Fix Plans, Hero Bag Cards Validation, P1: Centered rarity gems, P1: Fundir tudo on the screen, P1: Fundir tudo on the server, P1: Fusion ladder (+9 more)
 
 ### Community 38 - "talentsView.js"
-Cohesion: 0.04
-Nodes (97): iconWithFallback(), actionKind(), art(), EMPTY_DETAIL_TEXT, GLYPHS, kindOf(), patchUpgradeButton(), percent() (+89 more)
+Cohesion: 0.02
+Nodes (177): hasModifier(), pointsOf(), talentsAnswer(), talentTree(), createShiftKey(), iconWithFallback(), actionKind(), art() (+169 more)
 
 ### Community 39 - "Wallet Feature Spec"
 Cohesion: 0.11
 Nodes (24): Wallet Design, DropRollerPort / RandomDropRoller, DropRule / DropTable, LevelDrops (queue + allowance bucket), Wallet domain (open, refreshed, credit, coins), WalletController, WalletRepositoryPort (PESSIMISTIC_WRITE lock), WalletService (+16 more)
 
 ### Community 40 - "Kael Rig Art Tools"
-Cohesion: 0.17
-Nodes (16): affine(), assemble(), main(), place(), crop(), cutout(), main(), bounds() (+8 more)
+Cohesion: 0.14
+Nodes (19): affine(), assemble(), main(), place(), crop(), cutout(), main(), bounds() (+11 more)
 
 ### Community 41 - ".claude/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
@@ -1304,7 +1325,7 @@ Cohesion: 0.11
 Nodes (28): Campaign Chapters Design, CardDrops minOf(chapter + 1, MAX_CHAPTER), ChapterDefinition (healthFactor, defenseBonus, coinFactor, dropRules), ChapterOrder.MAX_CHAPTER = 15 (element cycles every 5), ChapterSeeder (seeds 1..MAX_CHAPTER, inserts only missing), formatDamage, formatShort (K/M/B/T) in numberFormat.js, Progress.withNextChapterOpen (+20 more)
 
 ### Community 45 - "Existing Components to Leverage"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (7): JdbcDatabaseHealth, HealthController, HealthResponse, DatabaseHealthPort, FixedDatabaseHealth, HealthControllerTest, Test Coverage Matrix
 
 ### Community 47 - "CardsAtomicityIT.kt"
@@ -1316,8 +1337,12 @@ Cohesion: 0.15
 Nodes (3): ProblemAuthenticationEntryPoint, SecurityConfig, Code Quality
 
 ### Community 49 - "TeamView"
-Cohesion: 0.13
-Nodes (13): TeamResponse, TeamController, TeamPurchaseResponse, TeamSaveResponse, LeaderChange, SlotPurchase, TeamView, TeamService (+5 more)
+Cohesion: 0.09
+Nodes (23): TeamResponse, TeamController, TeamPurchaseResponse, TeamSaveResponse, LeaderChange, SlotPurchase, TeamView, InvalidTeamException (+15 more)
+
+### Community 51 - "storyScenes.spec.js"
+Cohesion: 0.08
+Nodes (36): camera(), FACES, LINES, openChapterOne(), overlay(), SPEAKERS, COMPLETED, openMapa() (+28 more)
 
 ### Community 52 - "Lessons Script"
 Cohesion: 0.18
@@ -1325,7 +1350,7 @@ Nodes (19): _auto_prune(), cmd_add(), cmd_init(), cmd_list(), cmd_penalize(), cm
 
 ### Community 53 - "Task Breakdown"
 Cohesion: 0.04
-Nodes (47): Deferred review findings, Phase 11 notes: closing the Verifier round 2 FAIL, T10: The element that beats an enemy [x], T11: Weak element chip above the enemy line [x], T12: Hero rail of framed squares [x], T13: Parchment battle bar, dark leader card and framed skills [x], T15: Open the auto click window in the existing browser tests [x], T16: Round auto click and farm buttons, the auto click window [x] (+39 more)
+Nodes (46): Deferred review findings, Phase 11 notes: closing the Verifier round 2 FAIL, T10: The element that beats an enemy [x], T11: Weak element chip above the enemy line [x], T12: Hero rail of framed squares [x], T15: Open the auto click window in the existing browser tests [x], T16: Round auto click and farm buttons, the auto click window [x], T17: Dim layer, pause card and reset card [x] (+38 more)
 
 ### Community 54 - "connectSSE"
 Cohesion: 0.06
@@ -1343,17 +1368,17 @@ Nodes (24): Normalized Schema Context, Deferred: per-stage card/equipment drop c
 Cohesion: 0.12
 Nodes (26): Persistent Session Design, authApi (raw axios, no interceptors), httpClient auth interceptors (skipAuth), JwtAccessTokenIssuer (NimbusJwtEncoder HS256), MainMenu restore/logout flow, RefreshToken domain model, SecurityConfig (stateless JWT resource server), sessionManager (single-flight refresh) (+18 more)
 
-### Community 59 - "perLevel"
-Cohesion: 0.09
-Nodes (25): bossHealth(), perLevel(), P1: Critical hits are a talent path ⭐ MVP, P1: Every chapter grows inside the chapter ⭐ MVP, P1: Monster affixes ⭐ MVP, P1: The flat talent no longer decides the early game ⭐ MVP, P1: The player sees the affix ⭐ MVP, User Stories (+17 more)
+### Community 59 - ".first"
+Cohesion: 0.04
+Nodes (49): EnemyStatsTest, bossHealth(), seededDefinition(), perLevel(), P1: Critical hits are a talent path ⭐ MVP, P1: Every chapter grows inside the chapter ⭐ MVP, P1: Monster affixes ⭐ MVP, P1: The flat talent no longer decides the early game ⭐ MVP (+41 more)
 
 ### Community 62 - "el"
 Cohesion: 0.04
-Nodes (88): Equipment UI Tasks, button(), rarityButton(), renderBulkSellBar(), bar(), rarities(), button(), EMPTY_TEXT (+80 more)
+Nodes (86): Equipment UI Tasks, equipmentCollection.transferSet, button(), rarityButton(), renderBulkSellBar(), bar(), rarities(), button() (+78 more)
 
 ### Community 63 - "ref_node_fs"
 Cohesion: 0.08
-Nodes (28): backend, game, ROOT, yaml, main(), machine(), STATE, REGRESSION_IMAGE (+20 more)
+Nodes (27): backend, game, ROOT, yaml, main(), machine(), STATE, changedFiles() (+19 more)
 
 ### Community 64 - "WalletLedger"
 Cohesion: 0.14
@@ -1373,35 +1398,35 @@ Nodes (24): Battle HUD (stage/phase pill, currencies, element wheel, side menu, 
 
 ### Community 68 - "GiftServiceTest"
 Cohesion: 0.03
-Nodes (41): SaoPauloGiftCalendar, GiftRepository, JpaPlayerGiftRepository, PlayerGiftEntity, AffixResponse, EquipmentDropResponse, PieceResponse, GiftClaimResponse (+33 more)
+Nodes (46): SaoPauloGiftCalendar, GiftRepository, JpaPlayerGiftRepository, PlayerGiftEntity, AffixResponse, EquipmentDropResponse, PieceResponse, GiftClaimResponse (+38 more)
 
 ### Community 69 - "connectSSE"
 Cohesion: 0.06
 Nodes (90): abortSvelteComponentInjection(), applyParamDefaults(), applyParamValue(), applySavedSessionMeta(), buildParamsPanel(), captureAndEmit(), checkpointPayload(), cleanup() (+82 more)
 
 ### Community 70 - "PreviousBackendCompatibilityIT"
-Cohesion: 0.06
-Nodes (26): PreviousBackendCompatibilityIT, API (T3), Architecture Overview, Backend entity and repository (T2), Code Reuse Analysis, Components, Defense Contract Design, Error Handling Strategy (+18 more)
+Cohesion: 0.10
+Nodes (10): PreviousBackendCompatibilityIT, P1: Fixtures in the new shape ⭐ MVP, P1: One defense column, safe for the backend before it ⭐ MVP, P1: The backend reads and writes only `defense` ⭐ MVP, P1: The contract drops the old columns ⭐ MVP, P1: The game reads `defense` only ⭐ MVP, P1: The payload answers `defense` only ⭐ MVP, User Stories (+2 more)
 
-### Community 71 - "IntegrationTestBase.kt"
-Cohesion: 0.12
-Nodes (8): ChanceTestConfiguration, ControllableChanceRoller, ControllableGiftCalendar, GiftCalendarTestConfiguration, PostgresTestConfiguration, Code Reuse Analysis, T9: `POST /gifts/claim` [x], T6: The tests never reach Supabase [x]
+### Community 71 - ".users"
+Cohesion: 0.09
+Nodes (12): RankingEntry, RankingRepositoryIT, RankingsMigrationIT, lastGet(), AC to assertion table, Author check, CI, Edge Cases (+4 more)
 
 ### Community 72 - ".agents/skills/impeccable/scripts/modern-screenshot.umd.js"
 Cohesion: 0.09
 Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
-### Community 73 - "farmEncounterOf"
-Cohesion: 0.10
-Nodes (17): Campaign, farmEncounterOf(), at(), Backend 🟢, Game 🟢, Module `farm`, Game: domain helpers, T6: Farm fight of a given definition and its label [x] (+9 more)
+### Community 73 - "rankings.js"
+Cohesion: 0.09
+Nodes (36): COINS, renderChapters(), renderRanking(), renderRow(), renderState(), renderTable(), renderTabs(), renderValue() (+28 more)
 
 ### Community 74 - "backendDeploymjs"
-Cohesion: 0.11
-Nodes (26): deployBackend(), failures, STATE, switchLine(), KEEP_MS, rollback(), sweepPrevious(), STATE (+18 more)
+Cohesion: 0.10
+Nodes (29): deployBackend(), failures, STATE, switchLine(), KEEP_MS, rollback(), sweepPrevious(), STATE (+21 more)
 
 ### Community 75 - "validate_spec.py"
-Cohesion: 0.16
-Nodes (11): check(), main(), read_message(), _autodetect(), check(), classify_ears(), is_separator(), main() (+3 more)
+Cohesion: 0.15
+Nodes (12): Conventional Commits 1.0.0 format, check(), main(), read_message(), _autodetect(), check(), classify_ears(), is_separator() (+4 more)
 
 ### Community 76 - ".claude/skills/impeccable/scripts/modern-screenshot.umd.js"
 Cohesion: 0.09
@@ -1412,23 +1437,23 @@ Cohesion: 0.08
 Nodes (54): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+46 more)
 
 ### Community 78 - "UserControllerIT"
-Cohesion: 0.08
-Nodes (18): AuthControllerIT, UserControllerIT, Amends, Edge Cases, Goals, Out of Scope, P1: Error lines in Portuguese by code ⭐ MVP, P1: No English left on the main screens ⭐ MVP (+10 more)
+Cohesion: 0.06
+Nodes (19): AuthControllerIT, UserControllerIT, WalletControllerIT, Amends, Edge Cases, Goals, Out of Scope, P1: Error lines in Portuguese by code ⭐ MVP (+11 more)
 
 ### Community 79 - "EnemyStats"
-Cohesion: 0.08
-Nodes (32): ChapterAffixEntity, ChapterEntity, enemy(), EnemyEntity, StageAddEntity, StageAffixEntity, StageEntity, ChapterRepository (+24 more)
+Cohesion: 0.13
+Nodes (14): ChapterAffixEntity, ChapterEntity, EnemyEntity, StageAddEntity, StageAffixEntity, StageEntity, ChapterRepository, JpaChapterAffixRepository (+6 more)
 
 ### Community 80 - "Equipment Design"
-Cohesion: 0.19
-Nodes (11): Equipment Design, equipment_pieces table, EquipmentRewards, EquipmentService, PieceRoller, PlayerEquipment, Affix bands per rarity, Equipment Specification (+3 more)
+Cohesion: 0.15
+Nodes (16): Equipment Design, equipment_pieces table, EquipmentRewards, EquipmentService, PieceRoller, PlayerEquipment, WalletLedger.setBase, Affix bands per rarity (+8 more)
 
 ### Community 81 - "User"
-Cohesion: 0.04
-Nodes (25): UserRepository, BCryptPasswordHasher, AuthController, RefreshTokenRequest, AuthResponse, CreateUserRequest, LoginRequest, UpdatePasswordRequest (+17 more)
+Cohesion: 0.03
+Nodes (32): JpaUserRepository, UserRepository, BCryptPasswordHasher, AuthController, RefreshTokenRequest, AuthResponse, CreateUserRequest, LoginRequest (+24 more)
 
 ### Community 82 - "ProgressController.kt"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (13): AddResponse, ChapterResponse, EnemyStatsResponse, MonsterAffixResponse, ProgressController, ProgressResponse, StageResponse, InvalidOutcomeException (+5 more)
 
 ### Community 84 - "initPageChat"
@@ -1441,11 +1466,11 @@ Nodes (43): addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRe
 
 ### Community 87 - "minibossAdds.shots.js"
 Cohesion: 0.03
-Nodes (58): skipSplash(), PIECES, AT_CHAPTER_3, CHAPTER_2, nature, start(), BAG, BAG_RARITIES (+50 more)
+Nodes (66): logIn(), serverDown(), registryValue(), SESSION_KEY, storedSession(), PIECES, AT_CHAPTER_3, CHAPTER_2 (+58 more)
 
 ### Community 88 - "Code Analysis — infinity-grove"
-Cohesion: 0.12
-Nodes (16): Backend 🟢, Boot (`main.js`) 🟢, Code Analysis — infinity-grove, Composition (`composition.js`) 🟢, Game, Game 🟢, Game 🟢, Module `account-reset` (+8 more)
+Cohesion: 0.14
+Nodes (13): Boot (`main.js`) 🟢, Code Analysis — infinity-grove, Composition (`composition.js`) 🟢, Game, Game 🟢, Module `account-reset`, Module `deploy`, Module `game-shell` (+5 more)
 
 ### Community 89 - "skillLevel.js"
 Cohesion: 0.13
@@ -1464,12 +1489,16 @@ Cohesion: 0.10
 Nodes (20): Charge (Kael skill), Kael Charge skill art, Dimensional Cut (Kael skill), Kael Dimensional Cut skill art, Kael turnaround sheet (front/side/back), Kael (bearded warrior in bark-and-moss armor, amber crystal sword, tree-emblem wooden shield, tattered green cape), Kael combat stance art, Kael Scream skill art (+12 more)
 
 ### Community 93 - "Ato 1 — Bosque Desperto (capítulos 1 a 5)"
-Cohesion: 0.12
-Nodes (16): 10. `a1-darkness-miniboss.png` — Cobra-Real Umbral, 11. `boss-c01.png` — Serpente Umbral, a Devoradora da Clareira, 12. `boss-c02.png` — Urso Fornalha, 13. `boss-c03.png` — Pantera do Brejo, 14. `boss-c04.png` — Rei-Javali Espinheiro, 15. `boss-c05.png` — Coruja Áurea, Guardiã da Seiva, 1. `a1-fire-monster.png` — Raposa Brasa, 2. `a1-water-monster.png` — Gato-do-Brejo (+8 more)
+Cohesion: 0.10
+Nodes (21): 10. `a1-darkness-miniboss.png` — Cobra-Real Umbral, 11. `boss-c01.png` — Serpente Umbral, a Devoradora da Clareira, 12. `boss-c02.png` — Urso Fornalha, 13. `boss-c03.png` — Pantera do Brejo, 14. `boss-c04.png` — Rei-Javali Espinheiro, 15. `boss-c05.png` — Coruja Áurea, Guardiã da Seiva, 1. `a1-fire-monster.png` — Raposa Brasa, 1b. `a1-fire-monster-v2.png` — Raposa Fumegante (+13 more)
 
 ### Community 94 - "splashPlan.js"
 Cohesion: 0.14
 Nodes (19): Splash, createSplash(), gameObject(), branchTip(), clamp01(), CRYSTAL_COLORS, crystalLayout(), crystalPoints() (+11 more)
+
+### Community 96 - "ChapterSeederIT"
+Cohesion: 0.11
+Nodes (4): DropRuleEntity, DropRuleRepository, JpaDropRuleRepository, ChapterSeederIT
 
 ### Community 97 - "el"
 Cohesion: 0.08
@@ -1488,16 +1517,16 @@ Cohesion: 0.08
 Nodes (54): agentHasWorkInFlight(), armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer() (+46 more)
 
 ### Community 101 - "sensor.mjs"
-Cohesion: 0.16
-Nodes (10): env, keep, playwrightArgs, status, applyMutant(), gitPorcelain(), main(), MutantError (+2 more)
+Cohesion: 0.38
+Nodes (6): applyMutant(), gitPorcelain(), main(), MutantError, runSensor(), summary()
 
 ### Community 102 - "Piece"
 Cohesion: 0.04
-Nodes (36): EquipmentRepository, JpaPieceRepository, PieceEntity, Affix, AffixType, ARMOR_PIERCE_PCT, BOSS_DAMAGE_PCT, BOSS_TIME_SECONDS (+28 more)
+Nodes (35): PieceEntity, Affix, AffixType, ARMOR_PIERCE_PCT, BOSS_DAMAGE_PCT, BOSS_TIME_SECONDS, CLICK_DAMAGE_PCT, CRIT_CHANCE (+27 more)
 
 ### Community 103 - "affixFight.js"
 Cohesion: 0.06
-Nodes (42): COMPLETED, LYRA_IN_SLOT_1, pause(), setHealth(), setHealth(), TYPE_COLOUR, TYPE_ICON, advance() (+34 more)
+Nodes (45): COMPLETED, LYRA_IN_SLOT_1, pause(), setHealth(), setHealth(), TYPE_COLOUR, TYPE_ICON, advance() (+37 more)
 
 ### Community 104 - "Prompts prontos — 18 ícones dos graus 2 e 3"
 Cohesion: 0.10
@@ -1529,7 +1558,7 @@ Nodes (18): Orina Meteor Storm concept art, Meteor Storm (Orina skill: green run
 
 ### Community 111 - "landTeam"
 Cohesion: 0.04
-Nodes (65): heroEntry(), heroesResponse(), heroSkills(), teamHeroes(), teamPayload(), allyDamagePerClick(), landTeam(), hitter() (+57 more)
+Nodes (60): heroEntry(), heroesResponse(), heroSkills(), teamHeroes(), teamPayload(), landTeam(), hitter(), one() (+52 more)
 
 ### Community 112 - "Catálogo de Gráficos Highcharts"
 Cohesion: 0.10
@@ -1569,7 +1598,7 @@ Nodes (47): agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesign
 
 ### Community 121 - "argparse"
 Cohesion: 0.04
-Nodes (42): analyze_series(), is_temporal(), main(), suggest_charts(), detect_encoding(), main(), parse_csv(), parse_excel() (+34 more)
+Nodes (32): main(), sample_column(), sample_funnel(), sample_gauge(), sample_heatmap(), sample_line(), sample_pie(), sample_sankey() (+24 more)
 
 ### Community 123 - "skillsAllspecjs"
 Cohesion: 0.15
@@ -1592,16 +1621,20 @@ Cohesion: 0.20
 Nodes (13): combo.js combo cap min(streak, COMBO), Talent Points Tasks, e2e fakeBackend.js, NOT_ENOUGH_TALENT_POINTS error, ProgressService first-clear award, talent_point_awards table, TalentService (points spend under progress lock), talentsView.js Talentos screen (+5 more)
 
 ### Community 128 - "Modules identified"
-Cohesion: 0.09
-Nodes (22): FuseAllResponse, HeroController, HeroesResponse, HeroResponse, LeaderResponse, SkillResponse, FuseAllView, HeroesView (+14 more)
+Cohesion: 0.10
+Nodes (24): FuseAllResponse, HeroController, HeroesResponse, HeroResponse, LeaderResponse, SkillResponse, HeroNotFoundException, FuseAllView (+16 more)
 
 ### Community 129 - ".equip"
 Cohesion: 0.13
 Nodes (14): Assumptions & Open Questions, Drag to Equip Specification, Edge Cases, Goals, Out of Scope, P1: Cancel a drag ⭐ MVP, P1: Drop a piece on a hero to equip it ⭐ MVP, P1: See what is being dragged and where it lands ⭐ MVP (+6 more)
 
+### Community 130 - "FarmControllerIT"
+Cohesion: 0.10
+Nodes (21): FarmControllerIT, Acceptance of Phase 8 (product-owner, 2026-11-17, TD-009), Acceptance (product-owner, 2026-11-17), Boss Replay Chapters Tasks, Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands (+13 more)
+
 ### Community 131 - "Ato 2 — Raízes Profundas (capítulos 6 a 10)"
-Cohesion: 0.12
-Nodes (16): 16. `a2-fire-monster.png` — Salamandra de Magma, 17. `a2-water-monster.png` — Axolote Cego, 18. `a2-nature-monster.png` — Toupeira Raiz, 19. `a2-light-monster.png` — Morceguinho Albino, 20. `a2-darkness-monster.png` — Aranha das Raízes, 21. `a2-fire-miniboss.png` — Salamandra-Forja, 22. `a2-water-miniboss.png` — Sapo das Cavernas, 23. `a2-nature-miniboss.png` — Texugo Couraçado (+8 more)
+Cohesion: 0.10
+Nodes (21): 16. `a2-fire-monster.png` — Salamandra de Magma, 16b. `a2-fire-monster-v2.png` — Salamandra de Escória, 17. `a2-water-monster.png` — Axolote Cego, 17b. `a2-water-monster-v2.png` — Sapinho Cego da Gruta, 18. `a2-nature-monster.png` — Toupeira Raiz, 18b. `a2-nature-monster-v2.png` — Texugo de Musgo, 19. `a2-light-monster.png` — Morceguinho Albino, 19b. `a2-light-monster-v2.png` — Morcego de Cristal (+13 more)
 
 ### Community 132 - "Skill Mechanics table 15 skills"
 Cohesion: 0.18
@@ -1620,12 +1653,8 @@ Cohesion: 0.16
 Nodes (12): ProgressService, Backend ADR 0007: Hero cards, CardDropper / CardRewards server-rolled drops, ChanceRollerPort, ChapterOrder by starting element, PlayerCards aggregate, PieceRoller, Game ADR 0009: Hero cards in the game (+4 more)
 
 ### Community 136 - "FarmServiceTest"
-Cohesion: 0.11
-Nodes (3): BossRecord, SequenceChanceRoller, FarmServiceTest
-
-### Community 137 - "EquipmentTest"
 Cohesion: 0.08
-Nodes (3): EquipmentTest, PieceRollerTest, Script
+Nodes (6): BossRecord, FarmBoss, BossRecordTest, SequenceChanceRoller, FarmServiceTest, Card drops (`domain/CardDrops.kt`, `service/CardRewards.kt`) 🟢
 
 ### Community 138 - "initGlobalBar"
 Cohesion: 0.07
@@ -1643,9 +1672,9 @@ Nodes (47): beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking
 Cohesion: 0.15
 Nodes (12): concurrency, cancel-in-progress, group, env, IMAGE, if, needs, runs-on (+4 more)
 
-### Community 142 - "ProgressService"
-Cohesion: 0.17
-Nodes (9): DropResponse, CardDrop, ProgressView, ProgressService, GetProgressUseCase, OutcomeResult, ReportOutcomeUseCase, `ProgressService` 🟢 (+1 more)
+### Community 142 - "Encounter"
+Cohesion: 0.05
+Nodes (43): ChapterNotFoundException, CardDrop, CardDropper, EquipmentDrop, Encounter, CHAPTER_BOSS, MINIBOSS, PHASE (+35 more)
 
 ### Community 143 - "setLiveState"
 Cohesion: 0.12
@@ -1683,13 +1712,13 @@ Nodes (7): Carrilhão da Aurora time shield (+4 s), Hero Skills Context, Hero Sk
 Cohesion: 0.22
 Nodes (8): Hero Skills Specification, Bomba de Veneno poison stacks (max 3), Requirements SKILL-01..SKILL-08, Hero Skills Validation, Hero skills discrimination sensor (50 mutants, 0 survivors), Mutant M1b (critical flag dropped for ticks/aimed shot), Mutants N4/N5 (partial pause), Verdict PASS iteration 3 (799 unit tests)
 
-### Community 153 - "Boss Replay Chapters Tasks"
+### Community 153 - "storyPlayback.test.js"
 Cohesion: 0.10
-Nodes (19): Acceptance of Phase 8 (product-owner, 2026-11-17, TD-009), Acceptance (product-owner, 2026-11-17), Boss Replay Chapters Tasks, Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, If the owner changes a default (+11 more)
+Nodes (36): playStory(), setStoryMuted(), CHEVRON(), createStoryStage(), svg(), advanceStory(), AUTO_ADVANCE_MS, cameraOf() (+28 more)
 
 ### Community 154 - "Team"
-Cohesion: 0.08
-Nodes (12): ADR 0013: Hero team (ally slots bought with copper, one row per player), Alternatives considered, Consequences, Context, Decision, Team, TeamRepositoryPort, TeamTest (+4 more)
+Cohesion: 0.10
+Nodes (8): ADR 0013: Hero team (ally slots bought with copper, one row per player), Alternatives considered, Consequences, Context, Decision, Team, TeamTest, P1: Team and slots on the backend (TEAM-01 to TEAM-04)
 
 ### Community 157 - "mode"
 Cohesion: 0.18
@@ -1700,7 +1729,7 @@ Cohesion: 0.06
 Nodes (43): addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRestoreManualEditElement(), collectEditableTextRows(), visit(), collectManualContextPieces(), walk() (+35 more)
 
 ### Community 159 - "NotEnoughCopperException"
-Cohesion: 0.19
+Cohesion: 0.23
 Nodes (9): EquipmentConflictException, EquipmentRequestException, InvalidAffixException, InvalidSellBatchException, MaxRefineException, NoAffixLeftException, NotEnoughCopperException, RefineTooLowException (+1 more)
 
 ### Community 160 - "specifymd reference"
@@ -1712,8 +1741,8 @@ Cohesion: 0.23
 Nodes (11): Lyra Folhaveloz (NATURE, Arqueira), Click combo (+1% per click, max 50%, 1500 ms timeout), Click Power Specification, Combo HUD text (combo-hud), leaderAttacker pure attacker builder, Lyra double critical click (30%), PWR-01..PWR-06 requirements, Leader star bonus table (+3 more)
 
 ### Community 162 - "Drops Design"
-Cohesion: 0.27
-Nodes (9): ClickerGame scene (wallet wiring), Drops Design, httpClient (Bearer + 401 refresh), Monster level, walletApi, WalletLedger, Copper/silver/gold carry (100:1), Drops Specification (+1 more)
+Cohesion: 0.30
+Nodes (8): ClickerGame scene (wallet wiring), Drops Design, httpClient (Bearer + 401 refresh), Monster level, walletApi, WalletLedger, Copper/silver/gold carry (100:1), Drops Specification
 
 ### Community 163 - "Kael Sheet 2 Index arm parts"
 Cohesion: 0.23
@@ -1723,25 +1752,21 @@ Nodes (11): Kael (character rig), Kael Upper Arm with Pauldron (sheet 2 #4), Kae
 Cohesion: 0.21
 Nodes (10): Game ADR 0007: Modular hexagonal game, architecture.test.js import rule, main.js composition root, Game ADR 0008: Stages, BossCountdown, Campaign domain (transition table), campaignSession (ordered report queue), progressApi (+2 more)
 
-### Community 165 - "TeamRepository"
-Cohesion: 0.25
-Nodes (3): JpaTeamRepository, TeamEntity, TeamRepository
-
-### Community 166 - "elementWheel.js"
-Cohesion: 0.07
-Nodes (37): arrow(), badge(), PAIR, renderElementWheel(), times(), TRIAD, BEATS, DARKNESS (+29 more)
+### Community 166 - "UI Redesign (Grove Theme) Design"
+Cohesion: 0.13
+Nodes (14): Architecture Overview, Code Reuse Analysis, Contrast, Gemini Prompts (for `PROMPTS_ASSETS_UI.md`, task T27), Integration Points, Layout, Palette, Recipes (+6 more)
 
 ### Community 167 - "secrets.test.mjs"
-Cohesion: 0.06
-Nodes (41): checkDatabaseEnv(), DATABASE_VARS, jdbcParts(), loadDatabaseEnv(), SUPABASE_PROJECT_REF, LOCAL, SUPABASE, parseDotenv() (+33 more)
+Cohesion: 0.07
+Nodes (37): checkDatabaseEnv(), DATABASE_VARS, loadDatabaseEnv(), SUPABASE_PROJECT_REF, parseDotenv(), readDotenv(), git(), ROOT (+29 more)
 
 ### Community 168 - "HeroConflictException"
-Cohesion: 0.07
-Nodes (43): BossNotAvailableException, DailyLimitReachedException, FarmTooFastException, HeroConflictException, HeroNotFoundException, HeroNotOwnedException, HeroRequestException, InvalidFusionException (+35 more)
+Cohesion: 0.11
+Nodes (18): BossNotAvailableException, DailyLimitReachedException, FarmTooFastException, HeroConflictException, HeroNotOwnedException, HeroRequestException, InvalidFusionException, InvalidStartingElementException (+10 more)
 
 ### Community 169 - "ApiError"
-Cohesion: 0.10
-Nodes (18): ANSWER, START, STORED, ApiError, LEVEL_0, LEVEL_1, LEVEL_2, wallet (+10 more)
+Cohesion: 0.06
+Nodes (40): dependencies, axios@^1.20.0, authApi, authClient, authResponse, config, loadConfig(), createHttpClient() (+32 more)
 
 ### Community 170 - ".agents/skills/reversa-screen-translator/references/templates/golden_manifest.yaml"
 Cohesion: 0.05
@@ -1779,17 +1804,13 @@ Nodes (32): Assess Adaptation Challenge, Implement & Verify, Recommended Actions
 Cohesion: 0.06
 Nodes (33): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Step 1: Parse the request (+25 more)
 
-### Community 179 - "Components"
-Cohesion: 0.06
-Nodes (34): Architecture Overview, Components, Data Model, DOM structure (`createStoryStage`), Error Handling Strategy, Prologue data (verbatim from the design's `IG_LINES`), Scene format (`storyCatalog.js`), Story Scenes Design (+26 more)
+### Community 179 - "Story Scenes Specification"
+Cohesion: 0.10
+Nodes (19): Assumptions & Open Questions, Edge Cases, Goals, Out of Scope, P1: The chapter 1 boss scene ⭐ MVP, P1: The Mapa tab replays the story ⭐ MVP, P1: The prologue content ⭐ MVP, P1: The prologue opens on the first chapter 1 battle ⭐ MVP (+11 more)
 
-### Community 180 - "Task Breakdown"
-Cohesion: 0.03
-Nodes (73): centre(), drag(), touchDrag(), attachDragToEquip(), move(), up(), DRAG_THRESHOLD_PX, EDGE_PX (+65 more)
-
-### Community 181 - "Early Game Rebalance Specification"
-Cohesion: 0.13
-Nodes (14): Affix Display, Affix Rules, Affix Table, Assumptions & Open Questions, Chapter Table, Early Game Rebalance Specification, Goals, Late-game Kit (+6 more)
+### Community 180 - "dragEquip.test.js"
+Cohesion: 0.23
+Nodes (12): attachDragToEquip(), up(), DRAG_THRESHOLD_PX, EDGE_PX, heroUnder(), SCROLL_STEP_PX, SCROLL_TICK_MS, amulet() (+4 more)
 
 ### Community 182 - "architecturetestjs"
 Cohesion: 0.22
@@ -1812,8 +1833,8 @@ Cohesion: 0.27
 Nodes (6): Backend ADR 0004: Session tokens, SecurityConfig (protected routes), Game ADR 0005: Persistent session, authApi, sessionManager (restore, single-flight refresh, logout), sessionStore (localStorage)
 
 ### Community 187 - "Story Scenes Tasks"
-Cohesion: 0.06
-Nodes (34): shown(), broken(), Diagram-Definition Cross-Check, Execution Plan, Gate Check Commands, Phase 1: e2e fixture, Phase 1: e2e fixture (test-engineer), Phase 2: Domain and storage (+26 more)
+Cohesion: 0.14
+Nodes (13): Diagram-Definition Cross-Check, Execution Plan, Gate Check Commands, Phase 1: e2e fixture (test-engineer), Phase 2: Domain and storage (game-dev), Phase 3: Player views (game-dev), Phase 4: Wiring (game-dev), Phase 5: e2e and author check (test-engineer) (+5 more)
 
 ### Community 188 - "Unified Damage Design"
 Cohesion: 0.36
@@ -1835,9 +1856,9 @@ Nodes (6): container_name, image, ports, profiles, restart, backend-green
 Cohesion: 0.20
 Nodes (10): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, container_name, environment, image, ports, restart (+2 more)
 
-### Community 193 - "ResetLegacyTest"
-Cohesion: 0.13
-Nodes (8): LegacyChapter, ResetLegacyTest, T5: Farm session keeps the chapter, the chapters and each definition [x], AC to assertion table, Author check, Mutants (`node scripts/sensor.mjs`, scratch file `mutants.json`), Suites after the last change, T1: ResetLegacy domain value [x]
+### Community 193 - "loggerfactory"
+Cohesion: 0.04
+Nodes (21): AccountResetController, AfterResetResponse, LegacyChapterResponse, LegacyResponse, ResetResponse, DropTable, LegacyChapter, ResetLegacy (+13 more)
 
 ### Community 194 - "Game ADR 0004: Testing strategy"
 Cohesion: 0.24
@@ -1888,8 +1909,8 @@ Cohesion: 0.22
 Nodes (9): PGADMIN_DEFAULT_EMAIL, PGADMIN_DEFAULT_PASSWORD, container_name, environment, image, ports, restart, volumes (+1 more)
 
 ### Community 206 - "TalentController.kt"
-Cohesion: 0.12
-Nodes (16): TalentController, TalentPointsResponse, TalentResponse, TalentsResponse, ResetTalentsUseCase, UpgradeTalentUseCase, Approaches considered (tree screen), Architecture Overview (+8 more)
+Cohesion: 0.15
+Nodes (14): 0016. Several talent levels in one upgrade, Alternatives considered, Consequences, Context, Decision, Status, TalentController, TalentPointsResponse (+6 more)
 
 ### Community 207 - ".claude/skills/reversa-spec-sdd/scripts/spec_scorer.py"
 Cohesion: 0.17
@@ -1915,21 +1936,33 @@ Nodes (10): Account Reset Design, Account Reset Release Report (Reset de conta),
 Cohesion: 0.33
 Nodes (6): JWT_SECRET, publish_worker(), save_state(), publish.sh script, state_get(), tunnel_alive()
 
-### Community 216 - "authApi.test.js"
-Cohesion: 0.12
-Nodes (14): dependencies, axios@^1.20.0, authApi, authClient, authResponse, config, loadConfig(), createHttpClient() (+6 more)
+### Community 214 - "RunClock"
+Cohesion: 0.17
+Nodes (3): RecordRules, RunClock, RankingsTest
+
+### Community 215 - "AutoClickServiceTest"
+Cohesion: 0.19
+Nodes (3): AutoClickConfig, AutoClickProperties, AutoClickServiceTest
+
+### Community 216 - "Rankings Specification"
+Cohesion: 0.07
+Nodes (28): Assumptions & Open Questions, Boss clock and boss time (`boss-time`, one board per chapter 1 to 15), Click power (`click-power`), Edge Cases, Fortune (`fortune`), Goals, Lifecycle, Out of Scope (+20 more)
 
 ### Community 217 - "showToast"
 Cohesion: 0.11
 Nodes (28): abandonForeignSession(), abandonSupersededGo(), applyOriginalAttrsToSvelteAnchor(), commitAcceptedSvelteComponentToDom(), componentModuleCandidates(), describeMountFailure(), detectDevServerBase(), discardOrphanedSession() (+20 more)
 
 ### Community 218 - "backgroundFight.test.js"
-Cohesion: 0.13
-Nodes (14): phaser@^3.80.1, BACKGROUND_MAX_MS, BACKGROUND_STEP_MS, BACKGROUND_TICK_MS, runInBackground(), startTicker(), createPage(), createWorld() (+6 more)
+Cohesion: 0.08
+Nodes (25): phaser@^3.80.1, BACKGROUND_MAX_MS, BACKGROUND_STEP_MS, BACKGROUND_TICK_MS, runInBackground(), startTicker(), createPage(), createWorld() (+17 more)
 
 ### Community 219 - "env"
 Cohesion: 0.33
 Nodes (6): env, BACKEND_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, MODE, env
+
+### Community 221 - ".check"
+Cohesion: 0.26
+Nodes (5): AccountReset, ResetChapterMismatchException, ResetConflictException, ResetLockedException, AccountResetTest
 
 ### Community 222 - "showToast"
 Cohesion: 0.11
@@ -1947,13 +1980,9 @@ Nodes (8): command, container_name, image, ports, profiles, restart, volumes, pr
 Cohesion: 0.08
 Nodes (25): 10. Gerar `target_screens.md` por tela, 11. Captura de golden files (opcional), 12. Documentar deviations, 13. Resumir e devolver controle, 1. Detectar plataforma de origem, 2. Confirmar plataforma alvo, 3. Construir inventário interno de telas, 4. Selecionar modos disponíveis e trade-offs (+17 more)
 
-### Community 227 - "DropRule"
-Cohesion: 0.09
-Nodes (6): DropRuleEntity, DropRuleRepository, JpaDropRuleRepository, DropRule, DropRuleRepositoryIT, WalletServiceTest
-
 ### Community 228 - "UI Polish Tasks"
-Cohesion: 0.14
-Nodes (13): Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Backend (kotlin-backend-dev), Phase 2: Game (game-dev), Phase 3: Tests in the browser and author check (test-engineer), Phase 4: UI review (ui-artist) (+5 more)
+Cohesion: 0.10
+Nodes (19): Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), F2: The leader card shows the hand cursor [x], F3: The Shift ring reads against the parchment [x], Gate Check Commands, Phase 1: Backend, Phase 1: Backend (kotlin-backend-dev) (+11 more)
 
 ### Community 229 - ".claude/skills/reversa-designer/SKILL.md"
 Cohesion: 0.08
@@ -1964,12 +1993,12 @@ Cohesion: 0.08
 Nodes (25): 10. Gerar `target_screens.md` por tela, 11. Captura de golden files (opcional), 12. Documentar deviations, 13. Resumir e devolver controle, 1. Detectar plataforma de origem, 2. Confirmar plataforma alvo, 3. Construir inventário interno de telas, 4. Selecionar modos disponíveis e trade-offs (+17 more)
 
 ### Community 232 - "ClickerGame.test.js"
-Cohesion: 0.06
-Nodes (31): ADD, addsDefinition(), addsScene(), addsStart(), atChapter(), AUTO_CLICK_LEVEL_0, autoClickGateway, autoClickPreference (+23 more)
+Cohesion: 0.05
+Nodes (38): ADD, addsDefinition(), addsScene(), addsStart(), atChapter(), AUTO_CLICK_LEVEL_0, autoClickGateway, autoClickPreference (+30 more)
 
-### Community 233 - "ChapterRepositoryIT"
-Cohesion: 0.12
-Nodes (3): ChapterRepositoryIT, T5: Affix tables, V17 and the chapter repository [x], Risks & Concerns
+### Community 233 - "ChapterDefinition"
+Cohesion: 0.07
+Nodes (20): enemy(), ChapterDefinition, EnemyStats, MonsterAffix, MonsterAffixType, ARMORED, HIT_SHIELD, REGENERATION (+12 more)
 
 ### Community 234 - "backend-blue"
 Cohesion: 0.22
@@ -1996,12 +2025,12 @@ Cohesion: 0.08
 Nodes (24): Antes de comecar, Apresentacao, `comparables`, Data de acesso, Deteccao da ferramenta de busca, Disclaimer, Encerramento sem mudancas, Entrada: tipo de pesquisa e inputs (+16 more)
 
 ### Community 240 - "MainMenu"
-Cohesion: 0.13
-Nodes (14): LINEUP, MainMenu, OVAL, signedInText(), signedUpText(), backend, createScene(), flush() (+6 more)
+Cohesion: 0.16
+Nodes (10): MainMenu, signedInText(), backend, createScene(), flush(), open(), sessionManager, userApi (+2 more)
 
 ### Community 241 - "SellBatch"
-Cohesion: 0.18
-Nodes (7): SellBatch, SellBatchTest, Drops (`domain/PieceRoller.kt`, `service/EquipmentRewards.kt`) 🟢, Game 🟢, Module `equipment`, `PlayerEquipment` and `EquipmentService` 🟢, Tables (`domain/Equipment.kt`) 🟢
+Cohesion: 0.22
+Nodes (6): SellBatch, SellBatchTest, Drops (`domain/PieceRoller.kt`, `service/EquipmentRewards.kt`) 🟢, Module `equipment`, `PlayerEquipment` and `EquipmentService` 🟢, Tables (`domain/Equipment.kt`) 🟢
 
 ### Community 242 - "services"
 Cohesion: 0.40
@@ -2055,13 +2084,17 @@ Nodes (12): Cenários de Erro e Tratamento, ERR-01: p5.js indisponível (CDN ina
 Cohesion: 0.08
 Nodes (23): 10. Integrações e Dependências, 11. Edge Cases e Tratamento de Erros, 12. Segurança e Privacidade, 13. Plano de Rollout, 14. Open Questions, 15. Decisões Tomadas (Decision Log), 1. Resumo, 2. Contexto e Motivação (+15 more)
 
-### Community 269 - "Wallet"
-Cohesion: 0.03
-Nodes (25): RandomDropRoller, WalletConfig, WalletDropQueueEntity, JpaWalletDropQueueRepository, JpaWalletRepository, WalletRepository, WalletController, AcceptedKills (+17 more)
+### Community 269 - "DropRule"
+Cohesion: 0.05
+Nodes (22): RandomDropRoller, WalletConfig, AcceptedKills, DropQueue, DropRule, SyncResult, Wallet, DropRollerPort (+14 more)
 
 ### Community 270 - ".heroes"
-Cohesion: 0.06
-Nodes (13): HeroSeeder, HeroEntity, HeroSkillEntity, HeroRepository, JpaHeroRepository, JpaHeroSkillRepository, Hero, Skill (+5 more)
+Cohesion: 0.14
+Nodes (5): HeroEntity, HeroSkillEntity, Hero, Skill, Backend
+
+### Community 271 - "TalentTreeReworkMigrationIT"
+Cohesion: 0.23
+Nodes (4): ListTalentsUseCase, TalentTreeReworkMigrationIT, Phase 2: Backend response and migration, T3: `V15__talent_tree_rework.sql` and ADR 0015 [x]
 
 ### Community 272 - "Game ADR 0006: Wallet and drops in the game"
 Cohesion: 0.29
@@ -2231,9 +2264,9 @@ Nodes (18): 1. Revisão por unit, 2. Revisão cruzada entre units, 3. Validaçã
 Cohesion: 0.11
 Nodes (18): 1. Behavior, not Implementation, 2. Ambiguidade = Bug Futuro, 3. Non-Goals são tão importantes quanto Goals, 4. A Spec é um Contrato Vivo, 5. LLM-Readiness, Antipadrões Comuns, Guia de Metodologia — Spec-Driven Development, O Ciclo SDD (+10 more)
 
-### Community 314 - "Preloader"
-Cohesion: 0.20
-Nodes (6): COIN_METALS, Preloader, createScene(), HERO_IDS, Como usar, T35: Boot and preloader screens on dark wood [x]
+### Community 314 - "storyScenes.js"
+Cohesion: 0.13
+Nodes (25): backdropErrors(), cardErrors(), cueErrors(), isNumber(), isText(), LINE_KINDS, lineErrors(), MOTIONS (+17 more)
 
 ### Community 316 - "Agentes do Reversa — guia com analogias"
 Cohesion: 0.11
@@ -2335,10 +2368,6 @@ Nodes (16): Alertas de consistencia, Campos recomendados no size.json, Entradas,
 Cohesion: 0.12
 Nodes (16): Antes de começar, Artefatos canônicos e opcionais, Caso `hybrid`, Como preencher seções críticas, Confiança em cada afirmação, Diretiva non-destructive, Fluxo obrigatório, Idioma e nomes de pasta (RF-10) (+8 more)
 
-### Community 341 - "WalletTest"
-Cohesion: 0.05
-Nodes (30): CoinsResponse, SyncResponse, WalletResponse, Coins, DropQueueTest, WalletTest, `card_copies`, Catalog tables (seeded at startup, never overwritten) (+22 more)
-
 ### Community 342 - "actOnAgentTarget"
 Cohesion: 0.29
 Nodes (17): actOnAgentTarget(), agentTargetBusyReason(), agentTargetOverlayGone(), agentTargetTaken(), claimAgentTarget(), claimAndActOnAgentTarget(), declineAgentTargetBusy(), declineAgentTargetUnresolvable() (+9 more)
@@ -2372,8 +2401,8 @@ Cohesion: 0.12
 Nodes (16): Antes de comecar, Apresentacao no chat, Cenario 1: Esforco, Cenario 2: Valor, Cenario 3: Faixa de Mercado, Como escolher, Confianca dos insumos, Disclaimer obrigatorio (+8 more)
 
 ### Community 350 - "EnemyDefenseMigrationIT"
-Cohesion: 0.08
-Nodes (12): EnemyDefenseMigrationIT, DefenseContractSourceTest, AC to assertion table, AC to assertion table, Author check, Contract (T10), Fix tasks, Fix tasks (+4 more)
+Cohesion: 0.05
+Nodes (27): EnemyDefenseMigrationIT, DefenseContractSourceTest, API (T3), Architecture Overview, Backend entity and repository (T2), Code Reuse Analysis, Components, Defense Contract Design (+19 more)
 
 ### Community 351 - ".claude/skills/reversa-writer/SKILL.md"
 Cohesion: 0.12
@@ -2408,8 +2437,8 @@ Cohesion: 0.12
 Nodes (15): 1. Ler `paradigm_decision.md`, 2. Definir estratégia geral em `parity_specs.md`, 2b. Incorporar paridade de telas, 3. Adaptar cobertura ao paradigma alvo, 4. Identificar fluxos críticos, 5. Reusar characterization_specs, 6. Resumir e devolver controle, Casos de borda (+7 more)
 
 ### Community 359 - "ci-wait.mjs"
-Cohesion: 0.42
-Nodes (9): duration(), findRun(), main(), parseArgs(), printSummaries(), resolveCommit(), run(), sleep() (+1 more)
+Cohesion: 0.17
+Nodes (13): env, keep, playwrightArgs, status, duration(), findRun(), main(), parseArgs() (+5 more)
 
 ### Community 360 - "resolveLiveInjectionAnchor"
 Cohesion: 0.16
@@ -2420,8 +2449,8 @@ Cohesion: 0.12
 Nodes (14): Accessibility and control, Choose material by meaning, Find the job, Implement to the runtime, Set the motion thesis, Timing and easing, Verify, Visitor mode (+6 more)
 
 ### Community 362 - "Ato 6 — Trono Sob as Raízes (capítulos 26 a 30)"
-Cohesion: 0.10
-Nodes (21): 100. `a6-darkness-add.png` — Cavaleiro Oco, 101. `a6-fire-miniboss.png` — Mastim do Trono, 102. `a6-water-miniboss.png` — Kraken Jovem, 103. `a6-nature-miniboss.png` — Gólem Colosso, 104. `a6-light-miniboss.png` — Paladino da Falsa Luz, 105. `a6-darkness-miniboss.png` — Comandante Oco, 106. `boss-c26.png` — General Oco, a Mão de Morvath, 107. `boss-c27.png` — Cérbero da Forja Rubra (+13 more)
+Cohesion: 0.08
+Nodes (26): 100. `a6-darkness-add.png` — Cavaleiro Oco, 101. `a6-fire-miniboss.png` — Mastim do Trono, 102. `a6-water-miniboss.png` — Kraken Jovem, 103. `a6-nature-miniboss.png` — Gólem Colosso, 104. `a6-light-miniboss.png` — Paladino da Falsa Luz, 105. `a6-darkness-miniboss.png` — Comandante Oco, 106. `boss-c26.png` — General Oco, a Mão de Morvath, 107. `boss-c27.png` — Cérbero da Forja Rubra (+18 more)
 
 ### Community 363 - "Layer Stack 3D"
 Cohesion: 0.12
@@ -2515,9 +2544,9 @@ Nodes (13): 1. Problema raiz, 2. Valor entregue, 3. Alternativas existentes, 4. 
 Cohesion: 0.14
 Nodes (13): 🟢 CONFIRMADO, Definições, Downgrade: 🟢 → 🟡, Downgrade: 🟡 → 🔴, 🟡 INFERIDO, 🔴 LACUNA, Quando usar cada nível, Reclassificação durante revisão (+5 more)
 
-### Community 387 - "Talent Tree Rework Design"
-Cohesion: 0.22
-Nodes (8): Code Reuse Analysis, Data Models, Error Handling Strategy, `GET /talents` talent entry (one of 28), Integration Points, Layout map (`talentTreeLayout.js`, percent of the 1024 x 576 board, 16:9), Talent Tree Rework Design, Tech Decisions
+### Community 387 - "ApiExceptionHandler.kt"
+Cohesion: 0.18
+Nodes (22): ResetRequestException, BusinessException, InvalidPasswordException, InvalidRefreshTokenException, LoginException, LoginUserNotFoundException, PasswordTooShortException, ProgressConflictException (+14 more)
 
 ### Community 388 - "Catálogo de Gráficos Highcharts"
 Cohesion: 0.10
@@ -2675,10 +2704,6 @@ Nodes (12): 1. Decidir se o menu deve ser exibido, 2. Apresentar o menu, 3. Dete
 Cohesion: 0.15
 Nodes (12): Apêndice: rastreabilidade ao inventário, Especificação, Estados (apenas modo modernizado), Exemplo: Android XML → Flutter (modernizado), Exemplo: COBOL TUI → Go CLI/TUI (literal), Exemplo: HTML legado server-rendered → SPA componentizada (modernizado), Exemplo: Win32/Delphi VCL → Web SPA (modernizado), Pontos de divergência aceitos (+4 more)
 
-### Community 427 - "AutoClickRules"
-Cohesion: 0.39
-Nodes (3): AutoClickRules, AutoClickStep, autoClickUnlocked()
-
 ### Community 428 - "Requirements: <NOME DA FEATURE>"
 Cohesion: 0.15
 Nodes (12): 10. Lacunas, 11. Histórico de alterações, 1. Resumo executivo, 2. Contexto a partir do legado, 3. Personas e cenários de uso, 4. Regras de negócio novas ou alteradas, 5. Requisitos Funcionais, 6. Requisitos Não Funcionais (+4 more)
@@ -2772,8 +2797,8 @@ Cohesion: 0.10
 Nodes (19): Acceptance (product-owner, 2026-11-18), Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Hero Bag Cards Tasks, Phase 1: Backend cascade (kotlin-backend-dev), Phase 2: Game data and rules (game-dev) (+11 more)
 
 ### Community 451 - "Fluxo de Trabalho"
-Cohesion: 0.14
-Nodes (13): 1. Receber o seed, 2. Escolher paleta, 3. Escolher padrão generativo, 4. Gerar o código, 5. Variantes de tamanho, 6. Salvar e entregar, Diretrizes de código, Diretrizes de qualidade (+5 more)
+Cohesion: 0.15
+Nodes (12): 1. Receber o seed, 2. Escolher paleta, 3. Escolher padrão generativo, 4. Gerar o código, 5. Variantes de tamanho, 6. Salvar e entregar, Diretrizes de qualidade, Fluxo de Trabalho (+4 more)
 
 ### Community 452 - ".claude/skills/impeccable/reference/critique.md"
 Cohesion: 0.17
@@ -2860,8 +2885,8 @@ Cohesion: 0.17
 Nodes (11): Contexto, Decisão, Decisão de Modernização de Telas, Em modo híbrido, listas explícitas (obrigatórias), Implicações para o Inspector, Implicações pendentes para a Fase 2, Modo: híbrido, Modo: literal (+3 more)
 
 ### Community 473 - "Components"
-Cohesion: 0.07
-Nodes (26): Architecture Overview, Backend: `NothingToFuseException`, Card (`.bag-card`), Card frames (CSS, no images), Card grid (`.bag-cards`, testid `bag-list`), Code Reuse Analysis, Components, Data Models (+18 more)
+Cohesion: 0.11
+Nodes (18): Architecture Overview, Card (`.bag-card`), Card frames (CSS, no images), Card grid (`.bag-cards`, testid `bag-list`), Code Reuse Analysis, Error Handling Strategy, Fundir tudo, Fundir tudo: bulk endpoint, not a loop (+10 more)
 
 ### Community 474 - "Chapter map (Caminho do Capitulo, 10 minibosses + chapter boss)"
 Cohesion: 0.29
@@ -2967,6 +2992,10 @@ Nodes (10): Antes de começar, Detecção do padrão (antes de propor mudança),
 Cohesion: 0.18
 Nodes (10): 1. Inventário de telas, 2. Elementos de interface, 3. Fluxo de navegação, 4. Estados, 5. Mapeamento tela → unit, Antes de começar, Diretiva non-destructive, Pedido ao usuário (+2 more)
 
+### Community 501 - "SchemaValidationIT.kt"
+Cohesion: 0.09
+Nodes (8): CardConfig, CardProperties, RandomChanceRoller, CardDropRates, InfinityGroveWsApplication, ChanceRollerPort, CardConfigTest, SchemaValidationIT
+
 ### Community 502 - ".claude/skills/impeccable/reference/clarify.md"
 Cohesion: 0.18
 Nodes (10): Actions and navigation, Audit the language, Errors and permissions, Forms, Help and instructional text, Loading, empty, and success states, Rewrite by function, Set the message hierarchy (+2 more)
@@ -2983,9 +3012,9 @@ Nodes (10): 1. Establish the system, 2. Gather the evidence, 3. Triage, 4. Polis
 Cohesion: 0.18
 Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Simplification, Verify Quality (+2 more)
 
-### Community 506 - "heroBagCards.spec.js"
-Cohesion: 0.16
-Nodes (10): copiesText(), FULL_BAG, KAEL_LADDER, LAYERS, openBag(), openHero(), posts(), startWith() (+2 more)
+### Community 506 - "WalletController.kt"
+Cohesion: 0.17
+Nodes (10): CoinsResponse, SyncResponse, WalletController, WalletResponse, InvalidKillsException, Coins, GetDropTableUseCase, GetWalletUseCase (+2 more)
 
 ### Community 507 - ".claude/skills/reversa-add/SKILL.md"
 Cohesion: 0.18
@@ -3431,6 +3460,10 @@ Nodes (8): Checklist Rápido de Revisão, Classificação por Score, Dimensão 1
 Cohesion: 0.22
 Nodes (8): Big Bang, Branch by Abstraction, Estratégias, Migration Strategies (cópia local), Parallel Run, Pseudo-procedimento, Regras de recomendação, Strangler Fig
 
+### Community 619 - "main"
+Cohesion: 0.15
+Nodes (10): analyze_series(), is_temporal(), main(), suggest_charts(), detect_encoding(), main(), parse_csv(), parse_excel() (+2 more)
+
 ### Community 620 - "Android platform"
 Cohesion: 0.25
 Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
@@ -3439,9 +3472,9 @@ Nodes (8): Android platform, Color & theming, Components & motion, Layout & stru
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
-### Community 622 - "changes.mjs"
-Cohesion: 0.39
-Nodes (6): changedFiles(), classify(), GAME_DIRS, GAME_FILES, isBackend(), isGame()
+### Community 622 - "HeroSeederIT"
+Cohesion: 0.18
+Nodes (4): HeroRepository, JpaHeroRepository, JpaHeroSkillRepository, HeroSeederIT
 
 ### Community 623 - "Registro de Bugs (Reversa Bugs)"
 Cohesion: 0.25
@@ -3631,9 +3664,9 @@ Nodes (9): artMissing(), artPresent(), BRANCH_OF, CHAINS, CHAPTER, CHAPTER_ARMOR
 Cohesion: 0.29
 Nodes (6): agents, engines, installation, installDate, lastUpdated, version
 
-### Community 675 - "Task Breakdown"
-Cohesion: 0.11
-Nodes (18): Phase 1: Backend catalog, Phase 2: Backend response and migration, Phase 6b: fixes, Phase 6c: UI review fixes, Phase 6d: art calibration, Phase 7: UI review, T23: UI review of the tree and the enemy line [x], T24: keep the enemy line clear of Lacaio 2 [x] (+10 more)
+### Community 675 - "Combo"
+Cohesion: 0.06
+Nodes (33): Combo, COMBO_IDLE_MS, COMBO_STEP_PERCENT, comboText(), clicks(), Phase 1: Backend catalog, Phase 3: Game combat rules, Phase 6: e2e and author check (+25 more)
 
 ### Community 676 - "LegacyRepository.kt"
 Cohesion: 0.20
@@ -3888,8 +3921,8 @@ Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
 ### Community 739 - "Platform Detection"
-Cohesion: 0.33
-Nodes (5): Indicadores adicionais, Platform Detection, Quando duas plataformas empatam, Quando nada bate, Tabela de assinaturas
+Cohesion: 0.15
+Nodes (11): Indicadores adicionais, Platform Detection, Quando duas plataformas empatam, Quando nada bate, Tabela de assinaturas, Indicadores adicionais, Platform Detection, Quando duas plataformas empatam (+3 more)
 
 ### Community 740 - "interface"
 Cohesion: 0.33
@@ -3932,12 +3965,12 @@ Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
 ### Community 750 - "Ato 3 — Copa Celeste (capítulos 11 a 15)"
-Cohesion: 0.10
-Nodes (21): 31. `a3-fire-monster.png` — Gavião Brasa, 32. `a3-water-monster.png` — Rã-de-Copa, 33. `a3-nature-monster.png` — Esquilo Espinho, 34. `a3-light-monster.png` — Borboleta Lúmen, 35. `a3-darkness-monster.png` — Corvo Umbral, 36. `a3-fire-add.png` — Falcão Brasa, 37. `a3-water-add.png` — Rã-de-Chuva, 38. `a3-nature-add.png` — Esquilo Voador (+13 more)
+Cohesion: 0.08
+Nodes (26): 31. `a3-fire-monster.png` — Gavião Brasa, 31b. `a3-fire-monster-v2.png` — Peneireiro de Cinzas, 32. `a3-water-monster.png` — Rã-de-Copa, 32b. `a3-water-monster-v2.png` — Perereca de Orvalho, 33. `a3-nature-monster.png` — Esquilo Espinho, 33b. `a3-nature-monster-v2.png` — Sagui de Folha, 34. `a3-light-monster.png` — Borboleta Lúmen, 34b. `a3-light-monster-v2.png` — Mariposa Lúmen (+18 more)
 
 ### Community 752 - "IntegrationTestBase"
-Cohesion: 0.06
-Nodes (8): ProgressEntity, WalletEntity, CardsFlowIT, EquipmentBatchSellIT, EquipmentSellIT, GiftControllerIT, HealthIT, IntegrationTestBase
+Cohesion: 0.05
+Nodes (14): ProgressEntity, WalletDropQueueEntity, WalletEntity, CardsFlowIT, EquipmentBatchSellIT, EquipmentSellIT, HealthIT, ChanceTestConfiguration (+6 more)
 
 ### Community 753 - "interface"
 Cohesion: 0.33
@@ -4187,9 +4220,9 @@ Nodes (5): interface, display_name, short_description, policy, allow_implicit_in
 Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
-### Community 815 - "Platform Detection"
-Cohesion: 0.33
-Nodes (5): Indicadores adicionais, Platform Detection, Quando duas plataformas empatam, Quando nada bate, Tabela de assinaturas
+### Community 815 - "WalletRepository.kt"
+Cohesion: 0.18
+Nodes (3): JpaWalletDropQueueRepository, JpaWalletRepository, WalletRepository
 
 ### Community 816 - "interface"
 Cohesion: 0.33
@@ -4328,8 +4361,8 @@ Cohesion: 0.12
 Nodes (16): Antes de comecar, Apresentacao no chat, Artefatos esperados, Calculo, Doubts, Extracao das metricas, Notes, Persistencia (+8 more)
 
 ### Community 850 - "Ato 4 — Terras Fendidas (capítulos 16 a 20)"
-Cohesion: 0.10
-Nodes (21): 51. `a4-fire-monster.png` — Raposa Infernal, 52. `a4-water-monster.png` — Gato de Fenda, 53. `a4-nature-monster.png` — Gamo Carniçal, 54. `a4-light-monster.png` — Mocho Profano, 55. `a4-darkness-monster.png` — Víbora de Fenda, 56. `a4-fire-add.png` — Raposa de Fenda, 57. `a4-water-add.png` — Lince Abissal, 58. `a4-nature-add.png` — Cervo de Osso (+13 more)
+Cohesion: 0.08
+Nodes (26): 51. `a4-fire-monster.png` — Raposa Infernal, 51b. `a4-fire-monster-v2.png` — Raposa de Cinza Fendida, 52. `a4-water-monster.png` — Gato de Fenda, 52b. `a4-water-monster-v2.png` — Gato Afogado, 53. `a4-nature-monster.png` — Gamo Carniçal, 53b. `a4-nature-monster-v2.png` — Leitão de Fenda, 54. `a4-light-monster.png` — Mocho Profano, 54b. `a4-light-monster-v2.png` — Corujinha de Osso Áureo (+18 more)
 
 ### Community 851 - "highcharts_accessibility"
 Cohesion: 0.40
@@ -4580,8 +4613,8 @@ Cohesion: 0.25
 Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
 
 ### Community 925 - "Reset Legacy Drops Specification"
-Cohesion: 0.12
-Nodes (16): Assumptions & Open Questions, Edge Cases, Goals, Legacy Rules, Legacy Table (examples, chapter 1 kills), Out of Scope, P1: A reset leaves a legacy ⭐ MVP, P1: Piece legacy ⭐ MVP (+8 more)
+Cohesion: 0.10
+Nodes (18): Assumptions & Open Questions, Edge Cases, Goals, Legacy Rules, Legacy Table (examples, chapter 1 kills), Out of Scope, P1: A reset leaves a legacy ⭐ MVP, P1: Copper legacy ⭐ MVP (+10 more)
 
 ### Community 926 - ".claude/skills/impeccable/reference/bolder.md"
 Cohesion: 0.33
@@ -4612,8 +4645,8 @@ Cohesion: 0.13
 Nodes (14): Antes de começar, Auto-validação iterativa, Coleta de contexto a partir da extração reversa, Construção do requirements.md, Detecção de feature em andamento, Ganchos Pós-execução, Opção 1, continuar a anterior, Opção 2, criar nova em paralelo (+6 more)
 
 ### Community 934 - "Ato 5 — O Submundo (capítulos 21 a 25)"
-Cohesion: 0.10
-Nodes (21): 71. `a5-fire-monster.png` — Diabrete de Brasa, 72. `a5-water-monster.png` — Enguia de Cinza, 73. `a5-nature-monster.png` — Broto de Osso, 74. `a5-light-monster.png` — Querubim Falso, 75. `a5-darkness-monster.png` — Sombra Rastejante, 76. `a5-fire-add.png` — Diabrete Lanceiro, 77. `a5-water-add.png` — Enguia de Piche, 78. `a5-nature-add.png` — Galho Ossudo (+13 more)
+Cohesion: 0.08
+Nodes (26): 71. `a5-fire-monster.png` — Diabrete de Brasa, 71b. `a5-fire-monster-v2.png` — Diabrete Piroclasto, 72. `a5-water-monster.png` — Enguia de Cinza, 72b. `a5-water-monster-v2.png` — Lampreia de Cinza, 73. `a5-nature-monster.png` — Broto de Osso, 73b. `a5-nature-monster-v2.png` — Muda de Espinho Ósseo, 74. `a5-light-monster.png` — Querubim Falso, 74b. `a5-light-monster-v2.png` — Acólito de Latão (+18 more)
 
 ### Community 935 - "Impeccable Documenter"
 Cohesion: 0.40
@@ -4636,88 +4669,72 @@ Cohesion: 0.14
 Nodes (14): with, cache, cache-dependency-path, distribution, fetch-depth, if-no-files-found, include-hidden-files, java-version (+6 more)
 
 ### Community 940 - "Phase 2: Game"
-Cohesion: 0.07
-Nodes (26): Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Backend, Phase 1: Backend (kotlin-backend-dev), Phase 2: Game, Phase 2: Game (game-dev) (+18 more)
+Cohesion: 0.10
+Nodes (20): Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Backend, Phase 1: Backend (kotlin-backend-dev), Phase 2: Game (game-dev), Phase 3: Tests in the browser and author check (+12 more)
 
 ### Community 941 - "Operate"
 Cohesion: 0.50
 Nodes (3): Comps, Directions, Operate
 
-### Community 942 - "heroAscension.shots.js"
-Cohesion: 0.32
-Nodes (4): bare(), chapter(), OTHERS, startAs()
-
-### Community 943 - "heroTeamCombat.spec.js"
-Cohesion: 0.14
-Nodes (10): allyTexts(), chapter(), dealt(), freeze(), health(), HERO_IDS, lastAllyText(), LYRA_IN_SLOT_1 (+2 more)
+### Community 942 - "heroTeamPassives.spec.js"
+Cohesion: 0.12
+Nodes (15): allyTexts(), chapter(), criticalTexts(), dealt(), ELEMENT_OF, freeze(), health(), HERO_IDS (+7 more)
 
 ### Community 944 - "Operate mode depth (and Read notes)"
 Cohesion: 0.10
 Nodes (18): Craft floor, Refuse, Verify, Constraints, Failure modes, Flow, /impeccable hooks, Routing (+10 more)
 
-### Community 945 - "Boss Replay Chapters Specification"
-Cohesion: 0.14
-Nodes (13): Boss Replay Chapters Specification, Edge Cases, Goals, Out of Scope, P1: Choose an earlier chapter on the map ⭐ MVP, P1: Fight an earlier chapter boss with its numbers and rewards ⭐ MVP, P2: Compatibility both ways, P2: Farm state per chapter on the API (+5 more)
+### Community 945 - ".beaten"
+Cohesion: 0.08
+Nodes (25): FarmBossTest, Boss Replay Chapters Specification, Edge Cases, Goals, Out of Scope, P1: Choose an earlier chapter on the map ⭐ MVP, P1: Fight an earlier chapter boss with its numbers and rewards ⭐ MVP, P2: Compatibility both ways (+17 more)
 
 ### Community 947 - "Defense Contract Tasks"
-Cohesion: 0.09
-Nodes (22): Defense Contract Tasks, Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Release 1, expand, Phase 1: Release 1, expand (kotlin-backend-dev), Phase 2: Backend test SQL (+14 more)
+Cohesion: 0.14
+Nodes (13): Defense Contract Tasks, Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Release 1, expand (kotlin-backend-dev), Phase 2: Backend test SQL (test-engineer), Phase 3: Game (test-engineer, then game-dev) (+5 more)
 
 ### Community 948 - "Operate mode depth (and Read notes)"
 Cohesion: 0.10
 Nodes (18): Craft floor, Refuse, Verify, Constraints, Failure modes, Flow, /impeccable hooks, Routing (+10 more)
 
 ### Community 949 - "Portuguese Text Design"
-Cohesion: 0.15
-Nodes (12): `ApiError.from` (T2), Architecture Overview, Components, Error Handling Strategy, `game/src/application/errorText.js` (new, T2), Layout, Main menu (T3), Portuguese Text Design (+4 more)
+Cohesion: 0.17
+Nodes (11): `ApiError.from` (T2), Architecture Overview, Components, Error Handling Strategy, `game/src/application/errorText.js` (new, T2), Layout, Main menu (T3), Portuguese Text Design (+3 more)
 
 ### Community 950 - "talentTreeBranchesCard.spec.js"
-Cohesion: 0.18
-Nodes (8): ARMORED, artMissing(), artPresent(), CHAPTER, DESCRIPTIONS, PIXEL, RING, startGame()
+Cohesion: 0.14
+Nodes (9): ARMORED, artMissing(), artPresent(), CHAPTER, DESCRIPTIONS, PIXEL, RING, startGame() (+1 more)
 
 ### Community 951 - "Ato 1 — Bosque Desperto"
 Cohesion: 0.10
 Nodes (19): Ato 1 — Bosque Desperto, Ato 2 — Raízes Profundas, Capítulo 10 — depois do Morcego Prismático (fim do ato 2), Capítulo 1 — depois da Serpente Umbral, a Devoradora da Clareira, Capítulo 2 — depois do Urso Fornalha, Capítulo 3 — depois da Pantera do Brejo, Capítulo 4 — depois do Rei-Javali Espinheiro, Capítulo 5 — depois da Coruja Áurea, Guardiã da Seiva (fim do ato 1) (+11 more)
 
-### Community 952 - "Module `campaign`"
-Cohesion: 0.29
-Nodes (6): Card drops (`domain/CardDrops.kt`, `service/CardRewards.kt`) 🟢, Chapter generation (`domain/Chapter.kt`, `ChapterDefinition.of(n)`) 🟢, Chapter order (`domain/ChapterOrder.kt`) 🟢, Copper drop queue (`domain/DropQueue.kt`, `DropTable.kt`) 🟢, Module `campaign`, Position state machine (`domain/Progress.kt`) 🟢
-
 ### Community 953 - "StageAddsMigrationIT"
 Cohesion: 0.07
 Nodes (5): CoinDropMigrationIT, SeededRule, LyraLeaderBonusMigrationIT, StageAddsMigrationIT, TalentPointsMigrationIT
 
-### Community 954 - "revealTalent"
-Cohesion: 0.06
-Nodes (41): olderBackendTalents(), columnScroll(), keepBetween(), revealTalent(), Approaches considered (paths), Architecture Overview, Code Reuse Analysis, Components (+33 more)
+### Community 954 - "Talent Tree Branches Specification"
+Cohesion: 0.14
+Nodes (13): Edge Cases, Goals, Implicit-Requirement Sweep, Out of Scope, P1: Smaller nodes ⭐ MVP, P1: The card explains the talent ⭐ MVP, P1: The chains climb their own boughs ⭐ MVP, P2: Fúria crescente after the talent that opens it (+5 more)
 
 ### Community 955 - ".agents/skills/reversa-docs-publisher/SKILL.md"
 Cohesion: 0.18
 Nodes (10): Antes de começar, Backup automático, Diretiva non-destructive, Encerramento, Entrevista mínima, Inputs, Outputs, Posicionamento (+2 more)
 
-### Community 956 - "Early Game Rebalance Tasks"
-Cohesion: 0.10
-Nodes (20): Diagram-Definition Cross-Check, Early Game Rebalance Tasks, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Backend numbers, Phase 1: Backend numbers (kotlin-backend-dev), Phase 2: Backend affixes (+12 more)
+### Community 956 - "storyPlayer.test.js"
+Cohesion: 0.15
+Nodes (13): storyMuted(), audios, createAudio(), frames, hit(), label(), options(), playResult() (+5 more)
 
 ### Community 957 - "ci-summary.mjs"
 Cohesion: 0.33
 Nodes (11): attributes(), decode(), disk, ENTITIES, parseArgs(), parseIstanbul(), parseJacoco(), parseJunit() (+3 more)
 
-### Community 958 - "Hero Team Tasks"
-Cohesion: 0.06
-Nodes (32): Acceptance (product-owner, 2026-11-19), Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Hero Team Tasks, Phase 1: Backend domain and storage, Phase 2: Backend API and docs (+24 more)
-
-### Community 959 - "createFarmSession"
-Cohesion: 0.40
-Nodes (4): createFarmSession(), ADR-0007, state, createFarmSession()
-
-### Community 960 - ".beaten"
-Cohesion: 0.12
-Nodes (7): Progress, FarmBossTest, Backend 🟢, Client report queue (`campaignSession`), Flowchart — campaign, Outcome report (`POST /progress/outcome`), Position state machine (backend `Progress.report`, mirrored by the game `Campaign`)
+### Community 960 - "autoClickState.test.js"
+Cohesion: 0.15
+Nodes (10): createAutoClickState(), ADR-0007, LEVEL_0, LEVEL_1, LEVEL_2, createAutoClickState(), AUTO_CLICK_BASE_MS, AUTO_CLICK_MAX_PER_FRAME (+2 more)
 
 ### Community 961 - "formatDamage"
-Cohesion: 0.07
-Nodes (29): formatDamage(), Combo (`domain/combat/combo.js`) 🟢, Damage formula (`domain/combat/damage.js`, `calculateDamage`) 🟢, Element table (`domain/combat/elements.js`) 🟢, Leader attacker (`domain/combat/leaderAttacker.js`) 🟢, Module `combat` (client only), Monster (`domain/combat/monster.js`) 🟢, P1: Allies fight (TEAM-06, TEAM-07, TEAM-08) (+21 more)
+Cohesion: 0.12
+Nodes (16): Assumptions & Open Questions, Edge Cases, Examples, Goals, Out of Scope, P1: Equipe speaks of damage per click ⭐ MVP, P1: The team never hits on its own ⭐ MVP, P1: The team number stands beside the click number ⭐ MVP (+8 more)
 
 ### Community 962 - "Reset Legacy Drops Tasks"
 Cohesion: 0.15
@@ -4727,57 +4744,57 @@ Nodes (12): Diagram-Definition Cross-Check, Execution Plan, Gate Check Commands,
 Cohesion: 0.20
 Nodes (9): Antes de começar, Detecção do estado da feature atualmente ativa, Escolha do usuário, Ganchos Pós-execução, Listagem das pausadas, Relatório final ao usuário, Swap, Tratamento de entry órfã (+1 more)
 
+### Community 964 - "Player tables (cascade with `users`)"
+Cohesion: 0.12
+Nodes (16): `card_copies`, Client-side storage (localStorage), Configuration parameters (`application.yaml`), Data Dictionary — infinity-grove, `player_auto_click` (V6), `player_cards` (lock #2, "the player lock"), `player_crystals` (V6), `player_resets` (V7) (+8 more)
+
 ### Community 965 - "EnemyRepositoryIT"
-Cohesion: 0.10
-Nodes (14): EnemyRepository, JpaEnemyRepository, EnemyRepositoryIT, Amends, Assumptions & Open Questions, Defense Contract Specification, Edge Cases, Facts From the Code and Production (not decisions) (+6 more)
+Cohesion: 0.07
+Nodes (23): EnemyRepository, JpaEnemyRepository, EnemyRepositoryIT, Amends, Assumptions & Open Questions, Defense Contract Specification, Edge Cases, Facts From the Code and Production (not decisions) (+15 more)
 
 ### Community 966 - ".claude/skills/reversa-resume/SKILL.md"
 Cohesion: 0.20
 Nodes (9): Antes de começar, Detecção do estado da feature atualmente ativa, Escolha do usuário, Ganchos Pós-execução, Listagem das pausadas, Relatório final ao usuário, Swap, Tratamento de entry órfã (+1 more)
 
 ### Community 967 - "Infinity Grove — Prompts de Assets dos Monstros (Gemini)"
-Cohesion: 0.40
-Nodes (4): A regra do elenco, Checklist de assets, Dicas de consistência, Infinity Grove — Prompts de Assets dos Monstros (Gemini)
-
-### Community 968 - "heroesApi.test.js"
-Cohesion: 0.24
-Nodes (6): createFarmApi(), state, createHeroesApi(), hero, heroes, T10: Health adapter and the `backend` service of the game [x]
+Cohesion: 0.33
+Nodes (5): A regra do elenco, Checklist de assets, Como usar, Dicas de consistência, Infinity Grove — Prompts de Assets dos Monstros (Gemini)
 
 ### Community 969 - ".from"
 Cohesion: 0.31
 Nodes (3): BatchSaleResponse, EquipmentChangeResponse, EquipmentResponse
 
 ### Community 970 - "uiPolishTalents.spec.js"
-Cohesion: 0.11
-Nodes (10): ALL_SAME, ARMORED, CHAPTER, same(), startGame(), Phase 3: Tests in the browser and author check, T12: Talentos in place and without dimming, in the browser [x], T13: The Shift purchase in the browser [x] (+2 more)
+Cohesion: 0.17
+Nodes (4): ALL_SAME, ARMORED, CHAPTER, startGame()
+
+### Community 971 - "Task Breakdown"
+Cohesion: 0.17
+Nodes (15): centre(), drag(), touchDrag(), swallowNextClick(), T10: e2e of the leader panel and the busy screen after a drop [x], T11: e2e of pointercancel, the swallowed click and the other mouse buttons [x], T12: e2e of a second finger during a touch drag [x], T13: e2e of the scroll down and of the light under a still pointer [x] (+7 more)
 
 ### Community 972 - "Execution Plan"
 Cohesion: 0.25
 Nodes (8): Execution Plan, Phase 1: Backend domain (kotlin-backend-dev), Phase 2: Backend persistence (kotlin-backend-dev), Phase 3: Backend use case and endpoint (kotlin-backend-dev), Phase 4: Game domain (game-dev), Phase 5: Game wiring and views (game-dev), Phase 6: e2e and author check (test-engineer), Phase 7: UI review (ui-artist)
 
 ### Community 973 - "Talent Tree Rework Specification"
-Cohesion: 0.17
-Nodes (9): Assumptions & Open Questions, Edge Cases, Goals, Implicit-Requirement Sweep, Out of Scope, Problem Statement, Requirement Traceability, Success Criteria (+1 more)
+Cohesion: 0.16
+Nodes (10): TalentPoints, Assumptions & Open Questions, Edge Cases, Goals, Implicit-Requirement Sweep, Out of Scope, Problem Statement, Requirement Traceability (+2 more)
 
 ### Community 974 - "Fakes.kt"
-Cohesion: 0.05
-Nodes (23): UserNotFoundException, Element, DARKNESS, FIRE, LIGHT, NATURE, WATER, PlayerCardsMissingException (+15 more)
+Cohesion: 0.04
+Nodes (36): TeamRepository, UserNotFoundException, Element, DARKNESS, FIRE, LIGHT, NATURE, WATER (+28 more)
 
 ### Community 975 - "minibossAddsSkills.spec.js"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (15): ADD, addsChapter(), BIG, BIG_30, freeze(), HERO_IDS, LACAIO_1, lastNumbers() (+7 more)
 
-### Community 976 - "heroTeamPassives.spec.js"
-Cohesion: 0.05
-Nodes (38): allyTexts(), chapter(), criticalTexts(), dealt(), ELEMENT_OF, freeze(), health(), HERO_IDS (+30 more)
+### Community 976 - "minibossAddsTarget.spec.js"
+Cohesion: 0.10
+Nodes (20): ADD, addsChapter(), freeze(), GUARD_90, HERO_IDS, LACAIO_1, LACAIO_2, lastNumber() (+12 more)
 
 ### Community 977 - "Round 2 (re-verification, 2026-11-16)"
 Cohesion: 0.20
 Nodes (10): Discrimination Sensor, round 2, Fix 5 (D9, SUPA-07 AC 7 at the Postgres 16 boundary): the table count also runs on 16, Fix Plans, round 2, Gate, round 2 (foreground, one at a time), Lessons, round 2, Requirement Traceability Update, round 2, Round 2 (re-verification, 2026-11-16), Scope of the fix commits (+2 more)
-
-### Community 978 - "SecurityProperties"
-Cohesion: 0.11
-Nodes (6): JwtAccessTokenIssuer, SecurityProperties, AccessToken, AccessTokenIssuerPort, JwtAccessTokenIssuerTest, FakeAccessTokenIssuer
 
 ### Community 979 - "talentTreeRework.shots.js"
 Cohesion: 0.18
@@ -4796,16 +4813,28 @@ Cohesion: 0.13
 Nodes (14): ADD, addsChapter(), freeze(), GUARD_90, HERO_IDS, LACAIO_1, LACAIO_2, leftovers() (+6 more)
 
 ### Community 983 - "mountVersionLabel"
-Cohesion: 0.12
-Nodes (23): expectGroveStyle(), expectInCorner(), expectOneLabel(), label(), mountVersionLabel(), VERSION_TESTID, versionText(), Requirement Coverage (+15 more)
+Cohesion: 0.29
+Nodes (8): mountVersionLabel(), VERSION_TESTID, versionText(), Test Coverage Matrix, Code Quality, P1: Discreet and out of the way, P1: Version from the build, T35: Boot and preloader screens on dark wood [x]
+
+### Community 984 - "HeroUi.test.js"
+Cohesion: 0.17
+Nodes (10): catalog(), CHAPTER_5, flush(), hero(), open(), ownedCatalog(), skills(), TEAM_PRICES (+2 more)
 
 ### Community 985 - "Inventory — infinity-grove"
-Cohesion: 0.20
-Nodes (9): CI/CD, Configuration, Database (surface only), Entry points, Folder structure, Inventory — infinity-grove, Languages (by extension), Overview (+1 more)
+Cohesion: 0.18
+Nodes (10): CI/CD, Configuration, Database (surface only), Entry points, Folder structure, Inventory — infinity-grove, Languages (by extension), Overview (+2 more)
+
+### Community 986 - "Drag to Equip Tasks"
+Cohesion: 0.13
+Nodes (14): After the tasks, Diagram-Definition Cross-Check, Drag to Equip Tasks, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase 1: Drag helper, Phase 2: Equipamento screen (+6 more)
+
+### Community 987 - "HeroSeeder"
+Cohesion: 0.19
+Nodes (8): HeroSeeder, Catalog tables (seeded at startup, never overwritten), `chapters`, `drop_rules` (seeded by `ChapterSeeder`, 3 per chapter), `enemies`, `hero_skills`, `heroes` (seeded by `HeroSeeder`), `stages`
 
 ### Community 988 - "TeamRepositoryIT"
-Cohesion: 0.15
-Nodes (7): TeamRepositoryIT, Discrimination Sensor, Edge Cases, Requirement Traceability Update, Round 1 report (at `c5847a8`, verdict FAIL), Summary, Task Completion
+Cohesion: 0.13
+Nodes (9): TeamRepositoryIT, Code Quality, Discrimination Sensor, Edge Cases, Hero Team Validation, Requirement Traceability Update, Round 1 report (at `c5847a8`, verdict FAIL), Summary (+1 more)
 
 ### Community 990 - "sessionStore.js"
 Cohesion: 0.29
@@ -4817,23 +4846,31 @@ Nodes (12): chapter(), FOUR_ALLIES, freeze(), health(), HERO_IDS, leaderSprite()
 
 ### Community 993 - "bossReplayChapters.spec.js"
 Cohesion: 0.06
-Nodes (26): AT_CHAPTER_3, CHAPTER_2, countdownLimit(), CURRENT_STOPS, farmAnswerRead(), hudBoxes(), nature, startGame() (+18 more)
+Nodes (27): AT_CHAPTER_3, CHAPTER_2, countdownLimit(), CURRENT_STOPS, expectTimerBesidePlate(), farmAnswerRead(), hudBoxes(), nature (+19 more)
 
 ### Community 994 - "WalletFlowIT"
-Cohesion: 0.08
-Nodes (13): JpaUserRepository, UserEntity, HealthHitPointsMigrationIT, MonsterHealthMigrationIT, WalletFlowIT, 1. The new test asserts the spec values, not the production code, 2. Backend totals, 3. Discrimination sensor (+5 more)
+Cohesion: 0.09
+Nodes (12): UserEntity, HealthHitPointsMigrationIT, MonsterHealthMigrationIT, WalletFlowIT, 1. The new test asserts the spec values, not the production code, 2. Backend totals, 3. Discrimination sensor, 4. Ranked gaps (+4 more)
+
+### Community 995 - "storyCatalog.js"
+Cohesion: 0.26
+Nodes (8): build(), END, TITLE, STORY_BACKDROPS, STORY_DEFAULT_MOTES, STORY_SCENES, storyScene(), PUBLIC
 
 ### Community 996 - "heroTeamCombat.spec.js"
-Cohesion: 0.07
-Nodes (20): openLeaderList(), chapter(), dealt(), health(), startGame(), BLANK_HEROES, blur(), HERO_IDS (+12 more)
+Cohesion: 0.05
+Nodes (30): allyTexts(), chapter(), dealt(), freeze(), health(), HERO_IDS, lastAllyText(), LYRA_IN_SLOT_1 (+22 more)
+
+### Community 998 - "talentTreeBranches.shots.js"
+Cohesion: 0.17
+Nodes (8): ADD, ARMORED, LEVELS, PIXEL, POWER_AT_10, problems, start(), watch()
 
 ### Community 999 - "Diagnostic Scan"
 Cohesion: 0.33
 Nodes (6): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Diagnostic Scan
 
 ### Community 1000 - "unifiedDamage.spec.js"
-Cohesion: 0.19
-Nodes (10): bare(), chapter(), dealt(), ELEMENT_OF, enemy(), health(), scene(), startAs() (+2 more)
+Cohesion: 0.23
+Nodes (8): bare(), chapter(), dealt(), ELEMENT_OF, enemy(), health(), scene(), startAs()
 
 ### Community 1001 - "Diagnostic Scan"
 Cohesion: 0.33
@@ -4848,12 +4885,12 @@ Cohesion: 0.21
 Nodes (4): AutoClickEntity, AutoClickRepository, JpaAutoClickRepository, AutoClickRepositoryPort
 
 ### Community 1004 - "CrystalRepository.kt"
-Cohesion: 0.29
-Nodes (3): CrystalEntity, CrystalRepository, JpaCrystalRepository
+Cohesion: 0.23
+Nodes (4): CrystalEntity, CrystalRepository, JpaCrystalRepository, CrystalRepositoryPort
 
-### Community 1006 - "talents.js"
+### Community 1006 - "vitest"
 Cohesion: 0.03
-Nodes (83): renderChapters(), renderFarm(), renderStop(), renderTrail(), AT_BOSS, AT_STAGE_4, show(), stops() (+75 more)
+Nodes (70): COIN_METALS, Preloader, createScene(), renderChapters(), renderFarm(), renderStop(), renderStories(), renderTrail() (+62 more)
 
 ### Community 1008 - "Visualize: Direction Comps & Asset Production"
 Cohesion: 0.33
@@ -4874,6 +4911,10 @@ Nodes (5): After approval: the comp becomes a spec, Generate three compositional
 ### Community 1012 - "campaignSession.test.js"
 Cohesion: 0.20
 Nodes (5): createCampaignSession(), ADR-0006, ADR-0007, definition, createCampaignSession()
+
+### Community 1013 - "minibossAdds.shots.js"
+Cohesion: 0.23
+Nodes (8): ADD, addsChapter(), freeze(), HERO_IDS, monsterOf(), scene(), snap(), start()
 
 ### Community 1014 - "Adaptation Strategies"
 Cohesion: 0.40
@@ -4896,8 +4937,8 @@ Cohesion: 0.31
 Nodes (11): acceptedDomAlreadyClean(), clearHandledWrapperReloadStamp(), deferredRecoverySuperseded(), ensureAcceptedDomClean(), findAcceptedRuntimeWrappers(), handledWrapperReloadKey(), reloadAfterMissingAcceptedDom(), restoreAcceptedDomFromSnapshot() (+3 more)
 
 ### Community 1019 - "ChapterSeeder"
-Cohesion: 0.07
-Nodes (23): ADR 0014: Miniboss adds (one row per add, seeded by migration and seeder), Consequences, Context, Decision, Expand only, ChapterSeeder, ChapterRepositoryPort, Code Reuse Analysis (+15 more)
+Cohesion: 0.11
+Nodes (14): ADR 0014: Miniboss adds (one row per add, seeded by migration and seeder), Consequences, Context, Decision, Expand only, ChapterSeeder, Chapter generation (`domain/Chapter.kt`, `ChapterDefinition.of(n)`) 🟢, Chapter order (`domain/ChapterOrder.kt`) 🟢 (+6 more)
 
 ### Community 1020 - "Persuade and Experience"
 Cohesion: 0.50
@@ -4932,24 +4973,32 @@ Cohesion: 0.18
 Nodes (11): env, if, runs-on, strategy, timeout-minutes, PLAYWRIGHT_HTML_OPEN, PLAYWRIGHT_JUNIT_OUTPUT_FILE, e2e-shard (+3 more)
 
 ### Community 1056 - "Tech Debt Polish Specification"
-Cohesion: 0.07
-Nodes (25): 1. Receber o seed, 2. Escolher paleta, 3. Escolher padrão generativo, 4. Gerar o código, 5. Variantes de tamanho, 6. Salvar e entregar, Diretrizes de qualidade, Fluxo de Trabalho (+17 more)
+Cohesion: 0.13
+Nodes (14): Amends, Assumptions & Open Questions, Edge Cases, Facts From the Code (not decisions), Goals, Out of Scope, P1: A readable ally number ⭐ MVP, P1: Hero-team test debt ⭐ MVP (+6 more)
 
 ### Community 1057 - "Equipment UI Specification"
 Cohesion: 0.27
 Nodes (9): Equipment UI coverage (unit 96.62%, e2e 90.52%), Tela de equipamento release report, ClickerGame farm mode failures (since 9e11bf9), Equipment UI Specification, EQU-01..EQU-06, Piece hover tooltip, Equipment UI Validation, rarityFrames.test.js reduced-motion check (+1 more)
 
-### Community 1059 - "Components"
-Cohesion: 0.13
-Nodes (14): Code Reuse Analysis, Components, Data Models, Error Handling Strategy, Integration Points, Page guards (UIP-01 to UIP-04), Purchase (game domain), Screen keys (UIP-12, UIP-14) (+6 more)
+### Community 1058 - "Drag to Equip Validation"
+Cohesion: 0.17
+Nodes (11): Code Quality, Drag to Equip Validation, Gate Check, Interactive UAT Results, Lessons, Requirement Traceability Update, Round 2 Gaps Re-checked, Round History (+3 more)
+
+### Community 1059 - "Rankings Tasks"
+Cohesion: 0.17
+Nodes (11): Diagram-Definition Cross-Check, Execution Plan, Gate Check Commands, Phase 1: Backend storage and rules (kotlin-backend-dev), Phase 2: Backend records and API (kotlin-backend-dev), Phase 3: Game (game-dev), Phase 4: Tests in the browser and author check (test-engineer), Phase 5: UI review (ui-artist) (+3 more)
+
+### Community 1060 - "Phase 2: Domain and storage"
+Cohesion: 0.17
+Nodes (12): Phase 1: e2e fixture, Phase 2: Domain and storage, Phase 3: Player views, Phase 6: UI review, T18: UI review of the story overlay and the Mapa [x], T19: The shared e2e fixture seeds every catalog scene as seen [x], T1: The shared e2e fixture seeds the prologue as seen [x], T2: Line text and typing count (storyText.js) [x] (+4 more)
+
+### Community 1061 - "RecordKeeper"
+Cohesion: 0.06
+Nodes (17): ClickPower, Member, ChapterRepositoryPort, ResetRepositoryPort, TalentRepositoryPort, RecordKeeper, ClickPowerTest, API (+9 more)
 
 ### Community 1063 - "clickPower.spec.js"
 Cohesion: 0.48
 Nodes (6): bare(), chapter(), dealt(), ELEMENT_OF, health(), startAs()
-
-### Community 1065 - "ADR 0015: Talent tree rework (retired talents, Fúria crescente and a prerequisite on every talent)"
-Cohesion: 0.40
-Nodes (4): ADR 0015: Talent tree rework (retired talents, Fúria crescente and a prerequisite on every talent), Consequences, Context, Expand only
 
 ### Community 1066 - "teamClickDamage.shots.js"
 Cohesion: 0.15
@@ -4972,44 +5021,84 @@ Cohesion: 0.50
 Nodes (4): mutants, if, runs-on, timeout-minutes
 
 ### Community 1071 - "Talent Tree Branches Tasks"
-Cohesion: 0.14
-Nodes (13): Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Existing e2e that depend on node positions or the card, Gate Check Commands, Phase 1: Game code (game-dev), Phase 2: e2e and author check (test-engineer), Phase 3: UI review (ui-artist) (+5 more)
+Cohesion: 0.09
+Nodes (21): olderBackendTalents(), Diagram-Definition Cross-Check, Execution Plan, Execution Protocol (MANDATORY -- do not skip), Existing e2e that depend on node positions or the card, Gate Check Commands, Phase 1: Game code (game-dev), Phase 2: e2e and author check (+13 more)
 
-### Community 1072 - "skillCombat.test.js"
-Cohesion: 0.05
-Nodes (41): skillLevel(), ALLY_STAR_MULTIPLIER, allyAttacker(), allyStarMultiplier(), calculateDamage(), critOverflow(), effectiveCritChance(), PLAYER (+33 more)
+### Community 1072 - "Task Breakdown"
+Cohesion: 0.02
+Nodes (111): skillLevel(), useThenStrike(), team(), teamModel(), hero(), payload(), ALLY_STAR_MULTIPLIER, allyAttacker() (+103 more)
 
-### Community 1073 - "Drag to Equip Design"
-Cohesion: 0.17
-Nodes (11): Architecture Overview, Components, Drag state machine (per press), Drag to Equip Design, `dragEquip.js` (new), Error Handling Strategy, `renderEquipment` (changed), Risks & Concerns (+3 more)
+### Community 1073 - "Phase 3: Game"
+Cohesion: 0.18
+Nodes (11): Phase 3: Game, Phase 5: UI review, Phase 6: UI review findings (game-dev), T12: Ranking http adapter [x], T13: Ranking board application service [x], T14: Ranking view and its styles [x], T16: Wire the ranking board into the game [x], T21: UI review of the Ranking screen [x] (+3 more)
 
 ### Community 1074 - "Game Version Label Specification"
 Cohesion: 0.15
 Nodes (12): Assumptions & Open Questions, Edge Cases, Game Version Label Specification, Goals, Out of Scope, P1: Discreet and out of the way ⭐ MVP, P1: Version from the build ⭐ MVP, P1: Version on every screen ⭐ MVP (+4 more)
 
-### Community 1078 - "Boss Replay Chapters Design"
-Cohesion: 0.18
-Nodes (10): API Contract, Architecture Overview, Boss Replay Chapters Design, Data Models, Deploy Order, Error Handling Strategy, `GET /farm` and `GET /farm?chapter=<n>`, `POST /farm/outcome` (+2 more)
+### Community 1075 - "SecurityProperties"
+Cohesion: 0.24
+Nodes (4): JwtAccessTokenIssuer, SecurityProperties, JwtAccessTokenIssuerTest, SecurityPropertiesTest
 
-### Community 1080 - "AutoClickController.kt"
-Cohesion: 0.27
-Nodes (4): AutoClickController, AutoClickResponse, AutoClickStepResponse, REST endpoints (30)
+### Community 1076 - "rankings.spec.js"
+Cohesion: 0.22
+Nodes (7): BOSS, entries(), FORTUNE, pad(), POWER, startGame(), STORY
+
+### Community 1077 - "equipmentCollection.js"
+Cohesion: 0.24
+Nodes (6): createEquipmentCollection(), ADR-0007, wallet, createEquipmentCollection(), applyEquipmentDrop(), SLOTS
+
+### Community 1078 - "Game Version Label Validation"
+Cohesion: 0.20
+Nodes (9): Discrimination Sensor, Edge Cases, Fix 1: Bookkeeping of `tasks.md` and the spec (Cosmetic), Fix Plans, Game Version Label Validation, Gate Check, Requirement Traceability Update, Summary (+1 more)
+
+### Community 1079 - "UI Redesign (Grove Theme) Tasks"
+Cohesion: 0.20
+Nodes (9): Acceptance (product-owner, 2026-11-17), Diagram-Definition Cross-Check, Execution Protocol (MANDATORY -- do not skip), Gate Check Commands, Phase Execution Map, Task Granularity Check, Test Co-location Validation, Test Coverage Matrix (+1 more)
+
+### Community 1081 - "TalentService"
+Cohesion: 0.16
+Nodes (9): TalentService, ResetTalentsUseCase, UpgradeTalentUseCase, Backend multi-level upgrade (UIP-08), Components, Page guards (UIP-01 to UIP-04), Shift mode (UIP-10), Talent gateway and collection (UIP-09) (+1 more)
+
+### Community 1082 - "portugueseText.spec.js"
+Cohesion: 0.31
+Nodes (8): CHAPTER_BOSS, ENGLISH_WORDS, escapeRegExp(), expectNoEnglish(), MINIBOSS, pageText(), standsAlone(), startFight()
+
+### Community 1083 - ".upgrade"
+Cohesion: 0.54
+Nodes (6): AutoClickConflictException, AutoClickLevelMismatchException, AutoClickLockedException, AutoClickMaxLevelException, AutoClickRequestException, NotEnoughCrystalsException
 
 ### Community 1084 - "heroTeam.shots.js"
 Cohesion: 0.22
 Nodes (6): definition, FOUR, HERO_IDS, loaded(), openTeam(), start()
 
-### Community 1088 - "0016. Several talent levels in one upgrade"
+### Community 1086 - "defenseContract.test.js"
+Cohesion: 0.25
+Nodes (6): filesUnder(), GAME, LEGACY_PAYLOAD_FILES, OLD_ASSET, OLD_FIELDS, SKIPPED_DIRECTORIES
+
+### Community 1087 - "Spec-Anchored Acceptance Criteria"
+Cohesion: 0.48
+Nodes (7): expectGroveStyle(), expectInCorner(), expectOneLabel(), label(), Requirement Coverage, P1: Version on every screen, Spec-Anchored Acceptance Criteria
+
+### Community 1088 - "Spec-Anchored Acceptance Criteria"
 Cohesion: 0.29
-Nodes (6): 0016. Several talent levels in one upgrade, Alternatives considered, Consequences, Context, Decision, Status
+Nodes (7): Coverage of the criteria, Edge cases, P1: Drop a piece on a hero, P1: See what is being dragged, P1: Touch, pen and the existing controls, P2: Scroll the window while dragging, Spec-Anchored Acceptance Criteria
 
-### Community 1089 - "Equipment Tasks"
+### Community 1090 - "ghost"
+Cohesion: 0.33
+Nodes (6): move(), ghostOf(), ghost(), T15: Unit test of a second primary pointer during a drag [x], T1: Drag helper attachDragToEquip [x], P1: Cancel a drag
+
+### Community 1091 - "Data Model"
 Cohesion: 0.40
-Nodes (5): ADR 0008 equipment, Equipment Tasks, equipmentApi.js gateway, equipmentCollection, equipmentCollection.transferSet
+Nodes (5): Chapter 1 data (verbatim from the chapter design's `CF_LINES`), Data Model, Prologue data (verbatim from the design's `IG_LINES`), Scene format (`storyCatalog.js`), Validation rules (`validateScene`, exact messages)
 
-### Community 1091 - "equipmentApi.test.js"
+### Community 1092 - "startDrag"
+Cohesion: 0.83
+Nodes (4): pointer(), startDrag(), T2: Edge scroll while dragging [x], T8: Unit tests of the edge band beyond the window [x]
+
+### Community 1093 - "Fix Plans (route to the user; this is round 3 of 3)"
 Cohesion: 0.50
-Nodes (3): createEquipmentApi(), change, equipment
+Nodes (4): Fix 1 (Major): the lit slot is the slot of the piece's kind (gap 1, DRG-17), Fix 2 (Major): a stale answer after a close and a reopen (gap 2, edge case), Fix Plans (route to the user; this is round 3 of 3), Notes (accepted, no fix)
 
 ## Ambiguous Edges - Review These
 - `L-007: Do not write log output as an AC unless assertable` → `L-036: Assert log fields with a captured appender`  [AMBIGUOUS]
@@ -5026,23 +5115,23 @@ Nodes (3): createEquipmentApi(), change, equipment
   art/orina_grasp_prision.jpg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **334 isolated node(s):** `FIRE`, `WATER`, `NATURE`, `LIGHT`, `DARKNESS` (+329 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 8045 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **104 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **339 isolated node(s):** `FIRE`, `WATER`, `NATURE`, `LIGHT`, `DARKNESS` (+334 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 8244 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `IntegrationTestBase` connect `IntegrationTestBase` to `RefreshToken`, `HeroServiceTest`, `FarmControllerIT`, `Wallet`, `.heroes`, `TalentTreeReworkMigrationIT`, `ProgressRepository.kt`, `E2E Fake Backend`, `ProgressControllerIT`, `EquipmentControllerIT`, `HeroControllerIT`, `SecurityIT`, `CardsAtomicityIT.kt`, `SecurityConfig.kt`, `AutoClickControllerIT`, `WalletControllerIT`, `StageAddsMigrationIT`, `AccountResetControllerIT`, `TalentControllerIT`, `Early Game Rebalance Tasks`, `SchemaConstraintsIT`, `GiftServiceTest`, `EnemyRepositoryIT`, `PreviousBackendCompatibilityIT`, `IntegrationTestBase.kt`, `Fakes.kt`, `UserControllerIT`, `EnemyStats`, `SecurityProperties`, `TalentRepositoryIT`, `TeamControllerIT`, `LegacyRepositoryIT`, `TeamRepositoryIT`, `EnemyDefenseMigrationIT`, `EarlyGameRebalanceMigrationIT`, `ChapterSeederIT`, `WalletFlowIT`, `DropRule`, `AutoClickRepositoryIT`, `Piece`, `ProgressRepositoryIT`, `ChapterRepositoryIT`, `.users`, `EquipmentRerollIT`, `InfinityGroveWsApplicationTests`, `SchemaValidationIT.kt`, `MonsterAffixesMigrationIT`, `EquipmentDropFlowIT`, `UnifiedDamageMigrationIT`, `TestDatabaseIsolationIT`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **Are the 23 inferred relationships involving `mockBackend()` (e.g. with `pieceView()` and `T19: Fake backend: `special`, gifts and the claim route [x]`) actually correct?**
-  _`mockBackend()` has 23 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `FIRE`, `WATER`, `NATURE` to the rest of the system?**
-  _334 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `RefreshToken` be split into smaller, more focused modules?**
-  _Cohesion score 0.070578231292517 - nodes in this community are weakly interconnected._
-- **Why does `mockBackend()` connect `E2E Fake Backend` to `SkillCombat`, `uiRedesign.spec.js`, `E2E Test Helpers`, `earlyGameRebalanceTalents.spec.js`, `talentTreeBranches.spec.js`, `HeroUi.test.js`, `clickPower.spec.js`, `Round 2 (TD-009 re-verification, BRC-10)`, `teamClickDamage.shots.js`, `heroAscension.shots.js`, `heroTeamCombat.spec.js`, `Task Breakdown`, `Task Breakdown`, `talentTreeBranchesCard.spec.js`, `heroTeam.shots.js`, `uiPolishTalents.spec.js`, `minibossAddsSkills.spec.js`, `heroTeamPassives.spec.js`, `blackAwarenessStaffDamage.spec.js`, `talentTreeRework.shots.js`, `minibossAdds.spec.js`, `minibossAdds.shots.js`, `heroTeamField.spec.js`, `bossReplayChapters.spec.js`, `heroTeamCombat.spec.js`, `affixFight.js`, `unifiedDamage.spec.js`, `talentTreeRework.spec.js`, `uiPolish.shots.js`, `heroBagCards.spec.js`, `skillsAllspecjs`?**
+- **Why does `mockBackend()` connect `E2E Fake Backend` to `SkillCombat`, `uiRedesign.spec.js`, `E2E Test Helpers`, `Progress Service Tests`, `earlyGameRebalanceTalents.spec.js`, `talentTreeBranches.spec.js`, `clickPower.spec.js`, `Round 2 (TD-009 re-verification, BRC-10)`, `teamClickDamage.shots.js`, `heroTeamPassives.spec.js`, `Task Breakdown`, `Phase 3: Game`, `storyScenes.spec.js`, `rankings.spec.js`, `Task Breakdown`, `talentTreeBranchesCard.spec.js`, `portugueseText.spec.js`, `heroTeam.shots.js`, `uiPolishTalents.spec.js`, `Task Breakdown`, `minibossAddsSkills.spec.js`, `minibossAddsTarget.spec.js`, `blackAwarenessStaffDamage.spec.js`, `talentTreeRework.shots.js`, `minibossAdds.spec.js`, `minibossAdds.shots.js`, `heroTeamField.spec.js`, `bossReplayChapters.spec.js`, `heroTeamCombat.spec.js`, `talentTreeBranches.shots.js`, `affixFight.js`, `unifiedDamage.spec.js`, `talentTreeRework.spec.js`, `uiPolish.shots.js`, `minibossAdds.shots.js`, `skillsAllspecjs`?**
   _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Are the 26 inferred relationships involving `mockBackend()` (e.g. with `pieceView()` and `T19: Fake backend: `special`, gifts and the claim route [x]`) actually correct?**
+  _`mockBackend()` has 26 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `FIRE`, `WATER`, `NATURE` to the rest of the system?**
+  _339 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `RefreshToken` be split into smaller, more focused modules?**
+  _Cohesion score 0.06545879602571596 - nodes in this community are weakly interconnected._
+- **Why does `IntegrationTestBase` connect `IntegrationTestBase` to `RefreshToken`, `FarmControllerIT`, `PlayerCards`, `Encounter`, `TalentTreeReworkMigrationIT`, `ProgressRepository.kt`, `ProgressControllerIT`, `EquipmentControllerIT`, `HeroControllerIT`, `EquipmentRepository`, `HeroRepositoryIT`, `RankingControllerIT`, `SecurityIT`, `CardsAtomicityIT.kt`, `WalletRepository.kt`, `SecurityConfig.kt`, `AutoClickControllerIT`, `SecurityProperties`, `WalletRepositoryIT`, `StageAddsMigrationIT`, `AccountResetControllerIT`, `TalentControllerIT`, `.first`, `SchemaConstraintsIT`, `GiftControllerIT`, `loggerfactory`, `GiftServiceTest`, `EnemyRepositoryIT`, `PreviousBackendCompatibilityIT`, `.users`, `EquipmentRefineIT`, `Fakes.kt`, `UserControllerIT`, `EnemyStats`, `User`, `TalentRepositoryIT`, `TeamControllerIT`, `minibossAdds.shots.js`, `TeamRepositoryIT`, `EnemyDefenseMigrationIT`, `EarlyGameRebalanceMigrationIT`, `ChapterSeederIT`, `ResetRepositoryIT`, `WalletFlowIT`, `DropRuleRepositoryIT.kt`, `AutoClickRepositoryIT`, `Piece`, `ProgressRepositoryIT`, `ChapterDefinition`, `RefreshTokenRepositoryIT`, `HeroSeederIT`, `EquipmentRerollIT`, `InfinityGroveWsApplicationTests`, `SchemaValidationIT.kt`, `MonsterAffixesMigrationIT`, `EquipmentDropFlowIT`, `UnifiedDamageMigrationIT`, `TestDatabaseIsolationIT`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

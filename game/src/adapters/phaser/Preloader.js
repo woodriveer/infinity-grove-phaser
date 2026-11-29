@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { MONSTER_ART, monsterTextureKey } from '../../domain/combat/monsterArt';
 import { HERO_IDS } from '../../domain/heroes/heroes';
 
 //  One coin sheet per metal, all laid out by coin.json
@@ -37,6 +38,7 @@ export class Preloader extends Scene
         this.load.image('logo', 'cc-logo.png');
         COIN_METALS.forEach((metal) => this.load.atlas(`coin_${metal}`, `coin-${metal}.png`, 'coin.json'));
         HERO_IDS.forEach((id) => this.load.image(`hero_${id}`, `heroes/${id}_sprite.png`));
+        MONSTER_ART.forEach((name) => this.load.image(monsterTextureKey(name), `monsters/${name}.png`));
     }
 
     create ()
