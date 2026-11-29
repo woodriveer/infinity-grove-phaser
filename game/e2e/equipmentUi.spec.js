@@ -117,7 +117,7 @@ test.describe('Equipment UI', () => {
 
         await expect(tooltip).toBeVisible();
         await expect(tooltip.locator('.piece-tooltip-title')).toHaveText('Épico Amuleto +3');
-        await expect(tooltip.locator('.piece-tooltip-line').first()).toHaveText('Dano de clique +9%');
+        await expect(tooltip.locator('.piece-tooltip-line').first()).toHaveText('Dano de clique +12%');
         await expect(tooltip.locator('.piece-tooltip-worn')).toHaveText('Na mochila');
         await expect(tooltip.locator('button')).toHaveCount(0);
         await expect(page.getByTestId('piece-sell')).toHaveCount(0);
