@@ -595,7 +595,7 @@ describe('ClickerGame monster death', () => {
         ctx.click();
 
         expect(fadeTween(ctx)).toEqual(expect.objectContaining({ alpha: 0, duration: 500 }));
-        expect(fadeTween(ctx).targets).toEqual([ ctx.monster, ctx.scene.monsterArt, ctx.back, ctx.fill ]);
+        expect(fadeTween(ctx).targets).toEqual([ ctx.monster, ctx.back, ctx.fill, ctx.scene.monsterArt ]);
     });
 
     it('sets the health bar fill to 0 px wide on death', async () => {

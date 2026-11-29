@@ -243,7 +243,7 @@ export class ClickerGame extends Scene
 
         const back = this.add.rectangle(barX, barY, HEALTH_BAR.width, HEALTH_BAR.height, HEALTH_BAR.backColor).setOrigin(0, 0);
         this.healthFill = this.add.rectangle(barX, barY, HEALTH_BAR.width, HEALTH_BAR.height, HEALTH_BAR.fillColor).setOrigin(0, 0);
-        this.monsterParts = [ body, this.monsterArt, back, this.healthFill ];
+        this.monsterParts = [ body, back, this.healthFill, this.monsterArt ];
         this.monsterParts.forEach((part) => part.setAlpha(0));
         this.damageTextY = barY - 8;
         //  The text sits on the bar, same size and centre; it is HTML like every other HUD text (ADR 0004)
