@@ -68,10 +68,10 @@ class ClickPowerTest {
     }
 
     @Test
-    fun `refined values count - a weapon of base 5 at +2 and a ring of base 7 at +3 give 7_63`() {
+    fun `refined values count - a weapon of base 5 at +2 and a ring of base 7 at +3 give 9_52`() {
         val leader = ClickPower.Member("kael", 0, listOf(weapon(5, refine = 2), ring(7, refine = 3)))
 
-        assertEquals(7.63, ClickPower.of(leader, emptyList(), emptyMap(), teamActive = false), 1e-9)
+        assertEquals(9.52, ClickPower.of(leader, emptyList(), emptyMap(), teamActive = false), 1e-9)
     }
 
     @Test

@@ -113,10 +113,10 @@ data class Piece(
         }
     }
 
-    /** The value of [affix] at this refine level: the base times `1 + 0.1 * refine`, rounded down. */
+    /** The value of [affix] at this refine level: the base times `1 + 0.25 * refine`, rounded down (+25 % a level, x3.5 at +10). */
     fun value(affix: Affix): Int = affix.base * (REFINE_STEPS + refine) / REFINE_STEPS
 
-    /** The weapon's click damage at this refine level with one decimal; null for any other slot. */
+    /** The weapon's click damage at this refine level (`base * (1 + 0.25 * refine)`, at most two decimals); null for any other slot. */
     fun clickDamage(): Double? = baseClick?.let { it * (REFINE_STEPS + refine) / REFINE_STEPS.toDouble() }
 
     /** Copper to take the piece to the next refine level, or null at the maximum level. */
@@ -156,7 +156,7 @@ data class Piece(
     }
 
     private companion object {
-        const val REFINE_STEPS = 10
+        const val REFINE_STEPS = 4
         val GROWTH_NUMERATOR: BigInteger = BigInteger.valueOf(17)
         val GROWTH_DENOMINATOR: BigInteger = BigInteger.TEN
         const val SELL_BASE = 100L

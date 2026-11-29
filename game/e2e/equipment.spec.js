@@ -90,7 +90,7 @@ test.describe('Equipment', () => {
         await page.getByTestId('piece-refine').click();
 
         await expect(page.locator('.hero-name')).toHaveText('Comum Anel +1');
-        await expect(page.getByTestId('piece-line-0')).toHaveText('Dano de clique +7%');
+        await expect(page.getByTestId('piece-line-0')).toHaveText('Dano de clique +8%');
         await expect(page.getByTestId('piece-refine')).toHaveText('Refinar (8 prata 50 cobre)');
         await expect(page.getByTestId('piece-refine')).toBeDisabled();
         await expect(walletText(page)).toHaveText('Ouro: 0 Prata: 1 Cobre: 0');

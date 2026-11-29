@@ -152,7 +152,7 @@ test.describe('Black awareness staff', () => {
         await page.getByTestId('piece-refine').click();
 
         await expect(page.getByTestId('piece-detail').locator('.hero-name')).toHaveText('Cajado da Consciência Negra +1');
-        await expect(page.getByTestId('piece-line-0')).toHaveText('Dano de clique: 12.1');
+        await expect(page.getByTestId('piece-line-0')).toHaveText('Dano de clique: 13.8');
         await expect(page.getByTestId('piece-line-5')).toHaveText(SPECIAL_LINE);
     });
 

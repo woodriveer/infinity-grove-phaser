@@ -46,19 +46,19 @@ class EquipmentTest {
     }
 
     @Test
-    fun `an affix value is the base times one plus a tenth per refine level rounded down`() {
-        assertEquals(20, weapon(refine = 10).value(Affix(AffixType.CRIT_CHANCE, 10)))
-        assertEquals(7, weapon(refine = 1).value(Affix(AffixType.CRIT_CHANCE, 7)))
-        assertEquals(13, weapon(refine = 3).value(Affix(AffixType.CRIT_CHANCE, 10)))
+    fun `an affix value is the base times one plus a quarter per refine level rounded down`() {
+        assertEquals(35, weapon(refine = 10).value(Affix(AffixType.CRIT_CHANCE, 10)))
+        assertEquals(8, weapon(refine = 1).value(Affix(AffixType.CRIT_CHANCE, 7)))
+        assertEquals(17, weapon(refine = 3).value(Affix(AffixType.CRIT_CHANCE, 10)))
         assertEquals(10, weapon(refine = 0).value(Affix(AffixType.CRIT_CHANCE, 10)))
     }
 
     @Test
-    fun `a weapon click damage grows by a tenth of its base per level with one decimal`() {
+    fun `a weapon click damage grows by a quarter of its base per level`() {
         assertEquals(3.0, weapon(baseClick = 3, refine = 0).clickDamage())
-        assertEquals(3.3, weapon(baseClick = 3, refine = 1).clickDamage())
-        assertEquals(2.2, weapon(baseClick = 2, refine = 1).clickDamage())
-        assertEquals(6.0, weapon(baseClick = 3, refine = 10).clickDamage())
+        assertEquals(3.75, weapon(baseClick = 3, refine = 1).clickDamage())
+        assertEquals(2.5, weapon(baseClick = 2, refine = 1).clickDamage())
+        assertEquals(10.5, weapon(baseClick = 3, refine = 10).clickDamage())
     }
 
     @Test

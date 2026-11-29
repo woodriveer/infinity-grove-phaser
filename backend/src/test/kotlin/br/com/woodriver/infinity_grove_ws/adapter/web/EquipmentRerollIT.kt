@@ -57,7 +57,7 @@ class EquipmentRerollIT : IntegrationTestBase() {
             .body("equipment.pieces[0].refine", equalTo(5))
             .body("equipment.pieces[0].affixes[0].type", equalTo("CRIT_DAMAGE_PCT"))
             .body("equipment.pieces[0].affixes[1].type", equalTo("BOSS_DAMAGE_PCT"))
-            .body("equipment.pieces[0].affixes[1].value", equalTo(9))
+            .body("equipment.pieces[0].affixes[1].value", equalTo(13))
             .body("wallet.copper", equalTo(0))
             .body("wallet.silver", equalTo(10))
 

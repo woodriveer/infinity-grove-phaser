@@ -53,7 +53,7 @@ class EquipmentRefineIT : IntegrationTestBase() {
             .then()
             .statusCode(200)
             .body("equipment.pieces[0].refine", equalTo(1))
-            .body("equipment.pieces[0].clickDamage", equalTo(3.3f))
+            .body("equipment.pieces[0].clickDamage", equalTo(3.75f))
             .body("equipment.pieces[0].refineCost", equalTo(850))
             .body("wallet.gold", equalTo(0))
             .body("wallet.silver", equalTo(1))
@@ -87,7 +87,7 @@ class EquipmentRefineIT : IntegrationTestBase() {
             .statusCode(200)
             .body("equipment.pieces[0].refine", equalTo(1))
             .body("equipment.pieces[0].special", equalTo("BLACK_AWARENESS_STAFF"))
-            .body("equipment.pieces[0].clickDamage", equalTo(12.1f))
+            .body("equipment.pieces[0].clickDamage", equalTo(13.75f))
     }
 
     @Test
