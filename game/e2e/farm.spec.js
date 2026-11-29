@@ -81,6 +81,31 @@ test.describe('Rever chefes', () => {
         expect(backend.cardsOf('yan').copies['kael:0']).toBe(2);
     });
 
+    test('a farm win pays the copper of the boss it fights again, in the HUD and in the server wallet', async ({ page }) => {
+        test.setTimeout(120_000);
+        const { backend, menu } = await startGame(page, {
+            definition: { ...FAST_BOSSES, bossDropRuleId: 3, stages: FAST_BOSSES.stages.map((stage) => ({ ...stage, monsterDropRuleId: 1, minibossDropRuleId: 2 })) },
+            drops: { 1: [ 1 ], 2: [ 12 ], 3: [ 40 ] }
+        });
+        const wallet = page.locator('.wallet');
+        const syncedKills = () => backend.calls.filter((call) => call.path === '/wallet/sync').reduce((sum, call) => {
+            Object.entries(call.body.kills).forEach(([ rule, count ]) => { sum[rule] = (sum[rule] ?? 0) + count; });
+            return sum;
+        }, {});
+        await expect(wallet).toHaveText('Ouro: 0 Prata: 0 Cobre: 0');
+        await openFarm(page);
+
+        await page.getByTestId('farm-entry-miniboss-1').click();
+        await expect(farmLabel(page)).toHaveText('Rever chefe: Miniboss 1');
+        await menu.canvas.click();
+
+        await expect(wallet).toHaveText('Ouro: 0 Prata: 0 Cobre: 12');
+        await expect.poll(() => farmCalls(backend).length).toBe(1);
+
+        await expect.poll(() => backend.wallets.get('yan').copper, { timeout: 25_000 }).toBe(12);
+        expect(syncedKills()).toEqual({ 2: 1 });
+    });
+
     test('the chapter boss pays ten wins a day and its button is disabled at zero', async ({ page }) => {
         const { backend, menu } = await startGame(page, { cards: { yan: { cleared: [ 1 ], winsDay: today(), winsToday: 9 } } });
         await openFarm(page);

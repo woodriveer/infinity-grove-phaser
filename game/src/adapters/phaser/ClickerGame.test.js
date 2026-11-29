@@ -4372,9 +4372,14 @@ describe('ClickerGame skills: numbers, pause, exits, farm and leader', () => {
         expect(tags(ctx)).toBe('');
     });
 
-    it('wins a farm fight with a skill kill: one farm request, no coins and no campaign report', async () => {
-        const ctx = await createScene({ start: withStages({ monsterHealth: 10, minibossHealth: 10 }), heroes: leaderOf('kael', 1) });
+    it('wins a farm fight with a skill kill: one farm request, the miniboss coins and no campaign report', async () => {
+        const ctx = await createScene({
+            wallet: walletResponse(undefined, { 1: [ 9 ], 2: [ 3 ], 3: [ 7 ] }),
+            start: withStages({ monsterHealth: 10, minibossHealth: 10 }),
+            heroes: leaderOf('kael', 1)
+        });
         const miniboss = { kind: 'MINIBOSS', stage: 1 };
+        await flush();
 
         farmGateway.win.mockResolvedValue({ drop: null, chapterBossWinsLeft: 10 });
         ctx.scene.startFarm(miniboss);
@@ -4383,8 +4388,34 @@ describe('ClickerGame skills: numbers, pause, exits, farm and leader', () => {
 
         expect(farmGateway.win).toHaveBeenCalledTimes(1);
         expect(farmGateway.win).toHaveBeenCalledWith(miniboss);
-        expect(ctx.sprites).toHaveLength(0);
+        expect(ctx.sprites).toHaveLength(3);
         expect(campaignGateway.report).not.toHaveBeenCalled();
+
+        tick(ctx);
+
+        expect(walletApi.sync).toHaveBeenCalledWith({ 2: 1 });
+    });
+
+    it('a farmed chapter boss kill drops the coins of the chapter boss drop rule', async () => {
+        const ctx = await createScene({
+            wallet: walletResponse(undefined, { 1: [ 9 ], 2: [ 3 ], 3: [ 5 ] }),
+            start: { ...withStages({ monsterHealth: 10, minibossHealth: 10 }, 'CHAPTER_BOSS'), stage: 10, completed: true,
+                definition: { ...definition, bossHealth: 10 } },
+            heroes: leaderOf('kael', 1)
+        });
+        await flush();
+
+        farmGateway.win.mockResolvedValue({ drop: null, chapterBossWinsLeft: 9 });
+        ctx.scene.startFarm({ kind: 'CHAPTER_BOSS' });
+        key(ctx, 'ONE');
+        await flush();
+
+        expect(farmGateway.win).toHaveBeenCalledWith({ kind: 'CHAPTER_BOSS' });
+        expect(ctx.sprites).toHaveLength(5);
+
+        tick(ctx);
+
+        expect(walletApi.sync).toHaveBeenCalledWith({ 3: 1 });
     });
 
     it('drops the coins and queues the CLEARED report when a tick kills the monster', async () => {

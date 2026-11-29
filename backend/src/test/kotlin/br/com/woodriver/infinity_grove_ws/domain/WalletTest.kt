@@ -107,6 +107,19 @@ class WalletTest {
     }
 
     @Test
+    fun `credit pays the miniboss and chapter boss rules of an earlier chapter, as a farm win reports them`() {
+        // Chapter 1 has rules 1..3 (boss 3); a chapter 2 player farming chapter 1 bosses reports kills of rules 2 and 3
+        val bossRule = DropRule(3, 30, 70, 60_000)
+        val chapterTwo = DropRule(4, 4, 12, 1500)
+        val table = DropTable(listOf(ruleOne, ruleTwo, bossRule, chapterTwo))
+
+        val result = wallet(copper = 5, table = table).credit(mapOf(2 to 1, 3 to 1), table, minRoller, now = 0)
+
+        assertEquals(5L + 10 + 30, result.wallet.copper)
+        assertEquals(mapOf(2 to 1, 3 to 1), result.accepted)
+    }
+
+    @Test
     fun `credit discards kills above the allowance of each rule`() {
         val result = wallet().credit(mapOf(1 to 500, 2 to 7), twoRules, minRoller, now = 0)
 

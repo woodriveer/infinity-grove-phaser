@@ -110,7 +110,7 @@ The database has no foreign keys: a `username`, `hero_id`, chapter or stage can 
 7. WHEN `POST /wallet/sync` receives kills keyed by drop rule id THEN the system SHALL credit them with the same queue and allowance rules that applied per level, using each rule's range and kill interval.  <!-- event -->
 8. IF `POST /wallet/sync` names a drop rule id that does not exist THEN the system SHALL answer `400` with code `WALLET_UNKNOWN_DROP_RULE` and credit nothing.  <!-- unwanted -->
 9. WHEN a phase monster, miniboss or chapter boss of the campaign dies THEN the game SHALL take the drop from the queue of that encounter's drop rule and report the kill under that rule id.  <!-- event -->
-10. WHILE the player fights a farm boss the game SHALL drop no copper.  <!-- state -->
+10. ~~WHILE the player fights a farm boss the game SHALL drop no copper.~~ Superseded (owner, 2026-11-29): a farm win drops the copper of the boss it fights again (its own miniboss or chapter boss drop rule), credited by `/wallet/sync`.  <!-- state -->
 11. IF the queue of the encounter's drop rule is missing or empty THEN the game SHALL drop nothing for that kill.  <!-- unwanted -->
 
 **Independent Test**: In the browser, kill a chapter 1 monster (1-5 copper), its miniboss (5-15) and the chapter boss (20-50), then sync and reload: the wallet matches the backend total.

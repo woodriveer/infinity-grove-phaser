@@ -1764,7 +1764,7 @@ export class ClickerGame extends Scene
         }
     }
 
-    //  The health bar follows a hit, and a monster at 0 health dies: coins (not in a farm fight), then the next encounter. One path for the
+    //  The health bar follows a hit, and a monster at 0 health dies: coins, then the next encounter. One path for the
     //  click, the skills and their ticks.
     afterDamage ()
     {
@@ -1779,11 +1779,8 @@ export class ClickerGame extends Scene
             //  The adds still standing fade out with the miniboss; their tween goes first, so the miniboss fade stays the last one
             this.fadeOutAdds();
 
-            //  A farm fight drops no coins: kills are only reported for the campaign
-            if (!this.farmBoss)
-            {
-                this.dropCoins();
-            }
+            //  A farm fight drops the coins of the boss it fights again, as the campaign fight did
+            this.dropCoins();
 
             this.fadeOutMonster(this.clearEncounter());
             return;

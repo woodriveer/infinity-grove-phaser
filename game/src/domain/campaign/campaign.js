@@ -26,7 +26,7 @@ export const FARM = 'FARM';
 export const farmLabel = (boss) => `Rever chefe: ${bossLabel(boss)}${Number.isInteger(boss.chapter) ? ` (Capítulo ${boss.chapter})` : ''}`;
 
 //  A boss already beaten, fought again with the numbers of `definition` (the payload shape of the header comment): the health, stats
-//  and time limit of the boss it is. It has no drop rule: farm fights drop no copper. Throws `Unknown stage: <n>` / `Unknown boss: <kind>`.
+//  and time limit of the boss it is, and its drop rule: a farm win drops the copper of that boss. Throws `Unknown stage: <n>` / `Unknown boss: <kind>`.
 export const farmEncounterOf = (definition, boss) =>
 {
     const { kind, stage } = boss;
@@ -35,6 +35,7 @@ export const farmEncounterOf = (definition, boss) =>
     let timeLimitMs;
     let adds = [];
     let affix = null;
+    let dropRuleId;
 
     if (kind === MINIBOSS)
     {
@@ -49,19 +50,21 @@ export const farmEncounterOf = (definition, boss) =>
         stats = stageDefinition.miniboss ?? DEFAULT_STATS;
         adds = addsOf(stageDefinition);
         affix = affixOf(stageDefinition.minibossAffix);
+        dropRuleId = stageDefinition.minibossDropRuleId;
     }
     else if (kind === CHAPTER_BOSS)
     {
         ({ bossHealth: health, bossTimeLimitMs: timeLimitMs } = definition);
         stats = definition.boss ?? DEFAULT_STATS;
         affix = affixOf(definition.bossAffix);
+        dropRuleId = definition.bossDropRuleId;
     }
     else
     {
         throw new Error(`Unknown boss: ${kind}`);
     }
 
-    return { kind: FARM, boss, phase: 1, health, stats, dropRuleId: null, timeLimitMs, label: farmLabel(boss), adds, affix };
+    return { kind: FARM, boss, phase: 1, health, stats, dropRuleId: dropRuleId ?? null, timeLimitMs, label: farmLabel(boss), adds, affix };
 };
 
 export class Campaign

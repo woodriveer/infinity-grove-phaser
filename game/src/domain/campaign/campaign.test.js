@@ -111,11 +111,12 @@ describe('Campaign encounter', () => {
             expect(at(3, CHAPTER_BOSS).encounter().dropRuleId).toBe(30);
         });
 
-        it('a farm encounter carries no drop rule', () => {
+        it('a farm encounter carries the drop rule of the boss it fights again', () => {
             const done = at(3, CHAPTER_BOSS, 1, true);
 
-            expect(done.farmEncounter({ kind: MINIBOSS, stage: 2 }).dropRuleId).toBeNull();
-            expect(done.farmEncounter({ kind: CHAPTER_BOSS }).dropRuleId).toBeNull();
+            expect(done.farmEncounter({ kind: MINIBOSS, stage: 2 }).dropRuleId).toBe(22);
+            expect(done.farmEncounter({ kind: MINIBOSS, stage: 1 }).dropRuleId).toBe(21);
+            expect(done.farmEncounter({ kind: CHAPTER_BOSS }).dropRuleId).toBe(30);
         });
     });
 
@@ -205,7 +206,7 @@ describe('Campaign farm encounters', () => {
             phase: 1,
             health: 55,
             stats: { element: 'WATER', defense: 11, critResistance: 13 },
-            dropRuleId: null,
+            dropRuleId: 22,
             timeLimitMs: 31000,
             label: 'Rever chefe: Miniboss 2',
             adds: [],
@@ -220,7 +221,7 @@ describe('Campaign farm encounters', () => {
             phase: 1,
             health: 300,
             stats: { element: 'DARKNESS', defense: 30, critResistance: 30 },
-            dropRuleId: null,
+            dropRuleId: 30,
             timeLimitMs: 60000,
             label: 'Rever chefe: Chefe do capítulo',
             adds: [],
