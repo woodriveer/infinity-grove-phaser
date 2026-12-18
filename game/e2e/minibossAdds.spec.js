@@ -132,8 +132,9 @@ test.describe('Miniboss adds', () => {
 
         await hitAt(page, ...LACAIO_1, 30);
 
+        //  The tweens of the hit effects the 30 hand clicks destroyed stay listed with no targets while the loop sleeps (spec hit-effects)
         //  One tween over the four parts of Lacaio 1 (body 110 x 125, back and fill 8 px high, the buff text), 500 ms, to alpha 0
-        const fades = await scene(page, `(s) => s.tweens.getTweens().filter((tween) => tween.targets.some((o) => o.type === 'Rectangle' && o.width === 110)).map((tween) => ({
+        const fades = await scene(page, `(s) => s.tweens.getTweens().filter((tween) => tween.targets?.some((o) => o.type === 'Rectangle' && o.width === 110)).map((tween) => ({
             duration: tween.duration, alpha: tween.data[0].key, to: tween.data[0].end,
             parts: tween.targets.map((o) => [ o.type, o.x, o.y ])
         }))`);
