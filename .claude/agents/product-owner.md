@@ -33,5 +33,7 @@ The tasks are carried out by `kotlin-backend-dev`, `game-dev` and `test-engineer
 - **Done when**: observable conditions, no adjectives.
 - **Depends on**: task IDs.
 
+For a visual-only feature, say in the spec that it takes the light path of `CLAUDE.md` (Agent team) and write its tasks that way: visual numbers in unit tests, a small e2e, the `ui-artist` review before the e2e task. Write no mutant tasks while mutants are off.
+
 A task that says "implement the logic", "handle errors" or "add tests" without naming them is not done. When a UI is involved, describe the layout, the assets (`game/public/assets/...`), sizes, colors and states so the `ui-artist` has something to check against.
 

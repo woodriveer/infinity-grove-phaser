@@ -1,13 +1,13 @@
 # Git workflow
 
 - Always push right after you commit something. Pushing to a feature branch counts.
-- The deploy watcher deploys `origin/main`, so a commit whose tests have not passed in CI yet (backend, e2e, coverage, mutants: see Agent team §4) goes to a branch first, e.g. `ci/<feature>-<topic>`: push it, run `node scripts/ci-wait.mjs <branch>`, and only when it is green `git pull --rebase origin main && git push origin HEAD:main`. Commits checked by the fast local suites alone (game code with its Vitest gate, docs, specs) can go straight to `main`.
+- The deploy watcher deploys `origin/main`, so a commit whose tests have not passed in CI yet (backend, e2e, coverage: see Agent team §4) goes to a branch first, e.g. `ci/<feature>-<topic>`: push it, run `node scripts/ci-wait.mjs <branch>`, and only when it is green `git pull --rebase origin main && git push origin HEAD:main`. Commits checked by the fast local suites alone (game code with its Vitest gate, docs, specs) can go straight to `main`.
 
 # Release report
 
 - After each feature/spec is done (every task ticked, `test-engineer` author check clean, `ui-artist` APROVADO when the player sees a change, everything pushed), write an HTML report of the result to `.specs/features/<feature>/report.html`, commit it, and give the user its path. Write it in Portuguese (AD-007).
 - The report has:
-  - the verdict, the commit range and the `test-engineer` author check summary (sensor killed/survived);
+  - the verdict, the commit range and the `test-engineer` author check summary;
   - **production code** of the range (`git diff --numstat <range>`): lines added and removed and files touched, split into backend (`backend/src/main`) and game (`game/src` without `*.test.js`, plus `game/public/*.css`). Specs, tests, assets and build config (`game/vite.config.js` and the like) are not production code;
   - **test code** of the range: backend (`backend/src/test`), game unit (`game/src/**/*.test.js`), e2e (`game/e2e`), with the number of tests added and the totals of each suite after the run;
   - **unit test coverage**: line and branch percentage of backend (JaCoCo) and game (Vitest `--coverage`, v8), for the whole project and for the files the feature changed;
@@ -38,13 +38,22 @@ The main session is the orchestrator; the agents live in `.claude/agents/`. For 
 1. `product-owner` (Opus, high) writes spec, design and fully detailed tasks with `tlc-spec-driven`; the user approves them.
 2. Each task goes to its owner: `kotlin-backend-dev` (Sonnet, high) for `backend/` and the deploy scripts (`deploy/`, `publish.sh`, `deploy.sh`, `start.sh`), `game-dev` (Sonnet, high) for `game/`, `test-engineer` (Sonnet, high) for test tasks.
 3. `ui-artist` reviews every change the player can see and writes `ui-review.html` from `.claude/templates/ui-review.html`, with Playwright screenshots of every changed screen (`npm run ui:shots` in `game/`); findings become tasks.
-4. There is no Verifier agent. The `test-engineer` author check (`.claude/agents/test-engineer.md`) is the test gate, and the `verifier` step of `tlc-spec-driven` (validation.md, `validate_state.py`) is off in this project. Mutants run with `node scripts/sensor.mjs`.
-   - The heavy suites run in GitHub Actions (`.github/workflows/tests.yml`, on every push of any branch), not on this machine, which also serves production. Locally agents run only fast suites: Vitest (`cd game && npm test`, or one test file), one backend test class that needs no Testcontainers (`./gradlew test --tests <Class>`), the node tests of `deploy/` and `scripts/`, and at most the one Playwright spec file they are iterating on. The full backend suite, every Testcontainers test, the full e2e suite, coverage and mutants run only in CI.
+4. There is no Verifier agent. The `test-engineer` author check (`.claude/agents/test-engineer.md`) is the test gate, and the `verifier` step of `tlc-spec-driven` (validation.md, `validate_state.py`) is off in this project.
+   - **Mutants are off** (owner, 2026-12-18) until the owner turns them back on: no agent writes or runs mutants (`scripts/sensor.mjs`, the `mutants` input of `tests.yml`), no task asks for them, and the author check and the release report skip them.
+   - The heavy suites run in GitHub Actions (`.github/workflows/tests.yml`, on every push of any branch), not on this machine, which also serves production. Locally agents run only fast suites: Vitest (`cd game && npm test`, or one test file), one backend test class that needs no Testcontainers (`./gradlew test --tests <Class>`), the node tests of `deploy/` and `scripts/`, and at most the one Playwright spec file they are iterating on. The full backend suite, every Testcontainers test, the full e2e suite, and coverage run only in CI.
    - To get a CI result, push (to a branch, see Git workflow) and call `node scripts/ci-wait.mjs <branch|commit>` once, in the foreground with `timeout: 600000`. It blocks until the run ends and prints the jobs, their summaries and the failing tests (exit 0 green, 1 red or cancelled, 3 no run: not pushed or a docs-only push). If the Bash call times out first, call it once more: it reattaches to the same run. Never poll: no sleep loops, no repeated `gh run list` or `gh run view`.
-   - Mutants run in CI: `gh workflow run tests.yml --ref <branch> -f mutants="$(cat <mutants.json>)" -f suites=false [-f only=M1,M2]`, then `node scripts/ci-wait.mjs <branch> --event workflow_dispatch`. The mutants file has the format at the top of `scripts/sensor.mjs`.
+   - When mutants are on, they run in CI: `gh workflow run tests.yml --ref <branch> -f mutants="$(cat <mutants.json>)" -f suites=false [-f only=M1,M2]`, then `node scripts/ci-wait.mjs <branch> --event workflow_dispatch`. The mutants file has the format at the top of `scripts/sensor.mjs`.
    - No agent leaves a test suite running in the background or runs two suites at once in the same checkout.
    - Work of different features that touches different files (for example test-only fixes) runs in parallel, each agent in its own worktree (`isolation: "worktree"`); each rebases on `origin/main` before it pushes to `main` (`git pull --rebase origin main && git push origin HEAD:main`).
-5. There is no acceptance step. The orchestrator checks that every task of `tasks.md` is ticked, the `test-engineer` author check has no gaps or surviving mutants and the `ui-artist` review is APROVADO (when the player sees a change); any gap becomes a task for its owner. Scope questions still go to `product-owner`.
+5. There is no acceptance step. The orchestrator checks that every task of `tasks.md` is ticked, the `test-engineer` author check has no gaps and the `ui-artist` review is APROVADO (when the player sees a change); any gap becomes a task for its owner. Scope questions still go to `product-owner`.
+### Light path for visual-only features
+
+A feature is visual-only when it changes only how the game looks or moves (effects, animation, colours, sizes, layout, CSS) and no game rule, combat number, text the player reads, backend code or saved data. The `product-owner` says in the spec that a feature takes this path; the user approves it with the spec. On it:
+
+- The exact visual numbers (sizes, colours, durations, counts, curves) are pinned in Vitest unit tests only. The e2e has one scenario per player-visible requirement that checks the effect appears where and when it should and does not appear where it should not; no e2e on timing curves, frame samples or per-piece values.
+- Order: `game-dev` implements with its unit tests, then `ui-artist` reviews, then `test-engineer` writes the e2e and runs the author check once the look is APROVADO, so a tuning round never redoes the e2e.
+- Every other rule (CI before `main`, the author check AC table, the release report) still applies.
+
 6. `gitops` pushes, makes sure the deploy is live, checks production, writes `report.html` from the CI run of the release commit, updates `CHANGELOG.md` and cuts the release tag.
 
 ## graphify
