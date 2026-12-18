@@ -1,0 +1,365 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão de UI · Efeitos de golpe e recuo do monstro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* The Organic look of game/public/style.css: cream rounded panels over the forest, Caprasimo for titles,
+   terracotta for actions and alerts, sage for what passes. */
+:root {
+    --forest: #272e1b;
+    --forest-2: #3d472b;
+    --bg: #f5ead8;
+    --surface: #ebddc5;
+    --panel: #f9f4ed;
+    --text: #201e1d;
+    --muted: #645c50;
+    --line: color-mix(in srgb, #201e1d 16%, transparent);
+    --accent: #c67139;
+    --accent-dark: #8c491a;
+    --accent-soft: #ffe1d0;
+    --sage: #728157;
+    --sage-dark: #3d472b;
+    --sage-soft: #e1eecc;
+    --amber: #a3621b;
+    --amber-soft: #fff2eb;
+    --font-heading: "Caprasimo", system-ui, sans-serif;
+    --font-body: "Figtree", system-ui, sans-serif;
+    --radius-md: 16px;
+    --radius-lg: 28px;
+    --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+    --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 30%, transparent);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 50% -10%, var(--forest-2), var(--forest)) fixed;
+    font: 15px/1.55 var(--font-body);
+}
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+.panel { background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px 28px; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; margin: 0; line-height: 1.2; }
+h1 { font-size: 34px; }
+h2 { font-size: 22px; margin-bottom: 14px; }
+h3 { font-size: 17px; }
+p { margin: 0 0 10px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; }
+.brand { color: var(--sage-soft); font-family: var(--font-heading); font-size: 15px; letter-spacing: .04em; text-align: center; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.meta { color: var(--muted); margin-top: 6px; }
+.chip { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.verdict { font-family: var(--font-heading); font-weight: 400; font-size: 18px; padding: 8px 20px; }
+.ok { background: var(--sage); color: var(--panel); }
+.changes { background: var(--accent); color: var(--panel); }
+.sev-alta { background: var(--accent-dark); color: var(--panel); }
+.sev-media { background: var(--accent-soft); color: var(--accent-dark); }
+.sev-baixa { background: var(--sage-soft); color: var(--sage-dark); }
+.vp { background: var(--surface); color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 14px 16px; }
+.stat .n { font-family: var(--font-heading); font-size: 30px; font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: 13px; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+ul.checks li { background: var(--panel); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; }
+ul.checks li .mark { font-weight: 700; }
+ul.checks li.yes .mark { color: var(--sage); }
+ul.checks li.no .mark { color: var(--accent-dark); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.shots.phone { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+figure { margin: 0; background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; }
+figure a { display: block; background: var(--forest); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 10px 14px 12px; display: grid; gap: 6px; }
+figcaption .t { font-weight: 700; }
+figcaption .d { color: var(--muted); font-size: 13px; }
+figcaption .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.screen + .screen { margin-top: 22px; }
+.screen h3 { margin-bottom: 10px; }
+.finding { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 16px 18px; display: grid; grid-template-columns: 1fr 200px; gap: 16px; }
+.finding + .finding { margin-top: 14px; }
+.finding .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.finding dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; }
+.finding dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.finding dd { margin: 0; }
+.finding img { width: 100%; border-radius: 10px; display: block; }
+.empty { color: var(--muted); font-style: italic; }
+footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: .8; }
+@media (max-width: 640px) {
+    .panel { padding: 20px 18px; border-radius: 22px; }
+    h1 { font-size: 27px; }
+    .finding { grid-template-columns: 1fr; }
+    .finding dl { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="brand">Infinity Grove · Revisão de UI</div>
+
+    <section class="panel">
+        <div class="head">
+            <div>
+                <h1>Efeitos de golpe e recuo do monstro</h1>
+                <div class="meta">
+                    <code>.specs/features/hit-effects</code> · commits <code>c7e4e50b</code> (ramo <code>ci/hit-effects</code>) · 2026-12-18 · jogo local (<code>npm run dev</code>), Chrome com WebGL
+                </div>
+            </div>
+            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
+        </div>
+        <p style="margin-top:16px">Os cinco efeitos e o recuo funcionam e ficam sob os números, sem cobrir a barra de vida. O recuo lê-se como pancada e as folhas e o golpe no lacaio estão bons. Mas dois dos cinco efeitos não cumprem o que o dono pediu: o corte de fogo não parece uma faixa de espada (só rastro de chamas) e a fumaça da Escuridão some sobre a floresta. A Luz e a Água são fracas demais. Cada achado virou tarefa para o game-dev.</p>
+        <div class="stats">
+            <div class="stat"><div class="n">10</div><div class="l">telas e estados verificados</div></div>
+            <div class="stat"><div class="n">16</div><div class="l">capturas (desktop)</div></div>
+            <div class="stat"><div class="n">2</div><div class="l">achados de severidade alta</div></div>
+            <div class="stat"><div class="n">2</div><div class="l">achados médios e baixos</div></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Fidelidade à spec</h2>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span>Cinco efeitos distintos, um por elemento, com a cor do elemento <code>spec § Effect Table</code></span></li>
+            <li class="no"><span class="mark">✗</span><span>Fogo: faixa de espada com chamas — só as chamas leem; a faixa some em ~100 ms <code>spec § Effect Table, FIRE (achado #1)</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Água: bolhas azuis que sobem — leem como bolhas, mas fracas (achado #4) <code>spec § Effect Table, WATER</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Natureza: folhas caindo — leem bem <code>spec § Effect Table, NATURE</code></span></li>
+            <li class="no"><span class="mark">✗</span><span>Luz: clarão e estrelas — quase invisíveis sobre o fundo claro <code>spec § Effect Table, LIGHT (achado #3)</code></span></li>
+            <li class="no"><span class="mark">✗</span><span>Escuridão: fumaça visível sobre a floresta — a fumaça some no fundo escuro <code>spec § Examples, review T6 (achado #2)</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Recuo de +10 px aos 40 ms com tingimento #ff8080; barra de vida, HP e marca não se mexem <code>spec HFX-02 AC 1, 3 e 6</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Efeitos sob os números de dano (profundidade 0,95) e nunca sobre a barra de vida (y 281 a 297) <code>spec Q13, HFX-01 AC 11</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>No máximo 6 efeitos vivos em cliques rápidos; faixa legível <code>spec Q7, HFX-04 AC 1</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Lacaio recua sozinho e o monstro principal fica em x 670 <code>spec HFX-02 AC 2</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Nenhum texto novo para o jogador (nada em inglês) <code>spec § Player-Facing Texts</code></span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Capturas</h2>
+        <div class="screen">
+            <h3>Efeitos por elemento (clique de mão sobre o monstro)</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/01-fire-slash-desktop.png" target="_blank"><img src="ui-review/01-fire-slash-desktop.png" alt="01 · Fogo, 100 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">01 · Fogo, 100 ms</span>
+                        <span class="d">Kael lidera. Ficam só as chamas em linha diagonal; a lâmina do corte já sumiu.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/01-fire-slash-crop-desktop.png" target="_blank"><img src="ui-review/01-fire-slash-crop-desktop.png" alt="01b · Fogo, 100 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">01b · Fogo, 100 ms (recorte)</span>
+                        <span class="d">Recorte 320×240 em volta do monstro.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/01c-fire-slash-start-crop-desktop.png" target="_blank"><img src="ui-review/01c-fire-slash-start-crop-desktop.png" alt="01c · Fogo, 30 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">01c · Fogo, 30 ms (recorte)</span>
+                        <span class="d">Início do golpe: a lâmina é um traço curto de ~50 px misturado às chamas, e o monstro está todo tingido de vermelho.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/02-water-bubbles-desktop.png" target="_blank"><img src="ui-review/02-water-bubbles-desktop.png" alt="02 · Água, 200 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">02 · Água, 200 ms</span>
+                        <span class="d">Orina lidera. Bolhas azuis sobem acima da cabeça da raposa.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #4</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/02-water-bubbles-crop-desktop.png" target="_blank"><img src="ui-review/02-water-bubbles-crop-desktop.png" alt="02b · Água, 200 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">02b · Água, 200 ms (recorte)</span>
+                        <span class="d">Bolhas de 12 a 24 px, anel claro e miolo quase transparente.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #4</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/03-nature-leaves-desktop.png" target="_blank"><img src="ui-review/03-nature-leaves-desktop.png" alt="03 · Natureza, 300 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">03 · Natureza, 300 ms</span>
+                        <span class="d">Lyra lidera. Folhas verdes caem; o número 0,5 fica legível acima.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/03-nature-leaves-crop-desktop.png" target="_blank"><img src="ui-review/03-nature-leaves-crop-desktop.png" alt="03b · Natureza, 300 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">03b · Natureza, 300 ms (recorte)</span>
+                        <span class="d">Folhas em três verdes, giram e descem; leem como folhas.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/04-light-flashes-desktop.png" target="_blank"><img src="ui-review/04-light-flashes-desktop.png" alt="04 · Luz, 100 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">04 · Luz, 100 ms</span>
+                        <span class="d">Seraphine lidera. Quase nada aparece: o clarão central e as estrelinhas somem no fundo claro.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #3</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/04-light-flashes-crop-desktop.png" target="_blank"><img src="ui-review/04-light-flashes-crop-desktop.png" alt="04b · Luz, 100 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">04b · Luz, 100 ms (recorte)</span>
+                        <span class="d">O clarão é um halo fraco; as estrelas têm 2 a 4 px visíveis.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #3</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/05-darkness-smoke-desktop.png" target="_blank"><img src="ui-review/05-darkness-smoke-desktop.png" alt="05 · Escuridão, 250 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">05 · Escuridão, 250 ms</span>
+                        <span class="d">Vex lidera. A fumaça é uma mancha escura quase invisível sobre a floresta.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #2</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/05-darkness-smoke-crop-desktop.png" target="_blank"><img src="ui-review/05-darkness-smoke-crop-desktop.png" alt="05b · Escuridão, 250 ms (recorte)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">05b · Escuridão, 250 ms (recorte)</span>
+                        <span class="d">As baforadas roxo-escuras têm pouco contraste com as árvores atrás.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #2</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Recuo do monstro</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/06-recoil-peak-desktop.png" target="_blank"><img src="ui-review/06-recoil-peak-desktop.png" alt="06 · Pico do recuo (40 ms)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">06 · Pico do recuo (40 ms)</span>
+                        <span class="d">A arte está em x 680 (+10 px) e tingida de #ff8080; a barra de vida, o HP e a marca de alvo não se mexem. Lê-se como pancada.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Cliques rápidos e números</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/07-rapid-clicks-desktop.png" target="_blank"><img src="ui-review/07-rapid-clicks-desktop.png" alt="07 · 10 cliques rápidos, 120 ms" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">07 · 10 cliques rápidos, 120 ms</span>
+                        <span class="d">Seis efeitos vivos formam uma faixa laranja sobre a cabeça da raposa; a barra continua livre e legível. Os números sobrepostos viram um bloco dourado (comportamento já existente).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/08-critical-over-slash-desktop.png" target="_blank"><img src="ui-review/08-critical-over-slash-desktop.png" alt="08 · Crítico sobre o corte" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">08 · Crítico sobre o corte</span>
+                        <span class="d">O número laranja 2 (crítico) está à frente das chamas e legível (profundidade 0,95 sob 1).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Outros monstros</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/09-add-hit-desktop.png" target="_blank"><img src="ui-review/09-add-hit-desktop.png" alt="09 · Lacaio 1 do miniboss" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">09 · Lacaio 1 do miniboss</span>
+                        <span class="d">Clique em (470, 350): chamas sobre o lacaio e o corpo dele recua; o monstro principal não se mexe. Número 1 legível.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10-no-art-monster-desktop.png" target="_blank"><img src="ui-review/10-no-art-monster-desktop.png" alt="10 · Monstro sem arte (capítulo 6)" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">10 · Monstro sem arte (capítulo 6)</span>
+                        <span class="d">Fumaça de Vex sobre o retângulo claro: aqui ela é visível, ao contrário da floresta (achado #2).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-alta">achado #2</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Achados</h2>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-alta">#1 · Alta</span><strong>O corte de fogo não lê como um corte de espada</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Combate, fogo (shots 01, 01b, 01c) (desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>A lâmina nasce com 30% do tamanho (48 px de largura, 16 px de altura), cresce até ~100 px enquanto o alfa cai com Cubic.easeOut: aos 100 ms ela já sumiu e só ficam as chamas, em linha de pontinhos. O que o jogador vê é um rastro de brasas, não a faixa de espada com chamas que o dono pediu. Ao mesmo tempo o monstro inteiro fica vermelho nos primeiros 80 ms, o que esconde o laranja do golpe.</dd>
+                    <dt>Como deveria ficar</dt><dd>Uma faixa diagonal clara, cheia de início (scaleX 1 = 160 px, altura de ~24 px) e que se mantém forte por ~120 ms antes de sumir (fade com Sine.easeIn ou Linear, não easeOut), com as chamas saindo dela. Se preciso, engrossar a textura hitfx-slash e aumentar as chamas para 18 x 24 px.</dd>
+                    <dt>Arquivo</dt><dd><code>game/src/domain/combat/hitEffects.js (função fire: scaleX, ease do traço), game/src/adapters/phaser/hitEffects.js (DRAW[hitfx-slash], DRAW[hitfx-flame])</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/01c-fire-slash-start-crop-desktop.png" target="_blank"><img src="ui-review/01c-fire-slash-start-crop-desktop.png" alt="Captura do achado #1"></a>
+        </article>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-alta">#2 · Alta</span><strong>A fumaça da Escuridão some sobre a floresta</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Combate, escuridão (shots 05, 05b) (desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>As baforadas usam tons #2b2236, #463a58 e #1a1420 com alfa de 0,25 a 0,7 sobre uma floresta verde-escura: aos 250 ms quase não se distinguem do fundo, e no meio do trajeto ficam ainda mais fracas (alfa cai de 0,8 a 0). A spec pede que a fumaça continue visível sobre a floresta. Só sobre o retângulo claro (shot 10) ela se vê.</dd>
+                    <dt>Como deveria ficar</dt><dd>Fumaça que se lê no fundo escuro: baforadas maiores (textura 56 px ou escala final 2,2), alfa inicial 1 com queda mais tardia e um tom roxo mais claro (por exemplo #6b5a85 e #8a78a8 junto ao escuro) ou um contorno claro.</dd>
+                    <dt>Arquivo</dt><dd><code>game/src/domain/combat/hitEffects.js (função darkness, SMOKE_TINTS), game/src/adapters/phaser/hitEffects.js (DRAW[hitfx-smoke])</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/05-darkness-smoke-crop-desktop.png" target="_blank"><img src="ui-review/05-darkness-smoke-crop-desktop.png" alt="Captura do achado #2"></a>
+        </article>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-media">#3 · Média</span><strong>Os clarões da Luz são fracos demais</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Combate, luz (shots 04, 04b) (desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>O clarão central é aditivo e translúcido (alfa 0,15 a 1 em círculos concêntricos) e cresce até 1,4 sobre um fundo claro com a raposa laranja: aos 100 ms é um halo quase sem contraste. As cinco estrelas têm 20 px e escala 0,2 a 1, então se leem como pontinhos de 2 a 6 px. O golpe de Luz quase não aparece.</dd>
+                    <dt>Como deveria ficar</dt><dd>Um clarão que se destaca: miolo branco maior (começar em scale 0,6 e terminar em 2), mantendo o alfa alto por mais tempo, e estrelas maiores (textura 28 px, escala final 1,5).</dd>
+                    <dt>Arquivo</dt><dd><code>game/src/domain/combat/hitEffects.js (função light), game/src/adapters/phaser/hitEffects.js (DRAW[hitfx-flash], DRAW[hitfx-spark])</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/04-light-flashes-crop-desktop.png" target="_blank"><img src="ui-review/04-light-flashes-crop-desktop.png" alt="Captura do achado #3"></a>
+        </article>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-media">#4 · Média</span><strong>As bolhas da Água são pequenas e de miolo muito transparente</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Combate, água (shots 02, 02b) (desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>As bolhas têm 24 px, escala de 0,4 a 1 e preenchimento de alfa 0,35: o que aparece é só o anel fino e o brilho. Elas se leem como bolhas, mas somem no fundo azulado da floresta; o efeito é o mais discreto depois da Luz.</dd>
+                    <dt>Como deveria ficar</dt><dd>Bolhas maiores e com mais corpo: escala de 0,6 a 1,4, preenchimento de alfa 0,5 e anel de 2 px mais claro.</dd>
+                    <dt>Arquivo</dt><dd><code>game/src/domain/combat/hitEffects.js (função water), game/src/adapters/phaser/hitEffects.js (DRAW[hitfx-bubble])</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/02-water-bubbles-crop-desktop.png" target="_blank"><img src="ui-review/02-water-bubbles-crop-desktop.png" alt="Captura do achado #4"></a>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Sugestões</h2>
+        <ul class="checks">
+            <li><span class="mark">✦</span><span>Os efeitos nascem no centro da caixa do monstro (670, 440), que fica acima da arte (a raposa ocupa só a metade de baixo da caixa de 220 x 250). Nos golpes sem ponteiro sobre o monstro, o efeito flutua acima da cabeça. Considerar o centro visual da arte (por exemplo y 480) como ponto padrão.</span></li>
+            <li><span class="mark">✦</span><span>O tingimento #ff8080 cobre o monstro inteiro nos primeiros 80 ms; num monstro de fogo o efeito laranja fica sem contraste. Um tom mais suave (por exemplo #ffb0b0) ou só 50 ms manteria o recuo legível sem apagar o efeito.</span></li>
+            <li><span class="mark">✦</span><span>As folhas (shot 03) leem bem, mas têm 18 x 10 px; um aumento de 25% daria a elas o mesmo peso das chamas.</span></li>
+            <li><span class="mark">✦</span><span>Nos cliques rápidos (shot 07) a faixa de seis efeitos cobre a cabeça do monstro; aceitável, mas um teto de 4 efeitos deixaria a arte mais visível.</span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Console e recursos</h2>
+        <p>Como as capturas foram feitas: o jogo para (<code>loop.sleep()</code>), o clique de mão passa por <code>hitMonster</code> e os quadros são desenhados à mão com <code>game.step</code>, com um relógio de <code>Date.now</code> que anda 16,6 ms por quadro (o gerenciador de tweens do Phaser lê <code>Date.now</code>, e <code>Tween.seek</code> deste build espalha as peças fora do caminho; por isso a tarefa T6 foi ajustada). O efeito aparece em ~±5 ms do instante nomeado.</p>
+        <p class="empty">Nenhum erro nem recurso faltando na execução final.</p>
+    </section>
+
+    <footer>Revisão do ui-artist · 2026-12-18</footer>
+</main>
+</body>
+</html>
