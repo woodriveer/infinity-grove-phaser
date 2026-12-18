@@ -81,7 +81,7 @@ T6
 
 ### Phase 1: Game
 
-#### T1: The look of a hand click as data [ ]
+#### T1: The look of a hand click as data [x]
 
 **Owner**: game-dev
 **Goal**: A pure module gives the effect kind per element, every piece of an effect with its start, end and timing, and the recoil curve (HFX-01 AC 1 to 5 and 11, HFX-02 AC 1, 3 and 4, HFX-04 AC 8).
@@ -152,8 +152,8 @@ Pieces (degrees to radians with `Math.PI / 180`; `r` is one `random()` call, dra
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The 14 cases pass with the values above; every existing test still passes.
-- [ ] Gate passes.
+- [x] The 14 cases pass with the values above; every existing test still passes.
+- [x] Gate passes.
 
 **Commit**: `feat(game): describe the hit effect of each element as data`
 

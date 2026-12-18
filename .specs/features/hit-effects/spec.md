@@ -221,10 +221,10 @@ None. The feature adds no text.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| HFX-01 | P1: A hand click shows the effect of the leader's element | Tasks | Pending |
-| HFX-02 | P1: The monster hit by a hand click recoils | Tasks | Pending |
+| HFX-01 | P1: A hand click shows the effect of the leader's element | Tasks | Implementing |
+| HFX-02 | P1: The monster hit by a hand click recoils | Tasks | Implementing |
 | HFX-03 | P1: Only hand clicks show effects | Tasks | Pending |
-| HFX-04 | P1: Effects stay light and follow the fight | Tasks | Pending |
+| HFX-04 | P1: Effects stay light and follow the fight | Tasks | Implementing |
 
 **Coverage:** 4 total, 4 mapped to tasks, 0 unmapped.
 
