@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Spec**: `.specs/features/hit-effects/spec.md`
 **Design**: `.specs/features/hit-effects/design.md`
-**Status**: Approved. The owner confirmed spec Q1 to Q16 on 2026-12-18 with no change. Revision 2 (2026-12-18): the `ui-artist` review of T6 asked for changes; its findings 1 to 4 and three of its suggestions are T7 to T9 (spec Q17, Q18; scope decided by the orchestrator). T1 to T6 keep the numbers of revision 1 as they were built; where they differ from the spec, T7 to T9 and the spec win.
+**Status**: Approved. The owner confirmed spec Q1 to Q16 on 2026-12-18 with no change. Revision 2 (2026-12-18): the `ui-artist` review of T6 asked for changes; its findings 1 to 4 and three of its suggestions are T7 to T9 (spec Q17, Q18; scope decided by the orchestrator). T1 to T6 keep the numbers of revision 1 as they were built; where they differ from the spec, T7 to T9 and the spec win. Revision 3 (2026-12-18): the owner asked for suggestions A and B of the revision 2 review (spec Q19); T10 and T11 take the light path of `CLAUDE.md` (spec Q20: numbers in Vitest only, no e2e change, the `ui-artist` review) and run in the worktree `C:/Users/Internal.IT/Developer/igp-polish` on the branch `ci/hit-effects-polish`, while T8 runs on `ci/hit-effects` in the main checkout; the orchestrator merges the two branches.
 
 Rules for every task:
 
@@ -50,6 +50,7 @@ Shared vocabulary:
 | Gate Level | When to Use | Command |
 | ---------- | ----------- | ------- |
 | Quick | T1 to T3, T7 | `cd game && npm test && npm run build` |
+| Unit | T10 | `cd game && npm test` |
 | E2E file | T4, T8 | `cd game && npm test && npx playwright test e2e/hitEffects.spec.js` |
 | CI | T5, T8 | `git push origin HEAD:ci/hit-effects` then `node scripts/ci-wait.mjs ci/hit-effects` (foreground, `timeout: 600000`) |
 
@@ -91,6 +92,12 @@ T8
 
 ```
 T9
+```
+
+### Phase 7: Suggestions A and B, revision 3 (game-dev, then ui-artist; light path)
+
+```
+T10 → T11
 ```
 
 ---
@@ -807,6 +814,180 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 
 ---
 
+### Phase 7: Suggestions A and B, revision 3 (light path)
+
+#### T10: Flames of varied size off the blade line and a soft smoke core [ ]
+
+**Owner**: game-dev
+**Goal**: The FIRE flames no longer stand in a straight row of equal drops (each gets its own size 0.7 to 1.3 and its own side offset -10 to +10 px across the streak) and the DARKNESS puffs lose their near-opaque core (texture alpha 0.35 at the rim climbing to 0.657 at the centre), with the effects still off the combat roll (spec Q19, Q20, § Effect Table revision 3; HFX-01 AC 1, 5 and 11, HFX-04 AC 8 and 9).
+**Where**: `game/src/domain/combat/hitEffects.js`
+**Files**:
+- Also changes: `game/src/domain/combat/hitEffects.test.js`, `game/src/adapters/phaser/hitEffects.js`, `game/src/adapters/phaser/hitEffects.test.js`, `.specs/features/hit-effects/tasks.md` (T10 ticked)
+- Read first: spec § Effect Table (FIRE flames row, DARKNESS row, the random draws line and the stacked alpha rule below the table), Q19, Q20; design § `hitEffects` (FIRE rule, revision 3) and § `HitEffects` (`bake`, revision 3); `game/src/domain/combat/hitEffects.js:14` (`RADIANS`), `:22` (`SLASH_ANGLE`), `:54-78` (`fire`); `game/src/adapters/phaser/hitEffects.js:62-70` (`DRAW['hitfx-smoke']`); `game/src/domain/combat/hitEffects.test.js:7-10` (`C`, `half`, `zero`, `closeTo`), `:37-82` (the FIRE flame cases), `:227-239` (the random draws case); `game/src/adapters/phaser/hitEffects.test.js:98` (`drawnBy`), `:210-264` (`draws each texture as the spec says`, smoke lines `:251-254`)
+**Depends on**: T9
+**Requirement**: HFX-01, HFX-04
+
+Paths in this task are from the worktree root `C:/Users/Internal.IT/Developer/igp-polish` (branch `ci/hit-effects-polish`); never edit the main checkout `C:/Users/Internal.IT/Developer/infinity-grove-phaser`. This task changes only the existing unit tests it names below. No file under `game/e2e/` or `game/ui-review/` changes, and `game/src/adapters/phaser/ClickerGame.js` and its test do not change (`ClickerGame.test.js` mocks `./hitEffects`).
+
+**Contract** (every number from spec § Effect Table, revision 3):
+
+`game/src/domain/combat/hitEffects.js`, right after `const SLASH_ANGLE = -35;`:
+
+```js
+//  The side of the streak: its direction turned +90 degrees on screen, down-right, (0.573576, 0.819152)
+const SIDE = { x: -Math.sin(SLASH_ANGLE * RADIANS), y: Math.cos(SLASH_ANGLE * RADIANS) };
+```
+
+The flame loop of `fire` becomes (the streak, piece 0, does not change):
+
+```js
+for (let i = 0; i < 8; i++)
+{
+    const d = -64 + i * 128 / 7;
+    const drift = random();
+    const rise = random();
+    //  Each flame its own size and its own side of the streak, so the 8 do not stand in a row (spec hit-effects Q19, revision 3)
+    const s = 1 + (random() - 0.5) * 0.6;
+    const side = (random() - 0.5) * 20;
+    const start = {
+        x: x + d * Math.cos(SLASH_ANGLE * RADIANS) + side * SIDE.x,
+        y: y + d * Math.sin(SLASH_ANGLE * RADIANS) + side * SIDE.y
+    };
+
+    pieces.push(piece(
+        { ...start, scaleX: s, scaleY: s },
+        { x: start.x + (drift - 0.5) * 20, y: start.y - (30 + rise * 20), scaleX: 0.3 * s, scaleY: 0.3 * s },
+        { texture: 'hitfx-flame', tint: FLAME_TINTS[i % 3], duration: 380, delay: 40 + 10 * i, ease: 'Sine.easeOut' }
+    ));
+}
+```
+
+- Draw order per flame: drift, rise, size, side (4 draws; FIRE 32 draws per effect). The draws come only from the `random` argument (in the game the `HitEffects` random, `Math.random`), never `services.random`: no other file changes for this.
+- With `r = 0.5`: `s` is exactly 1, `side` exactly 0, so every flame keeps its revision 2 start point, scale 1 and end scale 0.3.
+- WATER, NATURE, LIGHT, DARKNESS, the streak, `HIT_TEXTURES`, `RECOIL` and the lifetimes do not change.
+
+`game/src/adapters/phaser/hitEffects.js`, `DRAW['hitfx-smoke']` becomes (no other texture changes):
+
+```js
+'hitfx-smoke': (graphics) =>
+{
+    //  A soft puff: a rim of alpha 0.35, then 5 rings of 0.12 that stack to 0.657 at the centre, no hard dark core (spec hit-effects Q19, revision 3)
+    graphics.fillStyle(0xffffff, 0.35);
+    graphics.fillCircle(28, 28, 28);
+
+    for (const radius of [ 24, 20, 16, 12, 8 ])
+    {
+        graphics.fillStyle(0xffffff, 0.12);
+        graphics.fillCircle(28, 28, radius);
+    }
+}
+```
+
+**e2e impact** (checked against `game/e2e/hitEffects.spec.js` at `64a1a659`; T10 breaks no e2e line):
+
+- `:264-277` (`Kael: 9 pieces hit-fx:FIRE ...`): `:275` asserts every flame within 65 px of (670, 440); the farthest a flame can stand is sqrt(64² + 10²) = 64.7765 px (d = ±64, side ±10), so it holds for any `r`. `:277` (flame tints) is unchanged.
+- `:329-342` (`Vex: 7 puffs ...`): the texture key `hitfx-smoke`, positions and tints do not change.
+- `:719-730` (the 7 textures baked): the keys and the 56 x 56 size do not change.
+- T8's planned scenarios stay valid: case 1 (`FLAMES` positions, scaleX 1, alpha 1 at `fixEffectRandom(page, 0.5)`: r = 0.5 gives side 0 and scale 1), case 9 (8 flames left at 320 ms: delays and durations unchanged), case 11 (a piece alpha, not the texture), case 12 (`hitfx-smoke` 56 x 56).
+- If a scenario of that file fails after the orchestrator merges `ci/hit-effects` and `ci/hit-effects-polish`, report it with `file:line`; do not change it in this task.
+
+**Steps**:
+
+1. `cd C:/Users/Internal.IT/Developer/igp-polish && git switch ci/hit-effects-polish && git pull --rebase origin ci/hit-effects-polish`.
+2. Add `SIDE` and replace the flame loop of `fire` in `game/src/domain/combat/hitEffects.js` as in the Contract.
+3. In `game/src/domain/combat/hitEffects.test.js` re-pin cases 2 and 4 and add case 3 below (case 3 goes right after case 2); run `cd game && npx vitest run src/domain/combat/hitEffects.test.js`.
+4. Replace `DRAW['hitfx-smoke']` in `game/src/adapters/phaser/hitEffects.js` as in the Contract.
+5. In `game/src/adapters/phaser/hitEffects.test.js` re-pin case 6 and add case 7 right after it; run `cd game && npx vitest run src/adapters/phaser/hitEffects.test.js`.
+6. Run the gate; run `graphify update .` from the worktree root.
+7. Mark T10 `[x]` in this file; commit by path (the 4 game files and this file) with the message under **Commit**, checked with `py -3 .claude/skills/tlc-spec-driven/scripts/check_commit.py --message "<msg>"`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; push: `git push origin HEAD:ci/hit-effects-polish`.
+
+**Tests**: unit
+**Test cases** (C = (670, 440); `half` = `() => 0.5`, `zero` = `() => 0`; `closeTo` = `toBeCloseTo(v, 3)`):
+
+`game/src/domain/combat/hitEffects.test.js`:
+
+1. Kept unchanged, must pass: `FIRE: the streak at C, angle -35, full width, held 120 ms then fading over 180 ms`, `FIRE: flame 0 starts at (617.574, 476.709) and rises 40 px` (with half: scaleX 1, scaleY 1, `to.scaleX` 0.3, `to.scaleY` 0.3 by `toBe`), `FIRE: flame 2 at (647.532, 455.732) is gold and flame 7 at (722.426, 403.291) is orange`, `lifetimes: FIRE 490, WATER 590, NATURE 790, LIGHT 490, DARKNESS 750 ms`.
+2. `FIRE with zero: flame 0 at scale 0.7, 10 px above the streak, drifts 10 px left and rises 30 px` (replaces `FIRE with zero: a flame drifts 10 px left and rises 30 px`): `const pieces = hitEffectPieces('FIRE', C, zero)`; flame 0 = `pieces[1]`: x closeTo 611.8385, y closeTo 468.5174, `to.x` closeTo 601.8385, `to.y` closeTo 438.5174, scaleX closeTo 0.7, scaleY closeTo 0.7, `to.scaleX` closeTo 0.21, `to.scaleY` closeTo 0.21, `Math.hypot(x - 670, y - 440)` closeTo 64.7765 and at most 65; flame 7 = `pieces[8]`: x closeTo 716.69, y closeTo 395.0996, scaleX closeTo 0.7.
+3. New `FIRE: each flame draws drift, rise, size, side; sizes 0.7 to 1.225, sides +7.5 to -10 px across the streak`: the random
+
+    ```js
+    const draws = [];
+
+    for (let i = 0; i < 8; i++)
+    {
+        draws.push(0.5, 0.5, i / 8, (7 - i) / 8);
+    }
+
+    const random = vi.fn(() => draws.shift());
+    ```
+
+    `const flames = hitEffectPieces('FIRE', C, random).slice(1)`, `const onStreak = hitEffectPieces('FIRE', C, half).slice(1)`, `const SIDE = { x: 0.573576, y: 0.819152 }`, `const ALONG = { x: 0.819152, y: -0.573576 }`. Expect: `random` called 32 times; for each flame i (0 to 7), with `dx = flames[i].x - onStreak[i].x`, `dy = flames[i].y - onStreak[i].y`:
+    - scaleX and scaleY closeTo `[ 0.7, 0.775, 0.85, 0.925, 1, 1.075, 1.15, 1.225 ][i]`;
+    - `to.scaleX` and `to.scaleY` closeTo `[ 0.21, 0.2325, 0.255, 0.2775, 0.3, 0.3225, 0.345, 0.3675 ][i]`;
+    - `dx * SIDE.x + dy * SIDE.y` closeTo `[ 7.5, 5, 2.5, 0, -2.5, -5, -7.5, -10 ][i]` (the side offset);
+    - `dx * ALONG.x + dy * ALONG.y` closeTo 0 (no move along the streak);
+    - `to.x` closeTo `flames[i].x` (drift 0.5), `to.y` closeTo `flames[i].y - 40` (rise 0.5);
+    - tint `[ 0xff4500, 0xff8a1f, 0xffd35c, 0xff4500, 0xff8a1f, 0xffd35c, 0xff4500, 0xff8a1f ][i]`, delay `40 + 10 * i`, duration 380, ease `Sine.easeOut`, texture `hitfx-flame`.
+4. `random is drawn 32, 50, 48, 10 and 21 times` (replaces `random is drawn 16, 50, 48, 10 and 21 times`): the same loop with `{ FIRE: 32, WATER: 50, NATURE: 48, LIGHT: 10, DARKNESS: 21 }`.
+5. Every other case of the file stays unchanged and passes.
+
+`game/src/adapters/phaser/hitEffects.test.js`:
+
+6. `draws each texture as the spec says` (kept name): only its two `hitfx-smoke` lines change: `smoke.fillStyle.mock.calls` `toEqual([ [ 0xffffff, 0.35 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ] ])`; `smoke.fillCircle.mock.calls` `toEqual([ [ 28, 28, 28 ], [ 28, 28, 24 ], [ 28, 28, 20 ], [ 28, 28, 16 ], [ 28, 28, 12 ], [ 28, 28, 8 ] ])`. Every other line of the case stays.
+7. New `the smoke puff is soft: alpha 0.35 at the rim, at most 0.08 more a ring, 0.657 at the centre`: a fresh `createScene()`, `new HitEffects(scene, half).play('DARKNESS', 670, 440)`, `const smoke = drawnBy(scene, 'hitfx-smoke')`, then the stacked alpha of the spec (canvas source-over):
+
+    ```js
+    let clear = 1;
+    const stacked = smoke.fillStyle.mock.calls.map(([ , alpha ]) => 1 - (clear *= 1 - alpha));
+    ```
+
+    Expect: `stacked` has length 6 and each value closeTo `[ 0.35, 0.428, 0.4966, 0.557, 0.6102, 0.657 ][k]`; for k = 1 to 5 `stacked[k] - stacked[k - 1]` is greater than 0 and at most 0.08; `stacked[5]` less than 0.7 (revision 2 stacked to 0.974); `smoke.fillCircle.mock.calls.map(([ , , radius ]) => radius)` `toEqual([ 28, 24, 20, 16, 12, 8 ])`; every `fillStyle` colour is `0xffffff`.
+8. Every other case of the file stays unchanged and passes (`each image gets one tween ...` reads flame 7 at half: scaleX 0.3; `draws with Math.random by default` plays WATER: 50 draws).
+
+**Gate**: `cd game && npm test`
+**Done when**:
+
+- [ ] Cases 1 to 8 pass with the values above; every other existing test passes unchanged.
+- [ ] `git grep -n "fillStyle(0xffffff, 0.6)" game/src` prints nothing (the old middle ring is gone).
+- [ ] `git grep -n "particles\|createEmitter" game/src` prints nothing.
+- [ ] `git diff --stat HEAD~1 HEAD -- game/e2e game/ui-review game/src/adapters/phaser/ClickerGame.js game/src/adapters/phaser/ClickerGame.test.js` prints nothing.
+- [ ] Gate passes; `graphify update .` run; the commit is pushed to `origin/ci/hit-effects-polish`.
+
+**Commit**: `fix(game): vary the fire flames and soften the darkness smoke`
+
+---
+
+#### T11: UI review of the varied flames and the soft smoke (revision 3) [ ]
+
+**Owner**: ui-artist
+**Goal**: Suggestion A (flames no longer a straight row of equal drops) and suggestion B (soft smoke, no ink hole) are checked on fresh shots, with revision 1 finding 2 (smoke visible on the forest) still resolved; the verdict is APROVADO or each new finding is a task (spec Q19; HFX-01 AC 1 and 5).
+**Where**: `.specs/features/hit-effects/ui-review.html`
+**Files**:
+- Also changes: `.specs/features/hit-effects/ui-review/01-fire-slash-desktop.png`, `01-fire-slash-crop-desktop.png`, `05-darkness-smoke-desktop.png`, `05-darkness-smoke-crop-desktop.png`, `10-no-art-monster-desktop.png` (overwritten by the shots); `.specs/features/hit-effects/tasks.md` (T11 ticked)
+- Read first: spec Q19, § Effect Table (FIRE flames row, DARKNESS row, "On screen at a glance" revision 3); the revision 2 `ui-review.html` (suggestions A and B, finding 2 of revision 1); `game/ui-review/hitEffects.shots.js:81-98` (`CASES`: 01 Kael at 100 ms, 05 Vex at 250 ms, both clicked at (670, 489)), `:159-164` (10: Vex, chapter 6, no art, (670, 440), 250 ms)
+**Depends on**: T10
+**Requirement**: HFX-01
+
+Works in the worktree `C:/Users/Internal.IT/Developer/igp-polish` on `ci/hit-effects-polish`, on top of T10. The shots file does not change. Only shots 01, 01b (`01-fire-slash-crop`), 05, 05b (`05-darkness-smoke-crop`) and 10 are retaken: `cd game && npm run ui:shots -- hitEffects -g "01-fire-slash|05-darkness-smoke|10-no-art-monster"` (the pattern does not match `01c-fire-slash-start` or `01d-fire-slash-fade`). Every other revision 2 PNG and its verdict stay as they are; `ui-review.html` revision 3 says so.
+
+**Check against** (each with its shot name in the review):
+
+- Suggestion A (01, 01b): at 100 ms the 8 flames differ in size (12.6 x 16.8 to 23.4 x 31.2 px at their start, smaller as they rise) and stand at different distances to either side of the blade (up to 10 px), not one straight row of equal drops; they still read as flames rising from a sword slash; the blade is unchanged (160 x 24 px, -35 degrees, cream core).
+- Suggestion B (05, 05b, 10): at 250 ms each puff reads as soft smoke whose opacity climbs gently towards its centre; no dark disc with a hard edge (no ink hole). The puffs stay visible on the forest (05, 05b) and over the placeholder box (10): revision 1 finding 2 stays resolved.
+- Unchanged checks: the damage number reads over the effect (01); no effect covers the health bar (y 281 to 297) or the HP text; nothing in English on screen.
+- If the dark puffs (`#2b2236`) still read as ink holes, write it as a finding with its shot; the next lever (a lighter dark tint) is an owner question (spec Q19), so the finding goes to the orchestrator, not to `game-dev` directly.
+
+**Tests**: none (review artifact; findings become tasks)
+**Gate**: `cd game && npm run ui:shots -- hitEffects -g "01-fire-slash|05-darkness-smoke|10-no-art-monster"`
+**Done when**:
+
+- [ ] `ui-review.html` (revision 3, from `.claude/templates/ui-review.html`) names suggestion A with shots 01 and 01b and suggestion B with shots 05, 05b and 10, says resolved or not for each, and its verdict is APROVADO, or each new finding is a new task in this file with its owner.
+- [ ] The 5 PNGs, `ui-review.html` and this file are committed and pushed to `origin/ci/hit-effects-polish`.
+
+**Commit**: `docs(ui): review the varied flames and the soft smoke (revision 3)`
+
+---
+
 ## Validation Tables
 
 ### Task Granularity Check
@@ -822,6 +1003,8 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 | T7 | Retune of one feature's numbers: domain values, texture drawing, one scene method, and their unit tests (orchestrator: one game-dev task) | ✅ Granular (one concern) |
 | T8 | One e2e file re-pinned, mutants, CI | ✅ |
 | T9 | Review, revision 2 | ✅ |
+| T10 | Two visual recipes (flame loop, smoke texture) and their unit tests | ✅ Granular (one concern: suggestions A and B) |
+| T11 | Review, revision 3 (5 shots) | ✅ |
 
 ### Diagram-Definition Cross-Check
 
@@ -836,6 +1019,8 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 | T7 | T6 (phase 3) | Phase 4 | ✅ Match |
 | T8 | T7 (phase 4) | Phase 5 | ✅ Match |
 | T9 | T8 (phase 5) | Phase 6 | ✅ Match |
+| T10 | T9 (phase 6) | Phase 7 start | ✅ Match |
+| T11 | T10 | T10 → T11 | ✅ Match |
 
 ### Test Co-location Validation
 
@@ -850,6 +1035,8 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 | T7 | Game domain, Phaser adapter, game scene | unit | unit | ✅ OK (its player-visible numbers get e2e in T8) |
 | T8 | E2E | e2e | e2e | ✅ OK |
 | T9 | UI review artifact | none | none | ✅ OK |
+| T10 | Game domain, Phaser adapter | unit | unit | ✅ OK (light path, spec Q20: no e2e for the revision 3 numbers) |
+| T11 | UI review artifact | none | none | ✅ OK |
 
 ---
 
