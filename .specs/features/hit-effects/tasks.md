@@ -432,7 +432,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ---
 
-#### T5: Author check of the hit effects [ ]
+#### T5: Author check of the hit effects [x]
 
 **Owner**: test-engineer
 **Goal**: Every AC, example and edge case maps to an exact assertion, the riskiest code kills its mutants, and the CI run of the branch head is green (the feature's test gate).
@@ -454,7 +454,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 **Gate**: `node scripts/ci-wait.mjs ci/hit-effects` exits 0
 **Done when**:
 
-- [ ] Every AC, example and edge case maps to a test; every mutant is killed or a fix task is listed; the CI run of the branch head is green.
+- [x] Every AC, example and edge case maps to a test; every mutant is killed or a fix task is listed; the CI run of the branch head is green.
 
 **Commit**: `test: author check of the hit effects`
 
@@ -539,7 +539,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ## Author check (T5, test-engineer, 2026-12-18)
 
-**Status: F1 resolved by the orchestrator's decision (option b); T5 is ticked when the CI run of the branch head is green.**
+**Status: CLOSED.** F1 resolved by the orchestrator's decision (option b); the CI run 50376739240 of bc45de32 is green on every job.
 
 ### Fix tasks
 
@@ -625,4 +625,4 @@ U = unit, E = e2e (`game/e2e/hitEffects.spec.js`). Domain = `game/src/domain/com
 ### CI
 
 - Push run 50369091895 of 2c81b00f: backend 1496/1496, game unit 2872/2872, deploy 306/306, e2e 944/945 (F1).
-- Green run of the branch head: pending F1.
+- Green run of the branch head: 50376739240 of bc45de32 (the first attempt lost deploy-scripts, backend and six e2e shards to GitHub checkout network errors, 503 and port 443; the failed jobs were re-run twice, no test failed): backend 1496/1496, game unit 2873/2873, deploy 306/306, e2e 947/947 (12 shards). Coverage: backend lines 98.61% branches 93.91%; game unit lines 98.74% branches 95.18%; e2e lines 93.71% branches 77.97%.
