@@ -21,6 +21,9 @@ const SMOKE_TINTS = [ 0x2b2236, 0x8a78a8, 0x6b5a85 ];
 
 const SLASH_ANGLE = -35;
 
+//  The side of the streak: its direction turned +90 degrees on screen, down-right, (0.573576, 0.819152)
+const SIDE = { x: -Math.sin(SLASH_ANGLE * RADIANS), y: Math.cos(SLASH_ANGLE * RADIANS) };
+
 //  The alpha of a piece that must stay visible late (spec hit-effects Effect Table, "alpha Quad.easeIn"): 75% left half-way through
 const FADE_LATE = 'Quad.easeIn';
 
@@ -63,13 +66,19 @@ const fire = ({ x, y }, random) =>
     for (let i = 0; i < 8; i++)
     {
         const d = -64 + i * 128 / 7;
-        const start = { x: x + d * Math.cos(SLASH_ANGLE * RADIANS), y: y + d * Math.sin(SLASH_ANGLE * RADIANS) };
         const drift = random();
         const rise = random();
+        //  Each flame its own size and its own side of the streak, so the 8 do not stand in a row (spec hit-effects Q19, revision 3)
+        const s = 1 + (random() - 0.5) * 0.6;
+        const side = (random() - 0.5) * 20;
+        const start = {
+            x: x + d * Math.cos(SLASH_ANGLE * RADIANS) + side * SIDE.x,
+            y: y + d * Math.sin(SLASH_ANGLE * RADIANS) + side * SIDE.y
+        };
 
         pieces.push(piece(
-            { ...start, scaleX: 1, scaleY: 1 },
-            { x: start.x + (drift - 0.5) * 20, y: start.y - (30 + rise * 20), scaleX: 0.3, scaleY: 0.3 },
+            { ...start, scaleX: s, scaleY: s },
+            { x: start.x + (drift - 0.5) * 20, y: start.y - (30 + rise * 20), scaleX: 0.3 * s, scaleY: 0.3 * s },
             { texture: 'hitfx-flame', tint: FLAME_TINTS[i % 3], duration: 380, delay: 40 + 10 * i, ease: 'Sine.easeOut' }
         ));
     }

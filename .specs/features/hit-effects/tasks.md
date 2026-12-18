@@ -766,7 +766,7 @@ bodyCentreOf (monster)
 
 ### Phase 7: Suggestions A and B, revision 3 (light path)
 
-#### T10: Flames of varied size off the blade line and a soft smoke core [ ]
+#### T10: Flames of varied size off the blade line and a soft smoke core [x]
 
 **Owner**: game-dev
 **Goal**: The FIRE flames no longer stand in a straight row of equal drops (each gets its own size 0.7 to 1.3 and its own side offset -10 to +10 px across the streak) and the DARKNESS puffs lose their near-opaque core (texture alpha 0.35 at the rim climbing to 0.657 at the centre), with the effects still off the combat roll (spec Q19, Q20, § Effect Table revision 3; HFX-01 AC 1, 5 and 11, HFX-04 AC 8 and 9).

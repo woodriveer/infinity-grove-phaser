@@ -73,12 +73,68 @@ describe('hitEffects', () =>
         expect(pieces[8].delay).toBe(110);
     });
 
-    it('FIRE with zero: a flame drifts 10 px left and rises 30 px', () =>
+    it('FIRE with zero: flame 0 at scale 0.7, 10 px above the streak, drifts 10 px left and rises 30 px', () =>
     {
-        const flame = hitEffectPieces('FIRE', C, zero)[1];
+        const pieces = hitEffectPieces('FIRE', C, zero);
+        const flame = pieces[1];
+        const last = pieces[8];
 
-        expect(flame.to.x).toBeCloseTo(607.574, 3);
-        expect(flame.to.y).toBeCloseTo(446.709, 3);
+        expect(flame.x).toBeCloseTo(611.8385, 3);
+        expect(flame.y).toBeCloseTo(468.5174, 3);
+        expect(flame.to.x).toBeCloseTo(601.8385, 3);
+        expect(flame.to.y).toBeCloseTo(438.5174, 3);
+        expect(flame.scaleX).toBeCloseTo(0.7, 3);
+        expect(flame.scaleY).toBeCloseTo(0.7, 3);
+        expect(flame.to.scaleX).toBeCloseTo(0.21, 3);
+        expect(flame.to.scaleY).toBeCloseTo(0.21, 3);
+        expect(Math.hypot(flame.x - 670, flame.y - 440)).toBeCloseTo(64.7765, 3);
+        expect(Math.hypot(flame.x - 670, flame.y - 440)).toBeLessThanOrEqual(65);
+        expect(last.x).toBeCloseTo(716.69, 3);
+        expect(last.y).toBeCloseTo(395.0996, 3);
+        expect(last.scaleX).toBeCloseTo(0.7, 3);
+    });
+
+    it('FIRE: each flame draws drift, rise, size, side; sizes 0.7 to 1.225, sides +7.5 to -10 px across the streak', () =>
+    {
+        const draws = [];
+
+        for (let i = 0; i < 8; i++)
+        {
+            draws.push(0.5, 0.5, i / 8, (7 - i) / 8);
+        }
+
+        const random = vi.fn(() => draws.shift());
+        const flames = hitEffectPieces('FIRE', C, random).slice(1);
+        const onStreak = hitEffectPieces('FIRE', C, half).slice(1);
+        const SIDE = { x: 0.573576, y: 0.819152 };
+        const ALONG = { x: 0.819152, y: -0.573576 };
+        const scales = [ 0.7, 0.775, 0.85, 0.925, 1, 1.075, 1.15, 1.225 ];
+        const endScales = [ 0.21, 0.2325, 0.255, 0.2775, 0.3, 0.3225, 0.345, 0.3675 ];
+        const sides = [ 7.5, 5, 2.5, 0, -2.5, -5, -7.5, -10 ];
+        const tints = [ 0xff4500, 0xff8a1f, 0xffd35c, 0xff4500, 0xff8a1f, 0xffd35c, 0xff4500, 0xff8a1f ];
+
+        expect(random).toHaveBeenCalledTimes(32);
+        expect(flames).toHaveLength(8);
+
+        flames.forEach((flame, i) =>
+        {
+            const dx = flame.x - onStreak[i].x;
+            const dy = flame.y - onStreak[i].y;
+
+            expect(flame.scaleX).toBeCloseTo(scales[i], 3);
+            expect(flame.scaleY).toBeCloseTo(scales[i], 3);
+            expect(flame.to.scaleX).toBeCloseTo(endScales[i], 3);
+            expect(flame.to.scaleY).toBeCloseTo(endScales[i], 3);
+            expect(dx * SIDE.x + dy * SIDE.y).toBeCloseTo(sides[i], 3);
+            expect(dx * ALONG.x + dy * ALONG.y).toBeCloseTo(0, 3);
+            expect(flame.to.x).toBeCloseTo(flame.x, 3);
+            expect(flame.to.y).toBeCloseTo(flame.y - 40, 3);
+            expect(flame.tint).toBe(tints[i]);
+            expect(flame.delay).toBe(40 + 10 * i);
+            expect(flame.duration).toBe(380);
+            expect(flame.ease).toBe('Sine.easeOut');
+            expect(flame.texture).toBe('hitfx-flame');
+        });
     });
 
     it('WATER: 10 bubbles from (655, 440) at scale 1 rising to y 385', () =>
@@ -224,9 +280,9 @@ describe('hitEffects', () =>
         expect(random).not.toHaveBeenCalled();
     });
 
-    it('random is drawn 16, 50, 48, 10 and 21 times', () =>
+    it('random is drawn 32, 50, 48, 10 and 21 times', () =>
     {
-        const draws = { FIRE: 16, WATER: 50, NATURE: 48, LIGHT: 10, DARKNESS: 21 };
+        const draws = { FIRE: 32, WATER: 50, NATURE: 48, LIGHT: 10, DARKNESS: 21 };
 
         for (const [ element, count ] of Object.entries(draws))
         {
