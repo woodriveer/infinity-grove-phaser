@@ -545,7 +545,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 | # | Owner | Finding | Evidence |
 | --- | --- | --- | --- |
-| F1 | game-dev (decision of the orchestrator: production or re-pin) | The existing `game/e2e/minibossAdds.spec.js:130` (`a dead add fades its body, bar, fill and text out over 500 ms ...`) fails with `TypeError: Cannot read properties of null (reading 'some')` at `:136`, in the push run of 2c81b00f (e2e shard 5/12, 3 of 3 attempts) and twice alone with `--workers=1 --retries=0` on this machine. Cause: the test calls `hitAt` 30 times on Lacaio 1 (`:133`); the 7th effect makes `HitEffects.destroy` (`game/src/adapters/phaser/hitEffects.js:259-263`) call `scene.tweens.killTweensOf(effect.parts)`, which runs `Tween.destroy()` (`node_modules/phaser/src/tweens/TweenManager.js:1062-1069`) and sets `targets = null`; the loop is asleep in the test, so the manager does not drop those tweens and `tweens.getTweens()` still returns them. The design table (Risks, "e2e files that filter tweens") judged this filter safe; it is not. The test is not listed in T4 and is not changed here. | CI run 50368862297 era push run of 2c81b00f; log "Failed tests" of `ci-wait` |
+| F1 | game-dev (decision of the orchestrator: production or re-pin) | The existing `game/e2e/minibossAdds.spec.js:130` (`a dead add fades its body, bar, fill and text out over 500 ms ...`) fails with `TypeError: Cannot read properties of null (reading 'some')` at `:136`, in the push run of 2c81b00f (e2e shard 5/12, 3 of 3 attempts) and twice alone with `--workers=1 --retries=0` on this machine. Cause: the test calls `hitAt` 30 times on Lacaio 1 (`:133`); the 7th effect makes `HitEffects.destroy` (`game/src/adapters/phaser/hitEffects.js:259-263`) call `scene.tweens.killTweensOf(effect.parts)`, which runs `Tween.destroy()` (`node_modules/phaser/src/tweens/TweenManager.js:1062-1069`) and sets `targets = null`; the loop is asleep in the test, so the manager does not drop those tweens and `tweens.getTweens()` still returns them. The design table (Risks, "e2e files that filter tweens") judged this filter safe; it is not. The test is not listed in T4 and is not changed here. | CI run 50369091895 (push of 2c81b00f), "Failed tests" of `ci-wait` |
 
 Options for F1 (not decided here): (a) production: `destroy` calls `tween.stop()` on the tweens of the parts (`getTweensOf(parts)`) instead of `killTweensOf`, which keeps `targets` until the next frame; this contradicts T2 case 8 (`killTweensOf` called once with the parts array), so that unit case is re-pinned by the orchestrator; (b) re-pin `minibossAdds.spec.js:136` to `tween.targets?.some(...)` (an existing test, so the orchestrator authorises it). After either, the rest of the CI run must be green.
 
@@ -567,7 +567,7 @@ U = unit, E = e2e (`game/e2e/hitEffects.spec.js`). Domain = `game/src/domain/com
 | AC5 DARKNESS 7 (X5) | Domain:185 7 puffs (660, 440) to (625, 425); Adapter:162 | :329 7 `hit-fx:DARKNESS` within 20 px, tints by i mod 3, kind `smoke` |
 | AC6 effect at the pointer (X1, X10) | Scene:7489 `[ 'FIRE', 700, 420 ]`; Scene:6469 add `[ 'FIRE', 470, 350 ]` | :241 (700, 420 within 1 px); :469 add click (470, 350) |
 | AC7 effect at the body centre (X6) | Scene:7481 `[ 'FIRE', 670, 440 ]`; Scene:6479 `[ 'FIRE', 480, 540 ]` | :344 streak at (670, 440) |
-| AC8 leader change | Scene:7524 `[ 'FIRE', 'DARKNESS' ]` | :356 plays `[ 'FIRE', 'DARKNESS' ]` after Orina... Vex chosen in the leader list |
+| AC8 leader change | Scene:7524 `[ 'FIRE', 'DARKNESS' ]` | :356 plays `[ 'FIRE', 'DARKNESS' ]` after Vex is chosen in the leader list |
 | AC9 FIRE before heroes load | Scene:7516 `[ [ 'FIRE', 670, 440 ] ]` | unit only (spec § Edge Cases, L-099) |
 | AC10 Lyra double click one effect (X8) | Scene:7536 two `1` orange, `play` once, `recoil` once | :389 orange `[ '1', '1' ]`, health 998, 8 `hit-fx:NATURE`, plays 1, recoils 1 |
 | AC11 depth 0.95 and lifetimes | Domain:230 lifetimes 490/590/790/490/750; Domain:258 `HIT_EFFECT_DEPTH` 0.95; Adapter:128 depth 0.95, :181 destroy on last tween | :257 depth 0.95; :407 Lyra effect gone within 2000 ms, parts 8 |
@@ -622,5 +622,5 @@ U = unit, E = e2e (`game/e2e/hitEffects.spec.js`). Domain = `game/src/domain/com
 
 ### CI
 
-- Push run of 2c81b00f: backend 1496/1496, game unit 2872/2872, deploy 306/306, e2e 944/945 (F1).
+- Push run 50369091895 of 2c81b00f: backend 1496/1496, game unit 2872/2872, deploy 306/306, e2e 944/945 (F1).
 - Green run of the branch head: pending F1.
