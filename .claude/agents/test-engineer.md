@@ -36,7 +36,7 @@ This machine also serves production, so the full backend suite, Testcontainers t
 1. Write the AC → assertion table for the feature: for each AC, the test `file:line` and the exact value the spec states (number, text, colour, size, state). An assertion on rounded text only, on "was called", or on a different value than the spec's is a gap.
 2. Every player-visible AC has an e2e assertion, not only a unit test.
 3. Every CSS property and value the spec names (colour, weight, border width and style, size, hover and press shades) is asserted with `getComputedStyle` / `toHaveCSS` in e2e.
-4. Run 3 to 5 mutants on the riskiest new code and on 2 spec-named CSS values with the sensor in CI: write the mutants file in your scratchpad (format at the top of `scripts/sensor.mjs`), push your branch, `gh workflow run tests.yml --ref <branch> -f mutants="$(cat <mutants.json>)" -f suites=false`, then `node scripts/ci-wait.mjs <branch> --event workflow_dispatch`. Each mutant names the narrowest test command that covers it (one Vitest file, one Playwright spec, one Gradle test class), never a full suite. Sensor exit 2 means the run is invalid. A survivor gets a test before you report. Only mutants whose command is a single Vitest file may run locally with `node scripts/sensor.mjs <mutants.json>`.
+4. Mutants are off until the owner turns them back on (`CLAUDE.md`, Agent team §4): write and run none. When they are on: run 3 to 5 mutants on the riskiest new code and on 2 spec-named CSS values with the sensor in CI, as `CLAUDE.md` describes; a survivor gets a test before you report.
 5. Leave every "Done when" box of your tasks ticked.
 
 Never leave a suite running in the background, and never run two suites at once in the same checkout. The Bash tool moves a command to the background after its timeout (2 min by default), so call local suites and `ci-wait.mjs` with `timeout: 600000`.
@@ -46,7 +46,7 @@ Never leave a suite running in the background, and never run two suites at once 
 ```
 Mode: tasks
 AC coverage: <N/N ACs with unit tests, M/M visible ACs with e2e>
-Author check: <N ACs exact, mutants K/N killed>
+Author check: <N ACs exact> (mutants: off)
 Suites: backend <p/f>, game unit <p/f>, e2e <p/f> (CI run <id> of <commit>)
 Coverage (only when asked for report.html): backend lines <x%> branches <y%>; game lines <x%> branches <y%>; e2e lines <x%>
 Failures not caused by the feature: <list with reason | none>
