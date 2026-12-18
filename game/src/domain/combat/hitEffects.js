@@ -5,11 +5,11 @@ export const HIT_EFFECT_KINDS = { [FIRE]: 'slash', [WATER]: 'bubbles', [NATURE]:
 export const HIT_EFFECT_DEPTH = 0.95;
 export const MAX_LIVE_HIT_EFFECTS = 6;
 export const HIT_TEXTURES = {
-    'hitfx-slash': { width: 160, height: 16 }, 'hitfx-flame': { width: 12, height: 16 }, 'hitfx-bubble': { width: 24, height: 24 },
-    'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 20, height: 20 },
-    'hitfx-smoke': { width: 40, height: 40 }
+    'hitfx-slash': { width: 160, height: 24 }, 'hitfx-flame': { width: 18, height: 24 }, 'hitfx-bubble': { width: 24, height: 24 },
+    'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 32, height: 32 },
+    'hitfx-smoke': { width: 56, height: 56 }
 };
-export const RECOIL = { points: [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ], durationMs: 160, tint: 0xff8080, tintMs: 80 };
+export const RECOIL = { points: [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ], durationMs: 160, tint: 0xff8080, tintMs: 50 };
 
 const RADIANS = Math.PI / 180;
 const NORMAL = 'NORMAL';
@@ -17,9 +17,12 @@ const ADD = 'ADD';
 
 const FLAME_TINTS = [ 0xff4500, 0xff8a1f, 0xffd35c ];
 const LEAF_TINTS = [ 0x4caf50, 0x8bc34a, 0x2e7d32 ];
-const SMOKE_TINTS = [ 0x2b2236, 0x463a58, 0x1a1420 ];
+const SMOKE_TINTS = [ 0x2b2236, 0x8a78a8, 0x6b5a85 ];
 
 const SLASH_ANGLE = -35;
+
+//  The alpha of a piece that must stay visible late (spec hit-effects Effect Table, "alpha Quad.easeIn"): 75% left half-way through
+const FADE_LATE = 'Quad.easeIn';
 
 export const hitEffectKindOf = (element) => HIT_EFFECT_KINDS[element] ?? null;
 
@@ -34,6 +37,7 @@ const piece = (start, to, look) => ({
     alpha: start.alpha ?? 1,
     tint: look.tint ?? null,
     blend: look.blend ?? NORMAL,
+    alphaEase: look.alphaEase ?? null,
     to: {
         x: to.x ?? start.x,
         y: to.y ?? start.y,
@@ -49,10 +53,11 @@ const piece = (start, to, look) => ({
 
 const fire = ({ x, y }, random) =>
 {
+    //  The full blade from the first frame, held 120 ms (it stands still through its delay), then fading
     const pieces = [ piece(
-        { x, y, angle: SLASH_ANGLE, scaleX: 0.3, scaleY: 1, alpha: 1 },
-        { angle: SLASH_ANGLE, scaleX: 1.1, scaleY: 1, alpha: 0 },
-        { texture: 'hitfx-slash', duration: 260, delay: 0, ease: 'Cubic.easeOut' }
+        { x, y, angle: SLASH_ANGLE, scaleX: 1, scaleY: 1, alpha: 1 },
+        { angle: SLASH_ANGLE, scaleX: 1.15, scaleY: 0.5, alpha: 0 },
+        { texture: 'hitfx-slash', duration: 180, delay: 120, ease: 'Sine.easeIn' }
     ) ];
 
     for (let i = 0; i < 8; i++)
@@ -80,13 +85,13 @@ const water = ({ x, y }, random) =>
     {
         const a = 360 * random() * RADIANS;
         const radius = random();
-        const s = 0.4 + 0.6 * random();
+        const s = 0.6 + 0.8 * random();
         const drift = random();
         const rise = random();
         const start = { x: x + Math.cos(a) * 30 * radius, y: y + Math.sin(a) * 30 * radius };
 
         pieces.push(piece(
-            { ...start, scaleX: s, scaleY: s, alpha: 0.9 },
+            { ...start, scaleX: s, scaleY: s, alpha: 1 },
             { x: start.x + (drift - 0.5) * 24, y: start.y - (40 + 30 * rise), scaleX: 1.2 * s, scaleY: 1.2 * s },
             { texture: 'hitfx-bubble', duration: 500, delay: 10 * i, ease: 'Sine.easeOut' }
         ));
@@ -110,8 +115,8 @@ const nature = ({ x, y }, random) =>
         const start = { x: x + (rX - 0.5) * 100, y: y - 10 - 30 * rY };
 
         pieces.push(piece(
-            { ...start, angle },
-            { x: start.x + (drift - 0.5) * 50, y: start.y + 60 + 30 * fall, angle: angle + (spin >= 0.5 ? 180 : -180) },
+            { ...start, angle, scaleX: 1.25, scaleY: 1.25 },
+            { x: start.x + (drift - 0.5) * 50, y: start.y + 60 + 30 * fall, angle: angle + (spin >= 0.5 ? 180 : -180), scaleX: 1.25, scaleY: 1.25 },
             { texture: 'hitfx-leaf', tint: LEAF_TINTS[i % 3], duration: 650, delay: 20 * i, ease: 'Sine.easeIn' }
         ));
     }
@@ -122,21 +127,21 @@ const nature = ({ x, y }, random) =>
 const light = ({ x, y }, random) =>
 {
     const pieces = [ piece(
-        { x, y, scaleX: 0.3, scaleY: 0.3, alpha: 1 },
-        { scaleX: 1.4, scaleY: 1.4, alpha: 0 },
-        { texture: 'hitfx-flash', blend: ADD, duration: 220, delay: 0, ease: 'Cubic.easeOut' }
+        { x, y, scaleX: 0.6, scaleY: 0.6, alpha: 1 },
+        { scaleX: 2, scaleY: 2, alpha: 0 },
+        { texture: 'hitfx-flash', blend: ADD, alphaEase: FADE_LATE, duration: 260, delay: 0, ease: 'Cubic.easeOut' }
     ) ];
 
     for (let i = 0; i < 5; i++)
     {
         const a = 360 * random() * RADIANS;
-        const reach = 15 + 30 * random();
+        const reach = 20 + 35 * random();
         const start = { x: x + Math.cos(a) * reach, y: y + Math.sin(a) * reach };
 
         pieces.push(piece(
-            { ...start, angle: 0, scaleX: 0.2, scaleY: 0.2, alpha: 1 },
-            { angle: 90, scaleX: 1, scaleY: 1, alpha: 0 },
-            { texture: 'hitfx-spark', blend: ADD, duration: 300, delay: 30 + 40 * i, ease: 'Sine.easeOut' }
+            { ...start, angle: 0, scaleX: 0.3, scaleY: 0.3, alpha: 1 },
+            { angle: 90, scaleX: 1.5, scaleY: 1.5, alpha: 0 },
+            { texture: 'hitfx-spark', alphaEase: FADE_LATE, duration: 300, delay: 30 + 40 * i, ease: 'Sine.easeOut' }
         ));
     }
 
@@ -155,9 +160,9 @@ const darkness = ({ x, y }, random) =>
         const start = { x: x + Math.cos(a) * 20 * radius, y: y + Math.sin(a) * 20 * radius };
 
         pieces.push(piece(
-            { ...start, scaleX: 0.5, scaleY: 0.5, alpha: 0.8 },
-            { x: start.x + Math.cos(a) * k, y: start.y + Math.sin(a) * k - 15, scaleX: 1.6, scaleY: 1.6 },
-            { texture: 'hitfx-smoke', tint: SMOKE_TINTS[i % 3], duration: 600, delay: 25 * i, ease: 'Sine.easeOut' }
+            { ...start, scaleX: 0.6, scaleY: 0.6, alpha: 1 },
+            { x: start.x + Math.cos(a) * k, y: start.y + Math.sin(a) * k - 15, scaleX: 1.8, scaleY: 1.8 },
+            { texture: 'hitfx-smoke', tint: SMOKE_TINTS[i % 3], alphaEase: FADE_LATE, duration: 600, delay: 25 * i, ease: 'Sine.easeOut' }
         ));
     }
 
@@ -166,7 +171,7 @@ const darkness = ({ x, y }, random) =>
 
 const BUILDERS = { [FIRE]: fire, [WATER]: water, [NATURE]: nature, [LIGHT]: light, [DARKNESS]: darkness };
 
-//  Piece = { texture, x, y, angle, scaleX, scaleY, alpha, tint (number | null), blend ('NORMAL' | 'ADD'),
+//  Piece = { texture, x, y, angle, scaleX, scaleY, alpha, tint (number | null), blend ('NORMAL' | 'ADD'), alphaEase (string | null: null when the alpha follows ease),
 //            to: { x, y, angle, scaleX, scaleY, alpha }, duration, delay, ease }
 //  `random` is any () => [0, 1); it is drawn piece by piece in the order of the spec Effect Table. [] for an unknown element.
 export const hitEffectPieces = (element, point, random) =>

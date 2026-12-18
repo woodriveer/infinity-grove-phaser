@@ -37,6 +37,7 @@ const createScene = (existing = []) =>
                     fillEllipse: chain(),
                     lineStyle: chain(),
                     strokeCircle: chain(),
+                    strokePoints: chain(),
                     lineBetween: chain(),
                     generateTexture: vi.fn((key, width, height) =>
                     {
@@ -94,6 +95,7 @@ const createScene = (existing = []) =>
 const createArt = () => ({ x: 670, scene: {}, setTint: vi.fn(), clearTint: vi.fn() });
 const createBody = (x = 670) => ({ x, scene: {} });
 const step = (counter, ms) => counter.onUpdate({ getValue: () => ms });
+const drawnBy = (scene, key) => scene.graphicsList[scene.baked.findIndex((entry) => entry.key === key)];
 
 describe('HitEffects', () =>
 {
@@ -140,7 +142,7 @@ describe('HitEffects', () =>
 
         const [ streak, flame ] = scene.images;
 
-        expect(streak).toMatchObject({ key: 'hitfx-slash', x: 670, y: 440, angle: -35, scaleX: 0.3, scaleY: 1, alpha: 1, blend: 'NORMAL' });
+        expect(streak).toMatchObject({ key: 'hitfx-slash', x: 670, y: 440, angle: -35, scaleX: 1, scaleY: 1, alpha: 1, blend: 'NORMAL' });
         expect(streak.setTint).not.toHaveBeenCalled();
         expect(flame.key).toBe('hitfx-flame');
         expect(flame.tint).toBe(0xff4500);
@@ -154,12 +156,12 @@ describe('HitEffects', () =>
 
         expect(scene.added).toHaveLength(9);
         expect(scene.added[0]).toMatchObject({
-            targets: scene.images[0], x: 670, y: 440, angle: -35, scaleX: 1.1, scaleY: 1, alpha: 0, duration: 260, delay: 0, ease: 'Cubic.easeOut'
+            targets: scene.images[0], x: 670, y: 440, angle: -35, scaleX: 1.15, scaleY: 0.5, alpha: 0, duration: 180, delay: 120, ease: 'Sine.easeIn'
         });
         expect(scene.added[8]).toMatchObject({ targets: scene.images[8], scaleX: 0.3, alpha: 0, duration: 380, delay: 110, ease: 'Sine.easeOut' });
     });
 
-    it('LIGHT draws 6 images with blend ADD; WATER 10 bubbles; NATURE 8 leaves; DARKNESS 7 puffs', () =>
+    it('LIGHT draws 6 images, the burst ADD and the sparkles NORMAL; WATER 10 bubbles; NATURE 8 leaves; DARKNESS 7 puffs', () =>
     {
         const expected = { LIGHT: 6, WATER: 10, NATURE: 8, DARKNESS: 7 };
 
@@ -170,12 +172,95 @@ describe('HitEffects', () =>
             new HitEffects(scene, half).play(element, 670, 440);
 
             expect(scene.images, element).toHaveLength(count);
-            scene.images.forEach((image) =>
+            scene.images.forEach((image, i) =>
             {
                 expect(image.name).toBe(`hit-fx:${element}`);
-                expect(image.blend).toBe(element === 'LIGHT' ? 'ADD' : 'NORMAL');
+                expect(image.blend).toBe(element === 'LIGHT' && i === 0 ? 'ADD' : 'NORMAL');
             });
         }
+    });
+
+    it('a piece with alphaEase tweens its alpha with that ease inside its one tween', () =>
+    {
+        const smoke = createScene();
+
+        new HitEffects(smoke, half).play('DARKNESS', 670, 440);
+
+        expect(smoke.added).toHaveLength(7);
+        smoke.added.forEach((config) => expect(config).toMatchObject({
+            alpha: { value: 0, ease: 'Quad.easeIn' }, ease: 'Sine.easeOut', scaleX: 1.8, duration: 600
+        }));
+
+        const light = createScene();
+
+        new HitEffects(light, half).play('LIGHT', 670, 440);
+
+        expect(light.added[0]).toMatchObject({
+            alpha: { value: 0, ease: 'Quad.easeIn' }, ease: 'Cubic.easeOut', scaleX: 2, scaleY: 2, duration: 260, delay: 0
+        });
+        expect(light.added[1]).toMatchObject({ alpha: { value: 0, ease: 'Quad.easeIn' }, scaleX: 1.5, angle: 90 });
+
+        const fire = createScene();
+
+        new HitEffects(fire, half).play('FIRE', 670, 440);
+
+        expect(fire.added[0].alpha).toBe(0);
+    });
+
+    it('draws each texture as the spec says', () =>
+    {
+        const scene = createScene();
+        const STAR = [
+            { x: 16, y: 2 }, { x: 19.5, y: 12.5 }, { x: 30, y: 16 }, { x: 19.5, y: 19.5 },
+            { x: 16, y: 30 }, { x: 12.5, y: 19.5 }, { x: 2, y: 16 }, { x: 12.5, y: 12.5 }
+        ];
+
+        new HitEffects(scene, half).play('FIRE', 670, 440);
+
+        const slash = drawnBy(scene, 'hitfx-slash');
+
+        expect(slash.fillStyle.mock.calls).toEqual([ [ 0xff8a1f, 1 ], [ 0xfff4d6, 1 ] ]);
+        expect(slash.fillPoints.mock.calls).toEqual([
+            [ [ { x: 0, y: 12 }, { x: 80, y: 0 }, { x: 160, y: 12 }, { x: 80, y: 24 } ], true ],
+            [ [ { x: 10, y: 12 }, { x: 80, y: 6 }, { x: 150, y: 12 }, { x: 80, y: 18 } ], true ]
+        ]);
+
+        const flame = drawnBy(scene, 'hitfx-flame');
+
+        expect(flame.fillCircle.mock.calls).toEqual([ [ 9, 15, 9 ] ]);
+        expect(flame.fillTriangle.mock.calls).toEqual([ [ 0, 15, 18, 15, 9, 0 ] ]);
+
+        const bubble = drawnBy(scene, 'hitfx-bubble');
+
+        expect(bubble.fillStyle.mock.calls).toEqual([ [ 0x4fb3ff, 0.5 ], [ 0xffffff, 0.9 ] ]);
+        expect(bubble.lineStyle.mock.calls).toEqual([ [ 2, 0xe6f7ff, 1 ] ]);
+        expect(bubble.strokeCircle.mock.calls).toEqual([ [ 12, 12, 11 ] ]);
+
+        const flash = drawnBy(scene, 'hitfx-flash');
+
+        expect(flash.fillStyle.mock.calls).toEqual([ [ 0xfff3b0, 0.3 ], [ 0xfff3b0, 0.55 ], [ 0xffffff, 0.85 ], [ 0xffffff, 1 ] ]);
+        expect(flash.fillCircle.mock.calls).toEqual([ [ 32, 32, 32 ], [ 32, 32, 24 ], [ 32, 32, 16 ], [ 32, 32, 10 ] ]);
+
+        const spark = drawnBy(scene, 'hitfx-spark');
+
+        expect(spark.fillStyle.mock.calls).toEqual([ [ 0xfff7c2, 1 ] ]);
+        expect(spark.fillPoints.mock.calls).toEqual([ [ STAR, true ] ]);
+        expect(spark.lineStyle.mock.calls).toEqual([ [ 2, 0xf2b705, 1 ] ]);
+        expect(spark.strokePoints.mock.calls).toEqual([ [ STAR, true ] ]);
+
+        const smoke = drawnBy(scene, 'hitfx-smoke');
+
+        expect(smoke.fillStyle.mock.calls).toEqual([ [ 0xffffff, 0.35 ], [ 0xffffff, 0.6 ], [ 0xffffff, 0.9 ] ]);
+        expect(smoke.fillCircle.mock.calls).toEqual([ [ 28, 28, 28 ], [ 28, 28, 20 ], [ 28, 28, 12 ] ]);
+
+        expect(drawnBy(scene, 'hitfx-leaf').fillEllipse.mock.calls).toEqual([ [ 9, 5, 18, 10 ] ]);
+
+        expect(scene.baked).toEqual([
+            { key: 'hitfx-slash', width: 160, height: 24 }, { key: 'hitfx-flame', width: 18, height: 24 },
+            { key: 'hitfx-bubble', width: 24, height: 24 }, { key: 'hitfx-leaf', width: 18, height: 10 },
+            { key: 'hitfx-flash', width: 64, height: 64 }, { key: 'hitfx-spark', width: 32, height: 32 },
+            { key: 'hitfx-smoke', width: 56, height: 56 }
+        ]);
     });
 
     it('play returns the effect and keeps it live until its last image ends', () =>
@@ -286,7 +371,7 @@ describe('HitEffects', () =>
         expect([ art.x, body.x ]).toEqual([ 675, 675 ]);
     });
 
-    it('the tint holds until 80 ms and clears from 80 ms', () =>
+    it('the tint holds until 50 ms and clears from 50 ms', () =>
     {
         const scene = createScene();
         const art = createArt();
@@ -295,12 +380,12 @@ describe('HitEffects', () =>
         art.setTint.mockClear();
         art.clearTint.mockClear();
 
-        step(scene.counters[0], 79);
+        step(scene.counters[0], 49);
 
         expect(art.setTint).toHaveBeenLastCalledWith(0xff8080);
         expect(art.clearTint).not.toHaveBeenCalled();
 
-        step(scene.counters[0], 80);
+        step(scene.counters[0], 50);
 
         expect(art.clearTint).toHaveBeenCalled();
     });

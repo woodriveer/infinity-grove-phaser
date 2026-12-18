@@ -10,21 +10,21 @@ const DRAW = {
     'hitfx-slash': (graphics) =>
     {
         graphics.fillStyle(0xff8a1f, 1);
-        graphics.fillPoints([ { x: 0, y: 8 }, { x: 80, y: 0 }, { x: 160, y: 8 }, { x: 80, y: 16 } ], true);
+        graphics.fillPoints([ { x: 0, y: 12 }, { x: 80, y: 0 }, { x: 160, y: 12 }, { x: 80, y: 24 } ], true);
         graphics.fillStyle(0xfff4d6, 1);
-        graphics.fillPoints([ { x: 12, y: 8 }, { x: 80, y: 5 }, { x: 148, y: 8 }, { x: 80, y: 11 } ], true);
+        graphics.fillPoints([ { x: 10, y: 12 }, { x: 80, y: 6 }, { x: 150, y: 12 }, { x: 80, y: 18 } ], true);
     },
     'hitfx-flame': (graphics) =>
     {
         graphics.fillStyle(0xffffff, 1);
-        graphics.fillCircle(6, 10, 6);
-        graphics.fillTriangle(0, 10, 12, 10, 6, 0);
+        graphics.fillCircle(9, 15, 9);
+        graphics.fillTriangle(0, 15, 18, 15, 9, 0);
     },
     'hitfx-bubble': (graphics) =>
     {
-        graphics.fillStyle(0x4fb3ff, 0.35);
+        graphics.fillStyle(0x4fb3ff, 0.5);
         graphics.fillCircle(12, 12, 11);
-        graphics.lineStyle(2, 0xbfe9ff, 1);
+        graphics.lineStyle(2, 0xe6f7ff, 1);
         graphics.strokeCircle(12, 12, 11);
         graphics.fillStyle(0xffffff, 0.9);
         graphics.fillCircle(8, 8, 3);
@@ -38,31 +38,35 @@ const DRAW = {
     },
     'hitfx-flash': (graphics) =>
     {
-        graphics.fillStyle(0xfff3b0, 0.15);
-        graphics.fillCircle(32, 32, 32);
         graphics.fillStyle(0xfff3b0, 0.3);
+        graphics.fillCircle(32, 32, 32);
+        graphics.fillStyle(0xfff3b0, 0.55);
         graphics.fillCircle(32, 32, 24);
-        graphics.fillStyle(0xffffff, 0.6);
+        graphics.fillStyle(0xffffff, 0.85);
         graphics.fillCircle(32, 32, 16);
         graphics.fillStyle(0xffffff, 1);
-        graphics.fillCircle(32, 32, 8);
+        graphics.fillCircle(32, 32, 10);
     },
     'hitfx-spark': (graphics) =>
     {
+        const points = [
+            { x: 16, y: 2 }, { x: 19.5, y: 12.5 }, { x: 30, y: 16 }, { x: 19.5, y: 19.5 },
+            { x: 16, y: 30 }, { x: 12.5, y: 19.5 }, { x: 2, y: 16 }, { x: 12.5, y: 12.5 }
+        ];
+
         graphics.fillStyle(0xfff7c2, 1);
-        graphics.fillPoints([
-            { x: 10, y: 0 }, { x: 12.5, y: 7.5 }, { x: 20, y: 10 }, { x: 12.5, y: 12.5 },
-            { x: 10, y: 20 }, { x: 7.5, y: 12.5 }, { x: 0, y: 10 }, { x: 7.5, y: 7.5 }
-        ], true);
+        graphics.fillPoints(points, true);
+        graphics.lineStyle(2, 0xf2b705, 1);
+        graphics.strokePoints(points, true);
     },
     'hitfx-smoke': (graphics) =>
     {
-        graphics.fillStyle(0xffffff, 0.25);
-        graphics.fillCircle(20, 20, 20);
-        graphics.fillStyle(0xffffff, 0.45);
-        graphics.fillCircle(20, 20, 14);
-        graphics.fillStyle(0xffffff, 0.7);
-        graphics.fillCircle(20, 20, 8);
+        graphics.fillStyle(0xffffff, 0.35);
+        graphics.fillCircle(28, 28, 28);
+        graphics.fillStyle(0xffffff, 0.6);
+        graphics.fillCircle(28, 28, 20);
+        graphics.fillStyle(0xffffff, 0.9);
+        graphics.fillCircle(28, 28, 12);
     }
 };
 
@@ -134,6 +138,8 @@ export class HitEffects
             this.scene.tweens.add({
                 targets: image,
                 ...p.to,
+                //  A piece with its own alpha ease keeps its alpha late inside the same one tween (spec hit-effects Effect Table, revision 2)
+                alpha: p.alphaEase === null ? p.to.alpha : { value: p.to.alpha, ease: p.alphaEase },
                 duration: p.duration,
                 delay: p.delay,
                 ease: p.ease,

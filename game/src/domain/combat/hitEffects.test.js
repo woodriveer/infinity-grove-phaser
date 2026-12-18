@@ -23,14 +23,14 @@ describe('hitEffects', () =>
         expect(hitEffectKindOf(null)).toBeNull();
     });
 
-    it('FIRE: the streak at C, angle -35, from scaleX 0.3 to 1.1 over 260 ms', () =>
+    it('FIRE: the streak at C, angle -35, full width, held 120 ms then fading over 180 ms', () =>
     {
         const pieces = hitEffectPieces('FIRE', C, half);
 
         expect(pieces).toHaveLength(9);
         expect(pieces[0]).toEqual({
-            texture: 'hitfx-slash', x: 670, y: 440, angle: -35, scaleX: 0.3, scaleY: 1, alpha: 1, tint: null, blend: 'NORMAL',
-            to: { x: 670, y: 440, angle: -35, scaleX: 1.1, scaleY: 1, alpha: 0 }, duration: 260, delay: 0, ease: 'Cubic.easeOut'
+            texture: 'hitfx-slash', x: 670, y: 440, angle: -35, scaleX: 1, scaleY: 1, alpha: 1, tint: null, blend: 'NORMAL', alphaEase: null,
+            to: { x: 670, y: 440, angle: -35, scaleX: 1.15, scaleY: 0.5, alpha: 0 }, duration: 180, delay: 120, ease: 'Sine.easeIn'
         });
     });
 
@@ -53,6 +53,7 @@ describe('hitEffects', () =>
         expect(flame.to.angle).toBe(0);
         expect(flame.tint).toBe(0xff4500);
         expect(flame.blend).toBe('NORMAL');
+        expect(flame.alphaEase).toBeNull();
         expect(flame.duration).toBe(380);
         expect(flame.delay).toBe(40);
         expect(flame.ease).toBe('Sine.easeOut');
@@ -80,7 +81,7 @@ describe('hitEffects', () =>
         expect(flame.to.y).toBeCloseTo(446.709, 3);
     });
 
-    it('WATER: 10 bubbles from (655, 440) at scale 0.7 rising to y 385', () =>
+    it('WATER: 10 bubbles from (655, 440) at scale 1 rising to y 385', () =>
     {
         const pieces = hitEffectPieces('WATER', C, half);
 
@@ -91,10 +92,11 @@ describe('hitEffects', () =>
             expect(bubble.texture).toBe('hitfx-bubble');
             expect(bubble.x).toBeCloseTo(655, 3);
             expect(bubble.y).toBeCloseTo(440, 3);
-            expect(bubble.scaleX).toBeCloseTo(0.7, 3);
-            expect(bubble.scaleY).toBeCloseTo(0.7, 3);
-            expect(bubble.alpha).toBe(0.9);
-            expect(bubble.to).toEqual({ x: closeTo(655), y: closeTo(385), scaleX: closeTo(0.84), scaleY: closeTo(0.84), alpha: 0, angle: 0 });
+            expect(bubble.scaleX).toBeCloseTo(1, 3);
+            expect(bubble.scaleY).toBeCloseTo(1, 3);
+            expect(bubble.alpha).toBe(1);
+            expect(bubble.alphaEase).toBeNull();
+            expect(bubble.to).toEqual({ x: closeTo(655), y: closeTo(385), scaleX: closeTo(1.2), scaleY: closeTo(1.2), alpha: 0, angle: 0 });
             expect(bubble.tint).toBeNull();
             expect(bubble.blend).toBe('NORMAL');
             expect(bubble.duration).toBe(500);
@@ -107,8 +109,8 @@ describe('hitEffects', () =>
 
         expect(first.x).toBe(670);
         expect(first.y).toBe(440);
-        expect(first.scaleX).toBeCloseTo(0.4, 3);
-        expect(first.to.scaleX).toBeCloseTo(0.48, 3);
+        expect(first.scaleX).toBeCloseTo(0.6, 3);
+        expect(first.to.scaleX).toBeCloseTo(0.72, 3);
         expect(first.to.x).toBe(658);
         expect(first.to.y).toBe(400);
     });
@@ -125,8 +127,11 @@ describe('hitEffects', () =>
             expect(leaf.x).toBe(670);
             expect(leaf.y).toBe(415);
             expect(leaf.angle).toBe(180);
-            expect(leaf.to).toEqual({ x: 670, y: 490, angle: 360, scaleX: 1, scaleY: 1, alpha: 0 });
+            expect(leaf.scaleX).toBe(1.25);
+            expect(leaf.scaleY).toBe(1.25);
+            expect(leaf.to).toEqual({ x: 670, y: 490, angle: 360, scaleX: 1.25, scaleY: 1.25, alpha: 0 });
             expect(leaf.alpha).toBe(1);
+            expect(leaf.alphaEase).toBeNull();
             expect(leaf.blend).toBe('NORMAL');
             expect(leaf.duration).toBe(650);
             expect(leaf.ease).toBe('Sine.easeIn');
@@ -140,36 +145,40 @@ describe('hitEffects', () =>
         expect(first.x).toBe(620);
         expect(first.y).toBe(430);
         expect(first.angle).toBe(0);
+        expect(first.scaleX).toBe(1.25);
         expect(first.to.x).toBe(595);
         expect(first.to.y).toBe(490);
         expect(first.to.angle).toBe(-180);
     });
 
-    it('LIGHT: the burst at C and 5 sparkles 30 px away', () =>
+    it('LIGHT: the burst at C and 5 sparkles 37.5 px away', () =>
     {
         const pieces = hitEffectPieces('LIGHT', C, half);
 
         expect(pieces).toHaveLength(6);
         expect(pieces[0]).toEqual({
-            texture: 'hitfx-flash', x: 670, y: 440, angle: 0, scaleX: 0.3, scaleY: 0.3, alpha: 1, tint: null, blend: 'ADD',
-            to: { x: 670, y: 440, angle: 0, scaleX: 1.4, scaleY: 1.4, alpha: 0 }, duration: 220, delay: 0, ease: 'Cubic.easeOut'
+            texture: 'hitfx-flash', x: 670, y: 440, angle: 0, scaleX: 0.6, scaleY: 0.6, alpha: 1, tint: null, blend: 'ADD', alphaEase: 'Quad.easeIn',
+            to: { x: 670, y: 440, angle: 0, scaleX: 2, scaleY: 2, alpha: 0 }, duration: 260, delay: 0, ease: 'Cubic.easeOut'
         });
 
         for (const spark of pieces.slice(1))
         {
             expect(spark.texture).toBe('hitfx-spark');
-            expect(spark.x).toBeCloseTo(640, 3);
+            expect(spark.x).toBeCloseTo(632.5, 3);
             expect(spark.y).toBeCloseTo(440, 3);
-            expect(spark.to.x).toBeCloseTo(640, 3);
+            expect(spark.to.x).toBeCloseTo(632.5, 3);
             expect(spark.to.y).toBeCloseTo(440, 3);
             expect(spark.angle).toBe(0);
             expect(spark.to.angle).toBe(90);
-            expect(spark.scaleX).toBe(0.2);
-            expect(spark.to.scaleX).toBe(1);
+            expect(spark.scaleX).toBe(0.3);
+            expect(spark.scaleY).toBe(0.3);
+            expect(spark.to.scaleX).toBe(1.5);
+            expect(spark.to.scaleY).toBe(1.5);
             expect(spark.alpha).toBe(1);
             expect(spark.to.alpha).toBe(0);
             expect(spark.tint).toBeNull();
-            expect(spark.blend).toBe('ADD');
+            expect(spark.blend).toBe('NORMAL');
+            expect(spark.alphaEase).toBe('Quad.easeIn');
             expect(spark.duration).toBe(300);
             expect(spark.ease).toBe('Sine.easeOut');
         }
@@ -178,11 +187,11 @@ describe('hitEffects', () =>
 
         const first = hitEffectPieces('LIGHT', C, zero)[1];
 
-        expect(first.x).toBe(685);
+        expect(first.x).toBe(690);
         expect(first.y).toBe(440);
     });
 
-    it('DARKNESS: 7 puffs from (660, 440) spreading to (625, 425)', () =>
+    it('DARKNESS: 7 puffs from (660, 440) spreading to (625, 425), alpha 1 fading late', () =>
     {
         const pieces = hitEffectPieces('DARKNESS', C, half);
 
@@ -193,15 +202,17 @@ describe('hitEffects', () =>
             expect(puff.texture).toBe('hitfx-smoke');
             expect(puff.x).toBeCloseTo(660, 3);
             expect(puff.y).toBeCloseTo(440, 3);
-            expect(puff.scaleX).toBe(0.5);
-            expect(puff.alpha).toBe(0.8);
-            expect(puff.to).toEqual({ x: closeTo(625), y: closeTo(425), scaleX: 1.6, scaleY: 1.6, alpha: 0, angle: 0 });
+            expect(puff.scaleX).toBe(0.6);
+            expect(puff.scaleY).toBe(0.6);
+            expect(puff.alpha).toBe(1);
+            expect(puff.alphaEase).toBe('Quad.easeIn');
+            expect(puff.to).toEqual({ x: closeTo(625), y: closeTo(425), scaleX: 1.8, scaleY: 1.8, alpha: 0, angle: 0 });
             expect(puff.blend).toBe('NORMAL');
             expect(puff.duration).toBe(600);
             expect(puff.ease).toBe('Sine.easeOut');
         }
 
-        expect(pieces.map((puff) => puff.tint)).toEqual([ 0x2b2236, 0x463a58, 0x1a1420, 0x2b2236, 0x463a58, 0x1a1420, 0x2b2236 ]);
+        expect(pieces.map((puff) => puff.tint)).toEqual([ 0x2b2236, 0x8a78a8, 0x6b5a85, 0x2b2236, 0x8a78a8, 0x6b5a85, 0x2b2236 ]);
         expect(pieces.map((puff) => puff.delay)).toEqual([ 0, 25, 50, 75, 100, 125, 150 ]);
     });
 
@@ -230,6 +241,7 @@ describe('hitEffects', () =>
     it('lifetimes: FIRE 490, WATER 590, NATURE 790, LIGHT 490, DARKNESS 750 ms', () =>
     {
         const lifetimes = { FIRE: 490, WATER: 590, NATURE: 790, LIGHT: 490, DARKNESS: 750 };
+        const alphaEases = { FIRE: null, WATER: null, NATURE: null, LIGHT: 'Quad.easeIn', DARKNESS: 'Quad.easeIn' };
 
         for (const [ element, ms ] of Object.entries(lifetimes))
         {
@@ -241,7 +253,11 @@ describe('hitEffects', () =>
             {
                 expect(Object.keys(HIT_TEXTURES)).toContain(p.texture);
                 expect(Object.keys(p.to).sort()).toEqual([ 'alpha', 'angle', 'scaleX', 'scaleY', 'x', 'y' ]);
+                expect(Object.keys(p)).toContain('alphaEase');
             }
+
+            //  FIRE streak and flames, WATER and NATURE follow ease; the LIGHT flash and sparkles and the DARKNESS puffs keep alpha late
+            expect(pieces.map((p) => p.alphaEase), element).toEqual(pieces.map(() => alphaEases[element]));
         }
 
         expect(hitEffectLifetimeMs([])).toBe(0);
@@ -255,13 +271,18 @@ describe('hitEffects', () =>
         at.forEach((ms, i) => expect(recoilOffsetAt(ms), `${ms} ms`).toBeCloseTo(offsets[i], 3));
     });
 
-    it('the recoil tint lasts from 0 to 80 ms', () =>
+    it('the recoil tint lasts from 0 to 50 ms', () =>
     {
-        expect([ -1, 0, 79, 80, 160 ].map(recoilTinted)).toEqual([ false, true, true, false, false ]);
+        expect([ -1, 0, 49, 50, 80, 160 ].map(recoilTinted)).toEqual([ false, true, true, false, false, false ]);
+        expect(RECOIL.tintMs).toBe(50);
         expect(RECOIL.tint).toBe(0xff8080);
         expect(RECOIL.durationMs).toBe(160);
         expect(HIT_EFFECT_DEPTH).toBe(0.95);
         expect(MAX_LIVE_HIT_EFFECTS).toBe(6);
-        expect(Object.keys(HIT_TEXTURES)).toHaveLength(7);
+        expect(HIT_TEXTURES).toEqual({
+            'hitfx-slash': { width: 160, height: 24 }, 'hitfx-flame': { width: 18, height: 24 }, 'hitfx-bubble': { width: 24, height: 24 },
+            'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 32, height: 32 },
+            'hitfx-smoke': { width: 56, height: 56 }
+        });
     });
 });
