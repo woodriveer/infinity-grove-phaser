@@ -24,6 +24,7 @@ import { replayableScenes, sceneToPlay } from '../../domain/story/storyScenes';
 import { skillLevelOf } from '../../domain/skills/skillLevel';
 import { monsterAfterBreak, talentComboCap, talentComboStep, talentTimeBonusMs } from '../../domain/talents/talents';
 import { HeroUi } from './HeroUi';
+import { HitEffects } from './hitEffects';
 import { isTextField } from './pageGuards';
 import { autoClickIntervalText, renderAutoClick } from './views/autoClickView';
 import { RESET_ERROR_TEXT, renderLegacyLine, renderResetButton, renderResetDialog, resetNoticeText } from './views/resetView';
@@ -245,6 +246,8 @@ export class ClickerGame extends Scene
         this.healthFill = this.add.rectangle(barX, barY, HEALTH_BAR.width, HEALTH_BAR.height, HEALTH_BAR.fillColor).setOrigin(0, 0);
         this.monsterParts = [ body, back, this.healthFill, this.monsterArt ];
         this.monsterParts.forEach((part) => part.setAlpha(0));
+        //  The effect and the recoil of a hand click (spec hit-effects); they never draw from the combat roll
+        this.hitEffects = new HitEffects(this);
         this.damageTextY = barY - 8;
         //  The text sits on the bar, same size and centre; it is HTML like every other HUD text (ADR 0004)
         this.monsterHp = this.createHtml({ x: MONSTER.x, y: barY + HEALTH_BAR.height / 2 }, MONSTER_HP_HTML, '.monster-hp');
@@ -280,6 +283,7 @@ export class ClickerGame extends Scene
         this.time.addEvent({ delay: WALLET_SYNC_MS, loop: true, callback: () => this.tick() });
         this.events.once('shutdown', () =>
         {
+            this.hitEffects.clear();
             this.syncOnExit();
             document.removeEventListener('pointerdown', this.onPressOutsideAutoClick, true);
             this.heroUi?.destroy?.();
@@ -1099,6 +1103,9 @@ export class ClickerGame extends Scene
     //  Every add part and the marker go at once (a new encounter, a timeout, the chapter end)
     clearAdds ()
     {
+        //  Every effect and recoil goes with the encounter (spec hit-effects HFX-04)
+        this.hitEffects.clear();
+
         for (const parts of this.addParts.values())
         {
             for (const part of Object.values(parts))
@@ -1655,6 +1662,7 @@ export class ClickerGame extends Scene
         if (add)
         {
             this.chooseTarget(add.monster);
+            this.showHitEffect(pointer.x, pointer.y, add.monster);
             this.strike(pointer.x, add.monster);
             return;
         }
@@ -1662,13 +1670,16 @@ export class ClickerGame extends Scene
         if (this.onMiniboss(pointer))
         {
             this.chooseTarget(this.monster);
+            this.showHitEffect(pointer.x, pointer.y, this.monster);
             this.strike(pointer.x, this.monster);
             return;
         }
 
         //  A click on no monster hits the target (spec miniboss-adds, Q51)
         const target = this.currentTarget();
+        const centre = this.bodyCentreOf(target);
 
+        this.showHitEffect(centre.x, centre.y, target);
         this.strike(this.centreXOf(target), target);
     }
 
@@ -1682,6 +1693,37 @@ export class ClickerGame extends Scene
     onMiniboss (pointer)
     {
         return Math.abs(pointer.x - MONSTER.x) <= MONSTER.width / 2 && Math.abs(pointer.y - MONSTER.y) <= MONSTER.height / 2;
+    }
+
+    //  The centre of the body of `monster`: where the effect of a click on no monster stands (spec hit-effects Q4)
+    bodyCentreOf (monster)
+    {
+        const add = this.fight?.addOf(monster);
+
+        return add ? { x: ADD_BOXES[add.slot].x, y: ADD_BOXES[add.slot].y } : { x: MONSTER.x, y: MONSTER.y };
+    }
+
+    //  The look of a hand click (spec hit-effects): the effect of the leader's element at (x, y) and the recoil of the monster it hits.
+    //  It runs before the strike, while an add the click kills still has its body. The auto click, the team and the skills never call it.
+    showHitEffect (x, y, monster)
+    {
+        this.hitEffects.play(this.leaderAttacker().element, x, y);
+
+        const add = this.fight?.addOf(monster);
+
+        if (add)
+        {
+            const parts = this.addParts.get(add.slot);
+
+            if (parts)
+            {
+                this.hitEffects.recoil([ parts.body ], ADD_BOXES[add.slot].x);
+            }
+
+            return;
+        }
+
+        this.hitEffects.recoil([ this.monsterArt, this.monsterBody ], MONSTER.x);
     }
 
     //  Makes `monster` the target; the marker and the enemy line follow only when the target changed

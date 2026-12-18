@@ -241,7 +241,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ---
 
-#### T3: A hand click shows the effect and the recoil [ ]
+#### T3: A hand click shows the effect and the recoil [x]
 
 **Owner**: game-dev
 **Goal**: `hitMonster` plays the leader's effect at the hit point and recoils the monster it hits, before the strike; nothing else plays one; every encounter change, boss timeout, chapter end and shutdown clears them (HFX-01 AC 6 to 10 and 12, HFX-02 AC 1, 2 and 7, HFX-03, HFX-04 AC 4 to 7 and 9).
@@ -352,9 +352,9 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The 25 cases (31 `it`s) pass; every existing test still passes unchanged.
-- [ ] Gate passes.
-- [ ] `graphify update .` run.
+- [x] The 25 cases (31 `it`s) pass; every existing test still passes unchanged.
+- [x] Gate passes.
+- [x] `graphify update .` run.
 
 **Commit**: `feat(game): show the hit effect and the recoil of a hand click`
 
