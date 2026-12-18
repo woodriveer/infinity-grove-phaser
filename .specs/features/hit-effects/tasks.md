@@ -159,7 +159,7 @@ Pieces (degrees to radians with `Math.PI / 180`; `r` is one `random()` call, dra
 
 ---
 
-#### T2: `HitEffects` draws the effects and the recoil with Phaser [ ]
+#### T2: `HitEffects` draws the effects and the recoil with Phaser [x]
 
 **Owner**: game-dev
 **Goal**: A Phaser adapter bakes the 7 textures once, draws each piece as an image with one tween, keeps at most 6 effects, runs a restartable recoil that ends at the rest x, and clears everything on demand (HFX-01 AC 1 to 5, 11 and 12, HFX-02 AC 1 and 3 to 5, HFX-04 AC 1, 8 and 9).
@@ -233,9 +233,9 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The 19 cases pass; every existing test still passes.
-- [ ] `git grep -n "particles\|createEmitter" game/src` prints nothing.
-- [ ] Gate passes.
+- [x] The 19 cases pass; every existing test still passes.
+- [x] `git grep -n "particles\|createEmitter" game/src` prints nothing.
+- [x] Gate passes.
 
 **Commit**: `feat(game): draw the hit effects and the recoil with tweens`
 
