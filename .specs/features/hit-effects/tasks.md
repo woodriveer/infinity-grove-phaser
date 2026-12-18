@@ -768,7 +768,7 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 
 ### Phase 6: UI review, revision 2
 
-#### T9: UI review of the retuned effects (revision 2) [ ]
+#### T9: UI review of the retuned effects (revision 2) [x]
 
 **Owner**: ui-artist
 **Goal**: The five effects read as the owner asked (a sword slash streak with flames, bubbles, falling leaves, flashes of light, smoke) with the revision 2 numbers; findings 1 to 4 and the three suggestions taken (spec Q17) are checked one by one; the verdict is APROVADO or each new finding is a task (HFX-01, HFX-02, HFX-04 AC 1).
@@ -800,8 +800,8 @@ Also: `PUFF_TINTS` (`:20`) becomes `[ 0x2b2236, 0x8a78a8, 0x6b5a85 ]`; the `piec
 **Gate**: `cd game && npm run ui:shots -- hitEffects`
 **Done when**:
 
-- [ ] `ui-review.html` (revision 2) names each revision 1 finding and taken suggestion with its shot and says resolved or not, and its verdict is APROVADO, or each new finding is a new task in this file with its owner.
-- [ ] The shots file and the PNGs are committed and pushed to `ci/hit-effects`.
+- [x] `ui-review.html` (revision 2) names each revision 1 finding and taken suggestion with its shot and says resolved or not, and its verdict is APROVADO, or each new finding is a new task in this file with its owner.
+- [x] The shots file and the PNGs are committed and pushed to `ci/hit-effects`.
 
 **Commit**: `docs(ui): review the retuned hit effects (revision 2)`
 
