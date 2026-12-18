@@ -520,7 +520,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ### Phase 4: UI review fixes
 
-#### T7: The five effects, the default point and the tint retuned after the UI review [ ]
+#### T7: The five effects, the default point and the tint retuned after the UI review [x]
 
 **Owner**: game-dev
 **Goal**: The effects read as the owner asked (a held sword streak with bigger flames, smoke visible on the forest, strong light flashes, full bubbles, larger leaves), the effect of a click on no monster lands on the art's visual centre and the recoil tint lasts 50 ms (spec revision 2: Effect Table, Q4, Q6, Q17; HFX-01 AC 1 to 5, 7 and 11, HFX-02 AC 3, HFX-04 AC 8).
@@ -663,10 +663,10 @@ bodyCentreOf (monster)
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] Cases 1 to 20 pass with the values above; every other existing test passes unchanged.
-- [ ] `git grep -n "tintMs: 80\|0x1a1420\|0.4 + 0.6" game/src` prints nothing.
-- [ ] `git grep -n "particles\|createEmitter" game/src` prints nothing.
-- [ ] Gate passes; `graphify update .` run.
+- [x] Cases 1 to 20 pass with the values above; every other existing test passes unchanged.
+- [x] `git grep -n "tintMs: 80\|0x1a1420\|0.4 + 0.6" game/src` prints nothing.
+- [x] `git grep -n "particles\|createEmitter" game/src` prints nothing.
+- [x] Gate passes; `graphify update .` run.
 
 **Commit**: `fix(game): retune the hit effects after the UI review`
 

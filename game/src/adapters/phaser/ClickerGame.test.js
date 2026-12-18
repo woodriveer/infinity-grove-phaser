@@ -7540,6 +7540,43 @@ describe('ClickerGame hit effects (spec hit-effects)', () => {
         expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 700, 420 ] ]);
     });
 
+    it('a hand click on no monster plays at the art\'s visual centre (670, 489)', async () => {
+        const ctx = await createScene({ textures: { 'monster_a1-fire-monster': { width: 512, height: 411 } } });
+
+        expect(ctx.scene.monsterArt.alpha).toBe(1);
+
+        ctx.click();
+
+        //  565 - 411 x 0.37109375 / 2 = 488.74, rounded
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 670, 489 ] ]);
+    });
+
+    it('the v2 art of an even phase puts the point at (670, 471)', async () => {
+        const ctx = await createScene({ textures: { 'monster_a1-fire-monster-v2': { width: 512, height: 505 } }, start: progress(1, 'PHASE', 2) });
+
+        ctx.click();
+
+        //  565 - 505 x 0.37109375 / 2 = 471.30, rounded
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 670, 471 ] ]);
+    });
+
+    it('an encounter shown without art puts the point back at the box centre (670, 440)', async () => {
+        const ctx = await createScene({ textures: { 'monster_a1-fire-monster': { width: 512, height: 411 } } });
+
+        ctx.scene.showMonsterArt({ kind: 'PHASE', phase: 1, stats: { element: 'ICE' } });
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 670, 440 ] ]);
+    });
+
+    it('a hand click on the art still plays at the pointer', async () => {
+        const ctx = await createScene({ textures: { 'monster_a1-fire-monster': { width: 512, height: 411 } } });
+
+        ctx.click({ x: 700, y: 520 });
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 700, 520 ] ]);
+    });
+
     it('the main monster recoils its art and its body from 670', async () => {
         const ctx = await createScene();
 

@@ -235,6 +235,7 @@ export class ClickerGame extends Scene
 
         this.monsterBody = body;
         this.monsterArt = this.add.image(MONSTER.x, MONSTER.y + MONSTER.height / 2, '__DEFAULT').setOrigin(0.5, 1);
+        this.monsterArtShown = false;
 
         //  The bar is centred above the monster's head
         const barX = MONSTER.x - HEALTH_BAR.width / 2;
@@ -1072,12 +1073,14 @@ export class ClickerGame extends Scene
 
         if (!name || !this.textures.exists(monsterTextureKey(name)))
         {
+            this.monsterArtShown = false;
             this.monsterArt.setAlpha(0);
             return;
         }
 
         this.monsterBody.setAlpha(0);
         this.monsterArt.setTexture(monsterTextureKey(name));
+        this.monsterArtShown = true;
 
         const kind = encounter.kind === 'FARM' ? encounter.boss?.kind : encounter.kind;
         const box = { PHASE: MONSTER_ART_BOX.common, MINIBOSS: MONSTER_ART_BOX.miniboss }[kind] ?? MONSTER_ART_BOX.boss;
@@ -1695,12 +1698,23 @@ export class ClickerGame extends Scene
         return Math.abs(pointer.x - MONSTER.x) <= MONSTER.width / 2 && Math.abs(pointer.y - MONSTER.y) <= MONSTER.height / 2;
     }
 
-    //  The centre of the body of `monster`: where the effect of a click on no monster stands (spec hit-effects Q4)
+    //  Where the effect of a click on no monster stands (spec hit-effects Q4): the body centre of an add; the visual centre of the painted
+    //  art of the main monster, which stands on the bottom of the box (its origin is (0.5, 1)); the box centre while it has no art
     bodyCentreOf (monster)
     {
         const add = this.fight?.addOf(monster);
 
-        return add ? { x: ADD_BOXES[add.slot].x, y: ADD_BOXES[add.slot].y } : { x: MONSTER.x, y: MONSTER.y };
+        if (add)
+        {
+            return { x: ADD_BOXES[add.slot].x, y: ADD_BOXES[add.slot].y };
+        }
+
+        if (this.monsterArtShown)
+        {
+            return { x: MONSTER.x, y: Math.round(this.monsterArt.y - (this.monsterArt.height * this.monsterArt.scale) / 2) };
+        }
+
+        return { x: MONSTER.x, y: MONSTER.y };
     }
 
     //  The look of a hand click (spec hit-effects): the effect of the leader's element at (x, y) and the recoil of the monster it hits.
