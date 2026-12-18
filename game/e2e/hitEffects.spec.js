@@ -77,7 +77,7 @@ const recordEffects = (page) => page.evaluate(() => {
     effects.play = (element, x, y) => {
         const result = play(element, x, y);
 
-        window.__plays.push({ element, x, y, parts: result?.parts.length ?? 0 });
+        window.__plays.push({ element, x, y, kind: result?.kind ?? null, parts: result?.parts.length ?? 0 });
 
         return result;
     };
@@ -232,6 +232,7 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
     test('Kael: 9 pieces hit-fx:FIRE, the streak at the click, angle -35', async ({ page }) => {
         await start(page);
+        await recordEffects(page);
 
         await hitAt(page, 670, 440);
 
@@ -239,6 +240,7 @@ test.describe('The effect of the leader element (HFX-01)', () => {
         const streaks = all.filter(({ texture }) => texture === 'hitfx-slash');
         const flames = all.filter(({ texture }) => texture === 'hitfx-flame');
 
+        expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'slash' ]);
         expect(all).toHaveLength(9);
         expect(all.every(({ name, depth }) => name === 'hit-fx:FIRE' && depth === 0.95)).toBe(true);
         expect(streaks).toHaveLength(1);
@@ -253,11 +255,13 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
     test('Orina: 10 bubbles hit-fx:WATER within 30 px', async ({ page }) => {
         await start(page, { leader: 'orina' });
+        await recordEffects(page);
 
         await hitAt(page, 670, 440);
 
         const all = await pieces(page);
 
+        expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'bubbles' ]);
         expect(all).toHaveLength(10);
         expect(all.every(({ name, texture }) => name === 'hit-fx:WATER' && texture === 'hitfx-bubble')).toBe(true);
         expect(all.every((bubble) => distance(bubble, 670, 440) <= 30)).toBe(true);
@@ -265,11 +269,13 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
     test('Lyra: 8 leaves hit-fx:NATURE above the click', async ({ page }) => {
         await start(page, { leader: 'lyra' });
+        await recordEffects(page);
 
         await hitAt(page, 670, 440);
 
         const all = await pieces(page);
 
+        expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'leaves' ]);
         expect(all).toHaveLength(8);
         expect(all.every(({ name, texture }) => name === 'hit-fx:NATURE' && texture === 'hitfx-leaf')).toBe(true);
         expect(all.every(({ x, y }) => x >= 620 && x <= 720 && y >= 400 && y <= 430)).toBe(true);
@@ -278,6 +284,7 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
     test('Seraphine: a burst and 5 sparkles hit-fx:LIGHT', async ({ page }) => {
         await start(page, { leader: 'seraphine' });
+        await recordEffects(page);
 
         await hitAt(page, 670, 440);
 
@@ -285,6 +292,7 @@ test.describe('The effect of the leader element (HFX-01)', () => {
         const bursts = all.filter(({ texture }) => texture === 'hitfx-flash');
         const sparks = all.filter(({ texture }) => texture === 'hitfx-spark');
 
+        expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'flashes' ]);
         expect(all).toHaveLength(6);
         expect(all.every(({ name, blend }) => name === 'hit-fx:LIGHT' && blend === ADD)).toBe(true);
         expect(bursts).toHaveLength(1);
@@ -296,11 +304,13 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
     test('Vex: 7 puffs hit-fx:DARKNESS within 20 px', async ({ page }) => {
         await start(page, { leader: 'vex' });
+        await recordEffects(page);
 
         await hitAt(page, 670, 440);
 
         const all = await pieces(page);
 
+        expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'smoke' ]);
         expect(all).toHaveLength(7);
         expect(all.every(({ name, texture }) => name === 'hit-fx:DARKNESS' && texture === 'hitfx-smoke')).toBe(true);
         expect(all.every((puff) => distance(puff, 670, 440) <= 20)).toBe(true);
