@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClickerGame } from './ClickerGame';
+import { HitEffects } from './hitEffects';
 import { ApiError } from '../../application/ApiError';
 import { createAccountReset } from '../../application/accountReset/accountReset';
 import { createResetLegacy } from '../../application/accountReset/resetLegacy';
@@ -15,6 +16,17 @@ import { STORY_SCENES } from '../../domain/story/storyCatalog';
 
 vi.mock('phaser', () => ({
     Scene: class { constructor (key) { this.key = key; } }
+}));
+
+//  The hit effects record their calls here; their drawing is tested in hitEffects.test.js (spec hit-effects)
+vi.mock('./hitEffects', () => ({
+    HitEffects: vi.fn(function (...args)
+    {
+        this.args = args;
+        this.play = vi.fn(() => null);
+        this.recoil = vi.fn();
+        this.clear = vi.fn();
+    })
 }));
 
 //  The real wallet service over a mocked backend gateway: these scene tests cover scene and service together
@@ -110,6 +122,13 @@ const team = (ctx) =>
     ctx.scene.teamStrike(ctx.scene.currentTarget());
     ctx.scene.afterDamage();
 };
+//  The recording hit effects of a scene (spec hit-effects)
+const fx = (ctx) => ctx.scene.hitEffects;
+//  Heroes whose leader `id` has `element` (Kael stays in the roster unless he leads)
+const withLeader = (id, element) => ({
+    leaderId: id,
+    heroes: [ { ...heroEntry(id, { 0: 1 }), element }, ...(id === 'kael' ? [] : [ heroEntry('kael', { 0: 1 }) ]) ]
+});
 const atChapter = (chapter, ...args) => ({ ...progress(...args), chapter });
 
 const walletResponse = (coins = { gold: 2, silver: 14, copper: 37 }, drops = { 1: [3, 1, 5, 2, 4] }) => ({ wallet: coins, drops });
@@ -5675,6 +5694,21 @@ describe('ClickerGame hero team', () => {
         expect(ctx.texts.map((t) => [ t.text, t.style.color ])).toEqual([ [ '1', '#ffd35c' ], [ '2', '#7fd4ff' ] ]);
     });
 
+    it('the team strike adds no effect: one click with Lyra in slot 1 plays once', async () => {
+        const ctx = await open([ 'lyra', null, null, null ]);
+
+        ctx.click();
+
+        expect(ctx.texts.map((t) => [ t.text, t.style.color ])).toEqual([ [ '1', '#ffd35c' ], [ '2', ALLY_BLUE ] ]);
+        expect(fx(ctx).play.mock.calls.map(([ element ]) => element)).toEqual([ 'FIRE' ]);
+        expect(fx(ctx).recoil).toHaveBeenCalledTimes(1);
+
+        team(ctx);
+
+        expect(fx(ctx).play).toHaveBeenCalledTimes(1);
+        expect(fx(ctx).recoil).toHaveBeenCalledTimes(1);
+    });
+
     it('the team strike shows one light-blue 2 at x 740 in the damage font with the dark 10 px outline', async () => {
         const ctx = await open([ 'lyra', null, null, null ]);
 
@@ -6461,6 +6495,46 @@ describe('ClickerGame miniboss adds', () => {
             { x: 480, y: 360, width: 110, height: 125 },
             { x: 480, y: 540, width: 110, height: 125 }
         ]);
+    });
+
+    it('a hand click on Lacaio 1 plays at the pointer and recoils its body from 480', async () => {
+        const ctx = await addsScene();
+        const body = ctx.scene.addParts.get(1).body;
+
+        ctx.click({ x: 470, y: 350 });
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 470, 350 ] ]);
+        expect(fx(ctx).recoil.mock.calls).toEqual([ [ [ body ], 480 ] ]);
+    });
+
+    it('a click on no monster with Lacaio 2 as target plays at (480, 540)', async () => {
+        const ctx = await addsScene();
+
+        ctx.click({ x: 470, y: 530 });
+        fx(ctx).play.mockClear();
+        fx(ctx).recoil.mockClear();
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 480, 540 ] ]);
+        expect(fx(ctx).recoil.mock.calls.at(-1)).toEqual([ [ ctx.scene.addParts.get(2).body ], 480 ]);
+    });
+
+    it('a click that kills its add still recoils that add\'s body', async () => {
+        const ctx = await addsScene({ adds: [ { health: 1, defenseBuff: 30 }, ADD ] });
+        const body = ctx.scene.addParts.get(1).body;
+
+        ctx.click({ x: 470, y: 350 });
+
+        expect(ctx.scene.fight.adds[0].monster.dead).toBe(true);
+        expect(fx(ctx).recoil.mock.calls).toEqual([ [ [ body ], 480 ] ]);
+    });
+
+    it('a click on the miniboss recoils the main art, not an add', async () => {
+        const ctx = await addsScene();
+
+        ctx.click({ x: 670, y: 440 });
+
+        expect(fx(ctx).recoil.mock.calls).toEqual([ [ [ ctx.scene.monsterArt, ctx.scene.monsterBody ], 670 ] ]);
     });
 
     it('each add has a 100 x 8 bar with its top-left at (430, 279.5) and (430, 459.5)', async () => {
@@ -7432,5 +7506,237 @@ describe('ClickerGame story scenes', () => {
 
         expect(ctx.scene.paused).toBe(true);
         expect(ctx.control('.pause-menu').hidden).toBe(false);
+    });
+});
+
+describe('ClickerGame hit effects (spec hit-effects)', () => {
+    const testid = (ctx, id) => ctx.control(`[data-testid="${id}"]`);
+    const big = () => ({
+        ...progress(1, 'PHASE', 1),
+        definition: { ...definition, stages: definition.stages.map((stage) => ({ ...stage, monsterHealth: 1000 })) }
+    });
+
+    it('creates one HitEffects for the scene and gives it no random', async () => {
+        const ctx = await createScene();
+        const call = HitEffects.mock.calls.at(-1);
+
+        expect(call).toHaveLength(1);
+        expect(call[0]).toBe(ctx.scene);
+    });
+
+    it('a hand click on no monster plays FIRE at the main body centre (670, 440)', async () => {
+        const ctx = await createScene();
+
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 670, 440 ] ]);
+    });
+
+    it('a hand click on the monster plays at the pointer', async () => {
+        const ctx = await createScene();
+
+        ctx.click({ x: 700, y: 420 });
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 700, 420 ] ]);
+    });
+
+    it('the main monster recoils its art and its body from 670', async () => {
+        const ctx = await createScene();
+
+        ctx.click();
+
+        expect(fx(ctx).recoil.mock.calls).toEqual([ [ [ ctx.scene.monsterArt, ctx.scene.monsterBody ], 670 ] ]);
+        expect(ctx.scene.monsterBody).toBe(ctx.monster);
+    });
+
+    it.each([
+        [ 'kael', 'FIRE' ], [ 'orina', 'WATER' ], [ 'lyra', 'NATURE' ], [ 'seraphine', 'LIGHT' ], [ 'vex', 'DARKNESS' ]
+    ])('the leader\'s element picks the effect: %s plays %s', async (id, element) => {
+        const ctx = await createScene({ heroes: withLeader(id, element) });
+
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls[0][0]).toBe(element);
+    });
+
+    it('before the heroes load the effect is FIRE', async () => {
+        const ctx = await createScene({ heroes: new Promise(() => {}) });
+
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls).toEqual([ [ 'FIRE', 670, 440 ] ]);
+    });
+
+    it('a leader change between two clicks changes the effect', async () => {
+        const heroes = { leaderId: 'kael', heroes: [ heroEntry('kael', { 0: 1 }), { ...heroEntry('vex', { 0: 1 }), element: 'DARKNESS' } ] };
+        const ctx = await createScene({ heroes });
+
+        ctx.click();
+        heroesGateway.setLeader.mockResolvedValue({ leaderId: 'vex' });
+        await ctx.scene.heroes.setLeader('vex');
+        ctx.click();
+
+        expect(fx(ctx).play.mock.calls.map(([ element ]) => element)).toEqual([ 'FIRE', 'DARKNESS' ]);
+    });
+
+    it('Lyra\'s double click plays one effect and one recoil', async () => {
+        const ctx = await createScene({ heroes: withLeader('lyra', 'NATURE') });
+
+        ctx.dice.value = 0;
+        ctx.click();
+
+        //  Two critical hits (orange); Nature against the default Fire monster is resisted, so each shows 1, not the 2 of a Fire leader
+        expect(ctx.texts.map((text) => [ text.text, text.style.color ])).toEqual([ [ '1', '#ff8a1f' ], [ '1', '#ff8a1f' ] ]);
+        expect(fx(ctx).play.mock.calls.map(([ element ]) => element)).toEqual([ 'NATURE' ]);
+        expect(fx(ctx).recoil).toHaveBeenCalledTimes(1);
+    });
+
+    it('the effect plays before the strike', async () => {
+        const ctx = await createScene();
+        let seen = null;
+
+        fx(ctx).play.mockImplementation(() => {
+            seen = ctx.texts.length;
+            return null;
+        });
+        ctx.click();
+
+        expect(seen).toBe(0);
+        expect(ctx.texts).toHaveLength(1);
+    });
+
+    it('the killing click still plays its effect and its recoil', async () => {
+        const ctx = await createScene();
+        let clicks = 0;
+
+        while (!ctx.scene.monster.dead)
+        {
+            ctx.click();
+            clicks += 1;
+        }
+
+        expect(clicks).toBeGreaterThan(1);
+        expect(fx(ctx).play).toHaveBeenCalledTimes(clicks);
+        expect(fx(ctx).recoil.mock.calls.at(-1)).toEqual([ [ ctx.scene.monsterArt, ctx.scene.monsterBody ], 670 ]);
+    });
+
+    it('the auto click plays nothing', async () => {
+        const ctx = await createScene({ start: { ...progress(), chapter: 2 } });
+
+        ctx.scene.update(0, 500);
+
+        expect(ctx.scene.monster.health).toBeLessThan(10);
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('a skill plays nothing', async () => {
+        const heroes = { leaderId: 'kael', heroes: [ heroEntry('kael', { 1: 1 }, 1) ] };
+        const ctx = await createScene({ start: big(), heroes, autoClickOn: false, talents: [] });
+
+        ctx.scene.useSkill(1);
+
+        expect(ctx.scene.monster.health).toBeLessThan(1000);
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('a damage-over-time tick plays nothing', async () => {
+        const heroes = { leaderId: 'orina', heroes: [ heroEntry('orina', { 2: 1 }, 2) ] };
+        const ctx = await createScene({ start: big(), heroes, autoClickOn: false, talents: [] });
+
+        ctx.scene.useSkill(2);
+
+        const afterSkill = ctx.scene.monster.health;
+
+        for (let i = 0; i < 3; i++)
+        {
+            ctx.scene.update(0, 1000);
+        }
+
+        expect(ctx.scene.monster.health).toBeLessThan(afterSkill);
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('an ignored click plays nothing while the fight is paused', async () => {
+        const ctx = await createScene();
+
+        ctx.scene.pauseFight();
+        ctx.click();
+
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('an ignored click plays nothing while a hero screen is open', async () => {
+        const ctx = await createScene();
+
+        testid(ctx, 'hud-heroes').click();
+        await flush();
+        ctx.click();
+
+        expect(ctx.scene.heroUi.isOpen).toBe(true);
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('an ignored click plays nothing on a dead monster', async () => {
+        const ctx = await createScene();
+
+        ctx.scene.monster.hit(ctx.scene.monster.health);
+        ctx.scene.afterDamage();
+        fx(ctx).play.mockClear();
+        fx(ctx).recoil.mockClear();
+        ctx.click();
+
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+        expect(fx(ctx).recoil).not.toHaveBeenCalled();
+    });
+
+    it('a story scene holds clicks: no effect', async () => {
+        const ctx = await createScene();
+
+        ctx.scene.playStory(STORY_SCENES[0]);
+        ctx.click();
+
+        expect(ctx.scene.paused).toBe(true);
+        expect(fx(ctx).play).not.toHaveBeenCalled();
+    });
+
+    it('a new encounter clears the effects', async () => {
+        const ctx = await createScene();
+
+        fx(ctx).clear.mockClear();
+        ctx.scene.showEncounter(ctx.scene.session.encounter());
+
+        expect(fx(ctx).clear).toHaveBeenCalledTimes(1);
+    });
+
+    it('a boss timeout clears the effects', async () => {
+        const ctx = await createScene({ start: progress(1, 'MINIBOSS') });
+
+        fx(ctx).clear.mockClear();
+        ctx.scene.bossTimedOut();
+
+        expect(fx(ctx).clear).toHaveBeenCalledTimes(1);
+    });
+
+    it('the chapter end clears the effects', async () => {
+        const ctx = await createScene();
+
+        fx(ctx).clear.mockClear();
+        ctx.scene.showEncounter(null);
+
+        expect(fx(ctx).clear).toHaveBeenCalledTimes(1);
+    });
+
+    it('the shutdown clears the effects', async () => {
+        const ctx = await createScene();
+
+        fx(ctx).clear.mockClear();
+        ctx.eventHandlers.shutdown();
+
+        expect(fx(ctx).clear).toHaveBeenCalledTimes(1);
     });
 });
