@@ -3,6 +3,21 @@
 Todas as mudanças notáveis do Infinity Grove ficam neste arquivo.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.19.0] - 2026-12-18
+
+Efeitos de golpe (`hit-effects`): cada clique no monstro agora parece um golpe.
+
+### Adicionado
+
+- Cada clique da mão no monstro mostra o efeito do elemento do herói líder, no ponto onde o clique acerta: Fogo faz um corte com chamas, Água solta bolhas, Natureza solta folhas, Luz faz clarões e Escuridão solta fumaça.
+- O monstro atingido recua e volta ao lugar, com um breve tom avermelhado, como se levasse o golpe.
+- O clique duplo da Lyra mostra um único efeito e um único recuo.
+
+### Alterado
+
+- O clique automático, o golpe da equipe e as habilidades continuam sem efeito nem recuo.
+- No máximo 6 efeitos aparecem ao mesmo tempo, mesmo clicando muito rápido; a pausa e as cenas de história seguram os efeitos, e uma nova fase, o fim do capítulo ou o tempo esgotado do chefe os limpam.
+
 ## [0.18.0] - 2026-11-28
 
 Rankings (`rankings`): o jogo passa a ter quatro rankings dentro da tela, medidos pelo servidor.

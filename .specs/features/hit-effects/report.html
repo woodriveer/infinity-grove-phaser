@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efeitos de golpe</title>
+<style>
+:root { --bg:#faf7f2; --surface:#fff; --text:#2b2622; --muted:#6f655c; --line:#e4dcd1; --ok:#2f7a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1a17; --surface:#27231f; --text:#efe8df; --muted:#a99d90; --line:#3a342e; --ok:#6cc28c; } }
+* { box-sizing: border-box; }
+body { margin:0; padding:32px 16px 64px; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:920px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 12px; }
+.sub { color:var(--muted); margin:8px 0 0; }
+.verdict { display:inline-block; padding:4px 12px; border-radius:999px; background:var(--ok); color:var(--bg); font-weight:700; }
+table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:13px; color:var(--muted); font-weight:600; }
+td.n { font-variant-numeric:tabular-nums; }
+code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Efeitos de golpe (hit-effects)</h1>
+<p class="sub">Versão v0.19.0 · 18/12/2026 · <span class="verdict">CONCLUÍDO</span></p>
+
+<h2>Veredito</h2>
+<p>Todas as tarefas de <code>tasks.md</code> (T1 a T11) estão marcadas; a verificação de autoria do <code>test-engineer</code> não tem lacunas; a revisão do <code>ui-artist</code> está APROVADO (revisão 3, com a decisão do dono de manter a fumaça sobre a caixa provisória); tudo está em <code>origin/main</code>. Cada clique da mão no monstro mostra o efeito do elemento do líder (Fogo: corte em chamas; Água: bolhas; Natureza: folhas; Luz: clarões; Escuridão: fumaça) e o monstro recua como se levasse o golpe. O clique automático, a equipe e as habilidades não mostram efeito nem recuo. No máximo 6 efeitos vivem ao mesmo tempo; pausa e cenas de história seguram os efeitos.</p>
+<table>
+<tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Faixa de commits</td><td><code>ddc2b158~1..ebc6b5df</code> (23 commits, todos da feature: a especificação <code>ddc2b158</code>, o código <code>16883d71</code>, <code>523e8247</code>, <code>6b38a35a</code>, <code>72fb0e3a</code>, <code>8f507c82</code>, os testes, a autoria e as revisões de UI). A <code>main</code> recebeu outras features no mesmo período (refino de equipamento, lista de histórias vistas); os números de código abaixo foram limitados aos arquivos da feature (<code>git diff --numstat ddc2b158~1 ebc6b5df -- game backend</code>).</td></tr>
+<tr><td>Execução do CI citada</td><td>Tests workflow, run <b>50402261113</b>, commit <code>ebc6b5df</code>: success em todos os jobs (<code>mutants</code> ignorado). A execução de push em <code>main</code> do mesmo commit (run 50402255352) também terminou em success.</td></tr>
+<tr><td>Revisão de UI</td><td>APROVADO (<code>ui-review.html</code>, revisão 3)</td></tr>
+<tr><td>Deploy</td><td>O watcher tratou <code>ebc6b5df</code> (Worker republicado); produção verificada, sem erros de console nem falhas de API.</td></tr>
+</table>
+
+<h2>Verificação de autoria dos testes (test-engineer)</h2>
+<p>Nenhuma lacuna de critério de aceitação apontada; o achado F1 (um teste existente de <code>minibossAdds.spec.js</code> quebrava com o novo <code>HitEffects.destroy</code>) foi resolvido e a execução verde do ramo foi confirmada. Mutantes: desligados pelo dono (desde 18/12/2026); nenhum resultado do sensor é exigido ou citado para a revisão final. Execuções do ramo citadas em <code>tasks.md</code>: 50376739240 (T5) e 50397301711 (T8).</p>
+
+<h2>Código de produção (<code>git diff --numstat ddc2b158~1 ebc6b5df</code>)</h2>
+<table>
+<tr><th>Área</th><th>Arquivos</th><th>Adicionadas</th><th>Removidas</th></tr>
+<tr><td>Backend (<code>backend/src/main</code>)</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Jogo (<code>game/src</code> sem testes + <code>game/public/*.css</code>)</td><td class="n">3</td><td class="n">549</td><td class="n">0</td></tr>
+</table>
+<p class="sub">Arquivos: <code>adapters/phaser/hitEffects.js</code> (+281, novo), <code>domain/combat/hitEffects.js</code> (+212, novo), <code>adapters/phaser/ClickerGame.js</code> (+56/-0). Especificações, testes, o script de capturas de UI (<code>game/ui-review/hitEffects.shots.js</code>, +164) e imagens não contam como produção.</p>
+
+<h2>Código de teste</h2>
+<table>
+<tr><th>Suíte</th><th>Arquivos</th><th>Adicionadas</th><th>Removidas</th><th>Testes adicionados</th><th>Total após a execução (run 50402261113)</th></tr>
+<tr><td>Backend (<code>backend/src/test</code>)</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1497 (todos passaram)</td></tr>
+<tr><td>Unitário do jogo</td><td class="n">3</td><td class="n">1253</td><td class="n">0</td><td class="n">+68 (22 em <code>adapters/phaser/hitEffects.test.js</code>, 15 em <code>domain/combat/hitEffects.test.js</code>, 31 em <code>ClickerGame.test.js</code>)</td><td class="n">2893 (todos passaram)</td></tr>
+<tr><td>E2E (<code>game/e2e</code>)</td><td class="n">2</td><td class="n">779</td><td class="n">1</td><td class="n">+34 (todos em <code>hitEffects.spec.js</code>; <code>minibossAdds.spec.js</code> só teve uma asserção ajustada)</td><td class="n">954 (todos passaram)</td></tr>
+<tr><td>Scripts de deploy</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">306 (todos passaram)</td></tr>
+</table>
+<p class="sub">Testes adicionados contados por blocos <code>it(</code>/<code>test(</code> acrescentados no intervalo; os 34 do e2e conferem com os 34 casos de <code>hitEffects.spec.js</code> no JUnit do run.</p>
+
+<h2>Cobertura de testes unitários (run 50402261113)</h2>
+<table>
+<tr><th>Escopo</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td>Backend (JaCoCo), projeto inteiro</td><td class="n">98,61%</td><td class="n">93,91%</td></tr>
+<tr><td>Backend, arquivos alterados pela feature</td><td class="n" colspan="2">nenhum arquivo do backend foi alterado</td></tr>
+<tr><td>Jogo (Vitest v8), projeto inteiro</td><td class="n">98,75% (4903/4965)</td><td class="n">94,84% (2595/2736)</td></tr>
+<tr><td>Jogo: <code>adapters/phaser/hitEffects.js</code></td><td class="n">99,06% (106/107)</td><td class="n">88,88% (24/27)</td></tr>
+<tr><td>Jogo: <code>domain/combat/hitEffects.js</code></td><td class="n">100% (80/80)</td><td class="n">80,43% (37/46)</td></tr>
+<tr><td>Jogo: <code>adapters/phaser/ClickerGame.js</code></td><td class="n">98,08% (819/835)</td><td class="n">91,14% (381/418)</td></tr>
+<tr><td>Scripts de deploy (lcov), para referência</td><td class="n">98,47%</td><td class="n">96,79%</td></tr>
+</table>
+
+<h2>Cobertura do e2e (run 50402261113)</h2>
+<p>Linhas de código do jogo exercidas pela suíte Playwright (instrumentação istanbul; limite inferior, pois uma página recarregada no teste perde o que contou antes): projeto inteiro <b>93,78%</b> de linhas (4663/4972) e <b>77,69%</b> de ramos (1731/2228).</p>
+<table>
+<tr><th>Arquivo da feature</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td><code>adapters/phaser/hitEffects.js</code></td><td class="n">97,19% (104/107)</td><td class="n">81,25% (13/16)</td></tr>
+<tr><td><code>domain/combat/hitEffects.js</code></td><td class="n">100% (80/80)</td><td class="n">73,33% (33/45)</td></tr>
+<tr><td><code>adapters/phaser/ClickerGame.js</code></td><td class="n">94,13% (787/836)</td><td class="n">83,22% (268/322)</td></tr>
+</table>
+
+<h2>Cenários e2e da feature (<code>game/e2e/hitEffects.spec.js</code>, 34 de 34 passaram, shard 5/12)</h2>
+<table>
+<tr><th>Grupo</th><th>Cenários</th><th>Resultado</th></tr>
+<tr><td>O efeito do elemento do líder (HFX-01)</td><td class="n">12: Kael (9 peças, corte a -35 graus), Orina (10 bolhas), Lyra (8 folhas), Seraphine (clarão e 5 brilhos), Vex (7 baforadas), clique duplo da Lyra, clique em lugar sem monstro (com e sem arte), clique em combate de farm, troca de líder, clique real do mouse, fim do efeito no prazo</td><td>12 passaram</td></tr>
+<tr><td>O recuo (HFX-02)</td><td class="n">6: curva +10/-5/+2, tinta #ff8080, parada exata em 670, dois cliques seguidos sem passar de 680 ou 665, add recua de 480, clique que mata</td><td>6 passaram</td></tr>
+<tr><td>Só cliques da mão (HFX-03)</td><td class="n">8: clique automático, equipe, habilidade, dano por tempo, monstro morto, pausa, tela de herói e cena de história não mostram efeito</td><td>8 passaram</td></tr>
+<tr><td>Leve e organizado (HFX-04)</td><td class="n">8: sete cliques mantêm seis efeitos (54 peças), 7 texturas pré-desenhadas e nenhum emissor de partículas, pausa e cena de história seguram o efeito, nova fase, fim de capítulo e tempo esgotado do chefe limpam, o efeito nunca sorteia do dado do combate</td><td>8 passaram</td></tr>
+</table>
+
+<h2>Falhas que não vêm da feature</h2>
+<p>Nenhuma. Todos os jobs do run 50402261113 passaram na primeira tentativa (backend 1497, jogo unitário 2893, e2e 954 em 12 shards, deploy 306). O achado F1 da autoria (<code>minibossAdds.spec.js:130</code>) vinha da feature e foi corrigido antes desta versão.</p>
+
+<h2>Produção</h2>
+<p>Em <code>https://infinity-grove.yan-tapajos.workers.dev/</code> o Worker do commit <code>ebc6b5df</code> está no ar, o backend azul responde (<code>/api/health</code>, <code>/api/auth/refresh</code>, carteira, heróis, equipamento, talentos e progresso retornaram 200), o console não registrou erros e um clique no monstro de Fogo mostrou o clarão do golpe com o número de dano. O número de versão no canto inferior direito só passa a v0.19.0 depois do commit desta versão.</p>
+</main>
+</body>
+</html>
