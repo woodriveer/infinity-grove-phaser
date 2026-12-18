@@ -7605,6 +7605,20 @@ describe('ClickerGame hit effects (spec hit-effects)', () => {
         expect(ctx.texts).toHaveLength(1);
     });
 
+    it('the effect plays before the strike when the pointer is on the monster', async () => {
+        const ctx = await createScene();
+        let seen = null;
+
+        fx(ctx).play.mockImplementation(() => {
+            seen = ctx.texts.length;
+            return null;
+        });
+        ctx.click({ x: 700, y: 420 });
+
+        expect(seen).toBe(0);
+        expect(ctx.texts).toHaveLength(1);
+    });
+
     it('the killing click still plays its effect and its recoil', async () => {
         const ctx = await createScene();
         let clicks = 0;

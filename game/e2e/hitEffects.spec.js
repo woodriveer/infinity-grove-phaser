@@ -103,6 +103,30 @@ const pieces = (page) => scene(page, '(s) => s.children.list.filter((o) => o.nam
 const distance = (p, x, y) => Math.hypot(p.x - x, p.y - y);
 //  The recoil of the last hand click, moved about `ms` in at once (the loop sleeps, so nothing else moves it)
 const seekRecoil = (page, ms) => scene(page, `(s) => { [ ...s.hitEffects.recoils.values() ].forEach((entry) => entry.tween.seek(${ms}, 16.6, true)); }`);
+//  The recoil of the last hand click moved to `ms` (Phaser spends the first step of a seek on the start of the tween, hence the extra 16.6), then
+//  the counter, the art and the body as they stand
+const recoilAt = (page, ms) => scene(page, `(s) => {
+    const entry = [ ...s.hitEffects.recoils.values() ][0];
+
+    entry.tween.seek(${ms} + 16.6, 16.6, true);
+
+    return { counter: entry.tween.getValue(), x: s.monsterArt.x, bodyX: s.monsterBody.x, tinted: s.monsterArt.isTinted };
+}`);
+//  The curve of the spec (Q6): +10 at 40 ms, -5 at 80, +2 at 120, 0 at 160, straight lines between
+const specOffset = (ms) => {
+    const points = [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ];
+
+    if (ms <= 0 || ms >= 160)
+    {
+        return 0;
+    }
+
+    const next = points.findIndex(([ at ]) => at > ms);
+    const [ t0, v0 ] = points[next - 1];
+    const [ t1, v1 ] = points[next];
+
+    return v0 + ((v1 - v0) * (ms - t0)) / (t1 - t0);
+};
 
 const start = async (page, {
     chapter: campaignChapter = 5, stage = 1, encounter = 'PHASE', cleared = [ 5 ], team, leader = 'kael', stars = {},
@@ -391,6 +415,22 @@ test.describe('The recoil (HFX-02)', () => {
         expect(Math.min(...arts)).toBeGreaterThanOrEqual(665);
         expect(arts.at(-1)).toBe(670);
         expect(seen.every(({ bar }) => bar === 550)).toBe(true);
+    });
+
+    test('the art and the body follow the curve of the spec: +10 at 40 ms, -5 at 80, +2 at 120, tinted before 80', async ({ page }) => {
+        await start(page);
+
+        for (const ms of [ 20, 40, 60, 80, 100, 120, 140 ])
+        {
+            await hitAt(page, 670, 440);
+
+            const at = await recoilAt(page, ms);
+
+            expect(Math.abs(at.counter - ms)).toBeLessThanOrEqual(1);
+            expect(at.x).toBeCloseTo(670 + specOffset(at.counter), 3);
+            expect(at.bodyX).toBe(at.x);
+            expect(at.tinted).toBe(at.counter < 80);
+        }
     });
 
     test('the art is tinted #ff8080 at the click and not after the recoil', async ({ page }) => {
