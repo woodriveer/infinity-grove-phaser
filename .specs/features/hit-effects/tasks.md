@@ -1,0 +1,536 @@
+# Hit Effects Tasks
+
+## Execution Protocol (MANDATORY -- do not skip)
+
+Implement these tasks with the `tlc-spec-driven` skill: **activate it by name and follow its Execute flow and Critical Rules.** Do not search for skill files by filesystem path. The skill is the source of truth for the per-task cycle. This project has no Verifier: the `test-engineer` author check (T5) and the `ui-artist` review (T6) close Execute (`CLAUDE.md` § Agent team).
+
+**If the skill cannot be activated, STOP and tell the user - do not proceed without it.**
+
+---
+
+**Spec**: `.specs/features/hit-effects/spec.md`
+**Design**: `.specs/features/hit-effects/design.md`
+**Status**: Approved. The owner confirmed spec Q1 to Q16 on 2026-12-18 with no change.
+
+Rules for every task:
+
+- Paths are from the repository root `C:/Users/Internal.IT/Developer/infinity-grove-phaser`.
+- Before reading code, run `graphify query "<question>"` (CLAUDE.md § graphify); read raw files only for the lines the graph or this file located. After changing code, run `graphify update .`.
+- Read the files under **Read first** before editing. Line numbers drift: locate an edit by the quoted text or the test name when the line moved.
+- **Branch.** Every task works on the branch `ci/hit-effects` (spec Q16). The first task creates it: `git fetch origin && git switch -c ci/hit-effects origin/main`. Every later task starts with `git switch ci/hit-effects && git pull --rebase origin ci/hit-effects`. Push right after each commit: `git push origin HEAD:ci/hit-effects`. No task pushes to `main`; `gitops` merges once T5's CI run is green and T6 is APROVADO.
+- One task = one commit with the message under **Commit**, checked with `py -3 .claude/skills/tlc-spec-driven/scripts/check_commit.py --message "<msg>"`, ending with the line `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Add files by path only, never `git add -A` or `git add .`: the working tree holds the owner's files (`art/`, `PROMPTS_ASSETS_MONSTROS.md`, `.reversa/`) and `graphify-out/`, which no task stages.
+- Mark the task `[x]` in this file in the same commit and set its requirement rows in `spec.md` § Requirement Traceability to `Implementing`.
+- No existing test changes. If a test the task does not list fails, stop and report it to the orchestrator with `file:line`; do not change it.
+- A failing e2e test outside the file of the task is rerun alone twice with `--workers=1`; it counts as a load flake only when it passes both times. Run one Playwright file at a time, never the full e2e suite (CI runs it). No suite runs in the background.
+- Game style: 4-space indent, braces on their own line for functions and blocks with a body, `//  ` comments with two spaces, imports pointing inward only (AD-003: `domain` imports nothing from `adapters`). Files stay UTF-8.
+- The desktop is the target. No task adds phone behaviour.
+
+Shared vocabulary:
+
+- **C** is the hit point of an effect; **half** is `() => 0.5`; **zero** is `() => 0`.
+- A **piece** is one image of an effect, named `hit-fx:<ELEMENT>`.
+- `closeTo(v)` means `toBeCloseTo(v, 3)`.
+
+---
+
+## Test Coverage Matrix
+
+> Generated from codebase, project guidelines, and spec. Guidelines found: `CLAUDE.md` (unit + Playwright e2e for every player-visible behaviour; heavy suites only in CI), `.claude/agents/test-engineer.md` (author check, mutants with `scripts/sensor.mjs`), `game/vitest.config.js` (jsdom, `src/**/*.test.js`), `game/playwright.config.js` (Desktop Chrome, fake backend). No coverage thresholds; strong defaults apply.
+
+| Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
+| ---------- | ------------------ | -------------------- | ---------------- | ----------- |
+| Game domain (`hitEffects.js`) | unit | Every row of the spec Effect Table (start, end, tint, blend, duration, delay, ease), the random draw counts, every recoil point and the tint window; unknown element | `game/src/domain/combat/*.test.js` | `cd game && npx vitest run src/domain/combat/hitEffects.test.js` |
+| Phaser adapter (`hitEffects.js`) | unit | Bake once, images and tweens per piece, cap 6, recoil curve, restart, settle, destroyed targets, clear, default random, never `killTweensOf` on a target | `game/src/adapters/phaser/hitEffects.test.js` | `cd game && npx vitest run src/adapters/phaser/hitEffects.test.js` |
+| Game scene (`ClickerGame.js`) | unit | HFX-01 AC 6 to 10 and 12, HFX-02 AC 1 and 2 (targets and rest x), HFX-03 AC 1 to 4, HFX-04 AC 4 to 6 and 9; the unit-only edge cases | `game/src/adapters/phaser/ClickerGame.test.js` | `cd game && npm test` |
+| Player-visible behaviour | e2e | Every AC of HFX-01 to HFX-04 in Chrome except the unit-only ones named in spec § Edge Cases; every other edge case (L-039, L-099) | `game/e2e/hitEffects.spec.js` | `cd game && npx playwright test e2e/hitEffects.spec.js` |
+| UI review artifact | none | Reviewed by the `ui-artist` | `game/ui-review/hitEffects.shots.js` | `cd game && npm run ui:shots -- hitEffects` |
+
+## Gate Check Commands
+
+| Gate Level | When to Use | Command |
+| ---------- | ----------- | ------- |
+| Quick | T1 to T3 | `cd game && npm test && npm run build` |
+| E2E file | T4 | `cd game && npm test && npx playwright test e2e/hitEffects.spec.js` |
+| CI | T5 | `git push origin HEAD:ci/hit-effects` then `node scripts/ci-wait.mjs ci/hit-effects` (foreground, `timeout: 600000`) |
+
+---
+
+## Execution Plan
+
+### Phase 1: Game (game-dev)
+
+```
+T1 → T2 → T3
+```
+
+### Phase 2: Tests in the browser and author check (test-engineer)
+
+```
+T4 → T5
+```
+
+### Phase 3: UI review (ui-artist)
+
+```
+T6
+```
+
+---
+
+## Task Breakdown
+
+### Phase 1: Game
+
+#### T1: The look of a hand click as data [ ]
+
+**Owner**: game-dev
+**Goal**: A pure module gives the effect kind per element, every piece of an effect with its start, end and timing, and the recoil curve (HFX-01 AC 1 to 5 and 11, HFX-02 AC 1, 3 and 4, HFX-04 AC 8).
+**Where**: `game/src/domain/combat/hitEffects.js` (new)
+**Files**:
+- Also creates: `game/src/domain/combat/hitEffects.test.js`
+- Read first: spec § Effect Table; design § `hitEffects` (domain); `game/src/domain/combat/elements.js:1-10`; `game/src/domain/combat/monsterArt.js` (style of a pure visual module and its header comment)
+**Depends on**: None
+**Requirement**: HFX-01, HFX-02, HFX-04
+
+**Contract** (`hitEffects.js`, header comment `//  The look of a hand click (spec hit-effects): the effect of each element and the recoil of the monster hit. Pure JavaScript: no Phaser.`):
+
+```js
+import { DARKNESS, FIRE, LIGHT, NATURE, WATER } from './elements';
+
+export const HIT_EFFECT_KINDS = { [FIRE]: 'slash', [WATER]: 'bubbles', [NATURE]: 'leaves', [LIGHT]: 'flashes', [DARKNESS]: 'smoke' };
+export const HIT_EFFECT_DEPTH = 0.95;
+export const MAX_LIVE_HIT_EFFECTS = 6;
+export const HIT_TEXTURES = {
+    'hitfx-slash': { width: 160, height: 16 }, 'hitfx-flame': { width: 12, height: 16 }, 'hitfx-bubble': { width: 24, height: 24 },
+    'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 20, height: 20 },
+    'hitfx-smoke': { width: 40, height: 40 }
+};
+export const RECOIL = { points: [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ], durationMs: 160, tint: 0xff8080, tintMs: 80 };
+
+export const hitEffectKindOf = (element) => HIT_EFFECT_KINDS[element] ?? null;
+//  Piece = { texture, x, y, angle, scaleX, scaleY, alpha, tint (number | null), blend ('NORMAL' | 'ADD'),
+//            to: { x, y, angle, scaleX, scaleY, alpha }, duration, delay, ease }
+export const hitEffectPieces = (element, { x, y }, random) => { ... };   //  [] for an unknown element
+export const hitEffectLifetimeMs = (pieces) => { ... };                  //  max(delay + duration), 0 for []
+export const recoilOffsetAt = (ms) => { ... };                           //  0 at ms <= 0 and ms >= 160, linear between RECOIL.points
+export const recoilTinted = (ms) => ms >= 0 && ms < RECOIL.tintMs;
+```
+
+Pieces (degrees to radians with `Math.PI / 180`; `r` is one `random()` call, drawn in the order listed, piece by piece; `to` carries all six fields, an unchanged one repeating the start):
+
+- **FIRE**: piece 0 `{ texture: 'hitfx-slash', x, y, angle: -35, scaleX: 0.3, scaleY: 1, alpha: 1, tint: null, blend: 'NORMAL', to: { x, y, angle: -35, scaleX: 1.1, scaleY: 1, alpha: 0 }, duration: 260, delay: 0, ease: 'Cubic.easeOut' }` (no random). Then flames i = 0..7: `d = -64 + i * 128 / 7`, start `(x + d * cos(-35°), y + d * sin(-35°))`, `rDrift`, `rRise`: `to.x = start.x + (rDrift - 0.5) * 20`, `to.y = start.y - (30 + rRise * 20)`; texture `hitfx-flame`, angle 0 -> 0, scale 1 -> 0.3 (both axes), alpha 1 -> 0, tint `[ 0xff4500, 0xff8a1f, 0xffd35c ][i % 3]`, blend `NORMAL`, duration 380, delay `40 + 10 * i`, ease `Sine.easeOut`.
+- **WATER**: bubbles i = 0..9: `rAngle`, `rRadius`, `rScale`, `rDrift`, `rRise`; `a = 360 * rAngle`; start `(x + cos(a) * 30 * rRadius, y + sin(a) * 30 * rRadius)`; `s = 0.4 + 0.6 * rScale`; texture `hitfx-bubble`, angle 0 -> 0, scale s -> 1.2 s, alpha 0.9 -> 0, `to.x = start.x + (rDrift - 0.5) * 24`, `to.y = start.y - (40 + 30 * rRise)`, tint null, blend `NORMAL`, duration 500, delay `10 * i`, ease `Sine.easeOut`.
+- **NATURE**: leaves i = 0..7: `rX`, `rY`, `rAngle`, `rDrift`, `rFall`, `rSpin`; start `(x + (rX - 0.5) * 100, y - 10 - 30 * rY)`, angle `360 * rAngle` -> `angle + (rSpin >= 0.5 ? 180 : -180)`; texture `hitfx-leaf`, scale 1 -> 1, alpha 1 -> 0, `to.x = start.x + (rDrift - 0.5) * 50`, `to.y = start.y + 60 + 30 * rFall`, tint `[ 0x4caf50, 0x8bc34a, 0x2e7d32 ][i % 3]`, blend `NORMAL`, duration 650, delay `20 * i`, ease `Sine.easeIn`.
+- **LIGHT**: piece 0 `{ texture: 'hitfx-flash', x, y, angle: 0, scaleX: 0.3, scaleY: 0.3, alpha: 1, tint: null, blend: 'ADD', to: { x, y, angle: 0, scaleX: 1.4, scaleY: 1.4, alpha: 0 }, duration: 220, delay: 0, ease: 'Cubic.easeOut' }`. Then sparkles i = 0..4: `rAngle`, `rRadius`; `a = 360 * rAngle`; start `(x + cos(a) * (15 + 30 * rRadius), y + sin(a) * (15 + 30 * rRadius))`, to the same point; texture `hitfx-spark`, angle 0 -> 90, scale 0.2 -> 1, alpha 1 -> 0, tint null, blend `ADD`, duration 300, delay `30 + 40 * i`, ease `Sine.easeOut`.
+- **DARKNESS**: puffs i = 0..6: `rAngle`, `rRadius`, `rDistance`; `a = 360 * rAngle`; start `(x + cos(a) * 20 * rRadius, y + sin(a) * 20 * rRadius)`; `k = 25 + 20 * rDistance`; `to.x = start.x + cos(a) * k`, `to.y = start.y + sin(a) * k - 15`; texture `hitfx-smoke`, angle 0 -> 0, scale 0.5 -> 1.6, alpha 0.8 -> 0, tint `[ 0x2b2236, 0x463a58, 0x1a1420 ][i % 3]`, blend `NORMAL`, duration 600, delay `25 * i`, ease `Sine.easeOut`.
+
+**Steps**:
+
+1. Create the branch (Rules).
+2. Write `hitEffects.js` as in the Contract.
+3. Write `hitEffects.test.js` with the cases below.
+4. Run the gate.
+
+**Tests**: unit
+**Test cases** (`game/src/domain/combat/hitEffects.test.js`, `describe('hitEffects')`, C = (670, 440)):
+
+1. `maps the five elements to their kinds and anything else to null`: FIRE `slash`, WATER `bubbles`, NATURE `leaves`, LIGHT `flashes`, DARKNESS `smoke`; `'ICE'`, `undefined`, `null` -> `null`.
+2. `FIRE: the streak at C, angle -35, from scaleX 0.3 to 1.1 over 260 ms`: `hitEffectPieces('FIRE', C, half)` has length 9; piece 0 `toEqual` the streak object of the Contract with x 670, y 440.
+3. `FIRE: flame 0 starts at (617.574, 476.709) and rises 40 px`: piece 1: texture `hitfx-flame`, x closeTo 617.574, y closeTo 476.709, `to.x` closeTo 617.574, `to.y` closeTo 436.709, scaleX 1, scaleY 1, `to.scaleX` 0.3, `to.scaleY` 0.3, alpha 1, `to.alpha` 0, angle 0, `to.angle` 0, tint `0xff4500`, blend `NORMAL`, duration 380, delay 40, ease `Sine.easeOut`.
+4. `FIRE: flame 2 at (647.532, 455.732) is gold and flame 7 at (722.426, 403.291) is orange`: piece 3: x closeTo 647.532, y closeTo 455.732, tint `0xffd35c`, delay 60; piece 8: x closeTo 722.426, y closeTo 403.291, tint `0xff8a1f`, delay 110.
+5. `FIRE with zero: a flame drifts 10 px left and rises 30 px`: piece 1 `to.x` closeTo 607.574, `to.y` closeTo 446.709.
+6. `WATER: 10 bubbles from (655, 440) at scale 0.7 rising to y 385`: with half every piece: texture `hitfx-bubble`, x closeTo 655, y closeTo 440, scaleX 0.7, scaleY 0.7, alpha 0.9, `to` closeTo `{ x: 655, y: 385, scaleX: 0.84, scaleY: 0.84, alpha: 0, angle: 0 }`, tint null, blend `NORMAL`, duration 500, ease `Sine.easeOut`; delays `[ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 ]`. With zero: piece 0 x 670, y 440, scaleX 0.4, `to.scaleX` closeTo 0.48, `to.x` 658, `to.y` 400.
+7. `NATURE: 8 leaves from (670, 415) falling to y 490, turning +180`: with half every piece: texture `hitfx-leaf`, x 670, y 415, angle 180, `to` `{ x: 670, y: 490, angle: 360, scaleX: 1, scaleY: 1, alpha: 0 }`, alpha 1, blend `NORMAL`, duration 650, ease `Sine.easeIn`; tints `[ 0x4caf50, 0x8bc34a, 0x2e7d32, 0x4caf50, 0x8bc34a, 0x2e7d32, 0x4caf50, 0x8bc34a ]`; delays `[ 0, 20, 40, 60, 80, 100, 120, 140 ]`. With zero: piece 0 x 620, y 430, angle 0, `to.x` 595, `to.y` 490, `to.angle` -180.
+8. `LIGHT: the burst at C and 5 sparkles 30 px away`: with half: length 6; piece 0 `toEqual` the burst object of the Contract with x 670, y 440; pieces 1 to 5: texture `hitfx-spark`, x closeTo 640, y closeTo 440, `to.x` closeTo 640, `to.y` closeTo 440, angle 0, `to.angle` 90, scaleX 0.2, `to.scaleX` 1, alpha 1, `to.alpha` 0, tint null, blend `ADD`, duration 300, ease `Sine.easeOut`; delays `[ 30, 70, 110, 150, 190 ]`. With zero: piece 1 x 685, y 440.
+9. `DARKNESS: 7 puffs from (660, 440) spreading to (625, 425)`: with half every piece: texture `hitfx-smoke`, x closeTo 660, y closeTo 440, scaleX 0.5, alpha 0.8, `to` closeTo `{ x: 625, y: 425, scaleX: 1.6, scaleY: 1.6, alpha: 0, angle: 0 }`, blend `NORMAL`, duration 600, ease `Sine.easeOut`; tints `[ 0x2b2236, 0x463a58, 0x1a1420, 0x2b2236, 0x463a58, 0x1a1420, 0x2b2236 ]`; delays `[ 0, 25, 50, 75, 100, 125, 150 ]`.
+10. `an unknown element has no pieces`: `hitEffectPieces('ICE', C, half)` -> `[]`; the random mock is not called.
+11. `random is drawn 16, 50, 48, 10 and 21 times`: a `vi.fn(() => 0.5)` per element: FIRE 16, WATER 50, NATURE 48, LIGHT 10, DARKNESS 21 calls.
+12. `lifetimes: FIRE 490, WATER 590, NATURE 790, LIGHT 490, DARKNESS 750 ms`: `hitEffectLifetimeMs(hitEffectPieces(e, C, half))` for each; `hitEffectLifetimeMs([])` 0; every piece of every element has a `texture` that is a key of `HIT_TEXTURES` and a `to` with exactly the keys `x, y, angle, scaleX, scaleY, alpha`.
+13. `the recoil offset: +10 at 40, -5 at 80, +2 at 120, 0 at 160`: `recoilOffsetAt` of -10, 0, 20, 40, 60, 80, 100, 120, 140, 160, 1000 -> 0, 0, 5, 10, 2.5, -5, -1.5, 2, 1, 0, 0 (closeTo).
+14. `the recoil tint lasts from 0 to 80 ms`: `recoilTinted` of -1, 0, 79, 80, 160 -> false, true, true, false, false; `RECOIL.tint` `0xff8080`; `RECOIL.durationMs` 160; `HIT_EFFECT_DEPTH` 0.95; `MAX_LIVE_HIT_EFFECTS` 6; `Object.keys(HIT_TEXTURES)` has length 7.
+
+**Gate**: `cd game && npm test && npm run build`
+**Done when**:
+
+- [ ] The 14 cases pass with the values above; every existing test still passes.
+- [ ] Gate passes.
+
+**Commit**: `feat(game): describe the hit effect of each element as data`
+
+---
+
+#### T2: `HitEffects` draws the effects and the recoil with Phaser [ ]
+
+**Owner**: game-dev
+**Goal**: A Phaser adapter bakes the 7 textures once, draws each piece as an image with one tween, keeps at most 6 effects, runs a restartable recoil that ends at the rest x, and clears everything on demand (HFX-01 AC 1 to 5, 11 and 12, HFX-02 AC 1 and 3 to 5, HFX-04 AC 1, 8 and 9).
+**Where**: `game/src/adapters/phaser/hitEffects.js` (new)
+**Files**:
+- Also creates: `game/src/adapters/phaser/hitEffects.test.js`
+- Read first: design § `HitEffects`; `game/src/adapters/phaser/Splash.js:110-120` (`bake`); `game/node_modules/phaser/src/tweens/TweenManager.js:518` (`addCounter`), `game/node_modules/phaser/src/tweens/tween/BaseTween.js:507` (`stop`), `game/node_modules/phaser/src/tweens/tween/Tween.js:247` (`getValue`); T1's `hitEffects.js`
+**Depends on**: T1
+**Requirement**: HFX-01, HFX-02, HFX-04
+
+**Contract**:
+
+```js
+//  The hit effects of hand clicks and the recoil of the monster hit (spec hit-effects). Every piece is an image of a texture baked once
+//  per game, moved by exactly one tween, so the pause menu and the story scenes (tweens.paused) hold it. No particle emitter.
+import { HIT_EFFECT_DEPTH, HIT_TEXTURES, MAX_LIVE_HIT_EFFECTS, RECOIL, hitEffectKindOf, hitEffectPieces, recoilOffsetAt, recoilTinted } from '../../domain/combat/hitEffects';
+
+export class HitEffects
+{
+    constructor (scene, random = Math.random)   //  this.scene, this.random, this.live = [] (oldest first), this.recoils = new Map()
+    bake ()                                      //  draws each missing key of HIT_TEXTURES once
+    play (element, x, y)                         //  -> { element, kind, x, y, parts } | null
+    recoil (targets, restX)                      //  key targets[0]; restarts a running recoil of that key
+    clear ()                                     //  destroys every live effect, settles every recoil
+}
+```
+
+Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing key, then `generateTexture(key, width, height)` and `destroy()`; all coordinates in the texture's own box):
+
+- `hitfx-slash` (160 x 16): `fillStyle(0xff8a1f, 1)`, `fillPoints([ (0, 8), (80, 0), (160, 8), (80, 16) ], true)`; `fillStyle(0xfff4d6, 1)`, `fillPoints([ (12, 8), (80, 5), (148, 8), (80, 11) ], true)` (points as `{ x, y }`).
+- `hitfx-flame` (12 x 16): `fillStyle(0xffffff, 1)`, `fillCircle(6, 10, 6)`, `fillTriangle(0, 10, 12, 10, 6, 0)`.
+- `hitfx-bubble` (24 x 24): `fillStyle(0x4fb3ff, 0.35)`, `fillCircle(12, 12, 11)`; `lineStyle(2, 0xbfe9ff, 1)`, `strokeCircle(12, 12, 11)`; `fillStyle(0xffffff, 0.9)`, `fillCircle(8, 8, 3)`.
+- `hitfx-leaf` (18 x 10): `fillStyle(0xffffff, 1)`, `fillEllipse(9, 5, 18, 10)`; `lineStyle(1, 0x1b5e20, 1)`, `lineBetween(1, 5, 17, 5)`.
+- `hitfx-flash` (64 x 64): `fillStyle(0xfff3b0, 0.15)`, `fillCircle(32, 32, 32)`; `fillStyle(0xfff3b0, 0.3)`, `fillCircle(32, 32, 24)`; `fillStyle(0xffffff, 0.6)`, `fillCircle(32, 32, 16)`; `fillStyle(0xffffff, 1)`, `fillCircle(32, 32, 8)`.
+- `hitfx-spark` (20 x 20): `fillStyle(0xfff7c2, 1)`, `fillPoints([ (10, 0), (12.5, 7.5), (20, 10), (12.5, 12.5), (10, 20), (7.5, 12.5), (0, 10), (7.5, 7.5) ], true)`.
+- `hitfx-smoke` (40 x 40): `fillStyle(0xffffff, 0.25)`, `fillCircle(20, 20, 20)`; `fillStyle(0xffffff, 0.45)`, `fillCircle(20, 20, 14)`; `fillStyle(0xffffff, 0.7)`, `fillCircle(20, 20, 8)`.
+
+`play`, `recoil` and `clear` exactly as design § `HitEffects`. `play` creates each image with `scene.add.image(p.x, p.y, p.texture).setName(\`hit-fx:${element}\`).setDepth(HIT_EFFECT_DEPTH).setAngle(p.angle).setScale(p.scaleX, p.scaleY).setAlpha(p.alpha).setBlendMode(p.blend)` then `.setTint(p.tint)` only when `p.tint !== null`, and its tween `scene.tweens.add({ targets: image, ...p.to, duration: p.duration, delay: p.delay, ease: p.ease, onComplete })`. The recoil counter is `scene.tweens.addCounter({ from: 0, to: RECOIL.durationMs, duration: RECOIL.durationMs, onUpdate: (tween) => apply(tween.getValue()), onComplete })`; `apply(0)` runs right before it is added. `apply` skips a target whose `scene` is falsy (destroyed) and calls `setTint` / `clearTint` only on a target that has `setTint`.
+
+**Steps**:
+
+1. Write `hitEffects.js` as in the Contract.
+2. Write `hitEffects.test.js` with a fake scene (below) and the cases below.
+3. Run the gate.
+
+**Fake scene** (in the test file): `textures.exists(key)` reads a `Set` that `generateTexture(key, w, h)` fills and records `{ key, width, height }` in `baked`; `make.graphics` is a `vi.fn` returning an object whose `fillStyle`, `fillPoints`, `fillCircle`, `fillTriangle`, `fillEllipse`, `lineStyle`, `strokeCircle`, `lineBetween` are chainable `vi.fn`s and `destroy` a `vi.fn`; `add.image(x, y, key)` returns `{ x, y, key, scene: {}, name, depth, angle, scaleX, scaleY, alpha, tint: null, blend }` with chainable setters (`setName`, `setDepth`, `setAngle`, `setScale(sx, sy)`, `setAlpha`, `setBlendMode`, `setTint`) and `destroy: vi.fn(() => { image.scene = undefined; })`; `tweens.add` pushes its config into `tweens`; `tweens.addCounter` pushes `{ ...config, stop: vi.fn() }` into `counters` and returns it; `tweens.killTweensOf` is a `vi.fn`. A monster art fake is `{ x: 670, scene: {}, setTint: vi.fn(), clearTint: vi.fn() }`; a body fake `{ x: 670, scene: {} }`; an add body fake `{ x: 480, scene: {} }`. `step(counter, ms)` calls `counter.onUpdate({ getValue: () => ms })`.
+
+**Tests**: unit
+**Test cases** (`game/src/adapters/phaser/hitEffects.test.js`, `describe('HitEffects')`, random half unless named):
+
+1. `bakes the 7 textures with their sizes at the first play, once`: after `new HitEffects(scene, half)` `make.graphics` was not called; after `play('FIRE', 670, 440)` `baked` equals the 7 entries of `HIT_TEXTURES` (key, width, height); after a second `play` `baked` still has 7 entries; each graphics `destroy` was called once.
+2. `skips a texture that already exists`: the `Set` holds `hitfx-slash` before the first play -> `baked` has 6 entries, none `hitfx-slash`.
+3. `FIRE draws 9 images named hit-fx:FIRE at depth 0.95`: `images` length 9, every `name` `hit-fx:FIRE`, every `depth` 0.95; image 0: key `hitfx-slash`, x 670, y 440, angle -35, scaleX 0.3, scaleY 1, alpha 1, blend `NORMAL`, `setTint` never called on it; image 1: key `hitfx-flame`, tint `0xff4500`.
+4. `each image gets one tween with its end values, duration, delay and ease`: `tweens` length 9; `tweens[0]` `toMatchObject({ targets: images[0], x: 670, y: 440, angle: -35, scaleX: 1.1, scaleY: 1, alpha: 0, duration: 260, delay: 0, ease: 'Cubic.easeOut' })`; `tweens[8]` `toMatchObject({ targets: images[8], scaleX: 0.3, alpha: 0, duration: 380, delay: 110, ease: 'Sine.easeOut' })`.
+5. `LIGHT draws 6 images with blend ADD; WATER 10 bubbles; NATURE 8 leaves; DARKNESS 7 puffs`: four plays on fresh fakes -> image counts 6, 10, 8, 7; names `hit-fx:LIGHT`, `hit-fx:WATER`, `hit-fx:NATURE`, `hit-fx:DARKNESS`; every LIGHT blend `ADD`; every other blend `NORMAL`.
+6. `play returns the effect and keeps it live until its last image ends`: `play('WATER', 600, 400)` returns `{ element: 'WATER', kind: 'bubbles', x: 600, y: 400, parts }` with `parts` the 10 images; `live` has length 1; calling `onComplete` of tweens 0 to 8 destroys images 0 to 8 and leaves `live` length 1; `onComplete` of tween 9 -> `live` length 0; every image's `destroy` called once.
+7. `an unknown element draws nothing and returns null`: `play('ICE', 670, 440)` -> null; `images` empty; `make.graphics` not called; `live` empty.
+8. `a 7th effect destroys the oldest first`: 7 `play('FIRE', 670, 440)` -> `live` length 6; the 9 images of the first effect each `destroy` called once; `killTweensOf` called once with the first effect's `parts` array; no image of effects 2 to 7 destroyed; `images` length 63.
+9. `draws with Math.random by default`: `vi.spyOn(Math, 'random').mockReturnValue(0.5)`; `new HitEffects(scene)`; `play('WATER', 670, 440)` -> image 0 x closeTo 655; `Math.random` called 50 times; restore the spy.
+10. `the recoil starts at the rest x with the art tinted #ff8080`: `recoil([ art, body ], 670)` -> art.x 670, body.x 670, `art.setTint` last called with `0xff8080`; `counters` length 1, `toMatchObject({ from: 0, to: 160, duration: 160 })`.
+11. `the recoil follows the curve: 680 at 40 ms, 665 at 80, 672 at 120`: `step(counter, 40)` -> art.x 680 and body.x 680; `step(.., 80)` -> 665 and 665; `step(.., 120)` -> 672; `step(.., 20)` -> 675.
+12. `the tint holds until 80 ms and clears from 80 ms`: `step(.., 79)` -> `art.setTint` last called with `0xff8080` and `clearTint` not called since the reset of the mock; `step(.., 80)` -> `art.clearTint` called.
+13. `the recoil ends at exactly the rest x with no tint`: `step(.., 60)`, then `counter.onComplete()` -> art.x 670, body.x 670, `art.clearTint` called; `recoils.size` 0.
+14. `a second recoil of the same monster restarts it`: `recoil([ art, body ], 670)`; `step(first, 40)` (680); `recoil([ art, body ], 670)` -> `first.stop` called once; art.x 670; `counters` length 2; `recoils.size` 1; the second counter steps 40 -> 680.
+15. `two monsters recoil side by side`: `recoil([ art, body ], 670)`, `recoil([ addBody ], 480)` -> 2 counters, neither `stop` called; stepping the second to 40 -> addBody.x 490, art.x 670.
+16. `a destroyed target is not moved`: `recoil([ art, body ], 670)`; `body.scene = undefined`; `step(.., 40)` -> body.x 670, art.x 680.
+17. `the recoil never kills the tweens of its targets`: `play('FIRE', 670, 440)`, `recoil([ art, body ], 670)`, a second `recoil([ art, body ], 670)`, `clear()` -> every `killTweensOf` call's argument is an array of effect images (never `art`, `body`, nor an array holding them).
+18. `clear destroys every live effect and settles every recoil`: `play('FIRE', ..)`, `play('WATER', ..)`, `recoil([ art, body ], 670)`, `step(.., 40)`, `clear()` -> all 19 images `destroy` called once, `live` `[]`, `killTweensOf` called with each effect's `parts`, the counter's `stop` called once, art.x 670, body.x 670, `art.clearTint` called, `recoils.size` 0.
+19. `clear with nothing alive does nothing`: `clear()` on a new instance -> no throw, `killTweensOf` not called.
+
+**Gate**: `cd game && npm test && npm run build`
+**Done when**:
+
+- [ ] The 19 cases pass; every existing test still passes.
+- [ ] `git grep -n "particles\|createEmitter" game/src` prints nothing.
+- [ ] Gate passes.
+
+**Commit**: `feat(game): draw the hit effects and the recoil with tweens`
+
+---
+
+#### T3: A hand click shows the effect and the recoil [ ]
+
+**Owner**: game-dev
+**Goal**: `hitMonster` plays the leader's effect at the hit point and recoils the monster it hits, before the strike; nothing else plays one; every encounter change, boss timeout, chapter end and shutdown clears them (HFX-01 AC 6 to 10 and 12, HFX-02 AC 1, 2 and 7, HFX-03, HFX-04 AC 4 to 7 and 9).
+**Where**: `game/src/adapters/phaser/ClickerGame.js`
+**Files**:
+- Also changes: `game/src/adapters/phaser/ClickerGame.test.js`
+- Read first: design § `ClickerGame`; `ClickerGame.js:52` (`MONSTER`), `:64` (`ADD_BOXES`), `:232-245` (monster parts in `create`), `:278-285` (`shutdown` handler), `:1100-1121` (`clearAdds`), `:1389` (`leaderAttacker`), `:1646-1704` (`hitMonster` to `centreXOf`); `ClickerGame.test.js:1-60` (mocks), `:86` (`heroesResponse`), `:80-84` (`heroEntry`), `:117-271` (`createScene`), `:299-305` (leader change through `heroesGateway.setLeader`), `:1895` (pause on Esc), `:2471` (click with a hero screen open), `:3186` (skill use), `:3555-3600` (`ClickerGame Lyra double click`, `leaderOf`, the roll), `:4469` (`ClickerGame auto click`), `:5625` (`open` of `ClickerGame hero team`), `:6401-6425` (`addsDefinition`, `addsStart`, `addsScene`, `killAdd`, `partsOf`)
+**Depends on**: T2
+**Requirement**: HFX-01, HFX-02, HFX-03, HFX-04
+
+**Contract** (`ClickerGame.js`):
+
+- Import after `import { HeroUi } from './HeroUi';`: `import { HitEffects } from './hitEffects';`.
+- `create`, right after `this.monsterParts.forEach((part) => part.setAlpha(0));`:
+  ```js
+  //  The effect and the recoil of a hand click (spec hit-effects); they never draw from the combat roll
+  this.hitEffects = new HitEffects(this);
+  ```
+- `shutdown` handler: add `this.hitEffects.clear();` as its first line.
+- `clearAdds`: first statement `this.hitEffects.clear();` with the comment `//  Every effect and recoil goes with the encounter (spec hit-effects HFX-04)`.
+- `hitMonster`: the add branch becomes `this.chooseTarget(add.monster); this.showHitEffect(pointer.x, pointer.y, add.monster); this.strike(pointer.x, add.monster);`; the main branch `this.chooseTarget(this.monster); this.showHitEffect(pointer.x, pointer.y, this.monster); this.strike(pointer.x, this.monster);`; the last branch:
+  ```js
+  const target = this.currentTarget();
+  const centre = this.bodyCentreOf(target);
+
+  this.showHitEffect(centre.x, centre.y, target);
+  this.strike(this.centreXOf(target), target);
+  ```
+- New methods after `onMiniboss`:
+  ```js
+  //  The centre of the body of `monster`: where the effect of a click on no monster stands (spec hit-effects Q4)
+  bodyCentreOf (monster)
+  {
+      const add = this.fight?.addOf(monster);
+
+      return add ? { x: ADD_BOXES[add.slot].x, y: ADD_BOXES[add.slot].y } : { x: MONSTER.x, y: MONSTER.y };
+  }
+
+  //  The look of a hand click (spec hit-effects): the effect of the leader's element at (x, y) and the recoil of the monster it hits.
+  //  It runs before the strike, while an add the click kills still has its body. The auto click, the team and the skills never call it.
+  showHitEffect (x, y, monster)
+  {
+      this.hitEffects.play(this.leaderAttacker().element, x, y);
+
+      const add = this.fight?.addOf(monster);
+
+      if (add)
+      {
+          const parts = this.addParts.get(add.slot);
+
+          if (parts)
+          {
+              this.hitEffects.recoil([ parts.body ], ADD_BOXES[add.slot].x);
+          }
+
+          return;
+      }
+
+      this.hitEffects.recoil([ this.monsterArt, this.monsterBody ], MONSTER.x);
+  }
+  ```
+
+**Steps**:
+
+1. `ClickerGame.test.js`: after the `vi.mock('phaser', ...)` block add
+   ```js
+   //  The hit effects record their calls here; their drawing is tested in hitEffects.test.js (spec hit-effects)
+   vi.mock('./hitEffects', () => ({
+       HitEffects: vi.fn(function (...args)
+       {
+           this.args = args;
+           this.play = vi.fn(() => null);
+           this.recoil = vi.fn();
+           this.clear = vi.fn();
+       })
+   }));
+   ```
+   and `import { HitEffects } from './hitEffects';` with the other imports.
+2. Edit `ClickerGame.js` as in the Contract.
+3. Add `describe('ClickerGame hit effects (spec hit-effects)', ...)` at the end of `ClickerGame.test.js` with cases 1 to 20 below; add case 21 inside `describe('ClickerGame hero team')` (it needs its `open`) and cases 22 to 25 inside `describe('ClickerGame miniboss adds')` (they need `addsScene`).
+4. Run the gate.
+
+**Tests**: unit
+**Test cases** (`game/src/adapters/phaser/ClickerGame.test.js`; `fx(ctx)` = `ctx.scene.hitEffects`; `withLeader(id, element)` = `{ leaderId: id, heroes: [ { ...heroEntry(id, { 0: 1 }), element }, ...(id === 'kael' ? [] : [ heroEntry('kael', { 0: 1 }) ]) ] }`):
+
+1. `creates one HitEffects for the scene and gives it no random`: `HitEffects.mock.calls.at(-1)` `toEqual([ ctx.scene ])`.
+2. `a hand click on no monster plays FIRE at the main body centre (670, 440)`: `ctx.click()` (pointer 100, 100) -> `fx(ctx).play.mock.calls` `[ [ 'FIRE', 670, 440 ] ]`.
+3. `a hand click on the monster plays at the pointer`: `ctx.click({ x: 700, y: 420 })` -> `[ [ 'FIRE', 700, 420 ] ]`.
+4. `the main monster recoils its art and its body from 670`: `ctx.click()` -> `fx(ctx).recoil.mock.calls` `[ [ [ ctx.scene.monsterArt, ctx.scene.monsterBody ], 670 ] ]`; `ctx.scene.monsterBody` is `ctx.monster`.
+5. to 9. `the leader's element picks the effect: <id> plays <ELEMENT>`: one case each for `kael` FIRE, `orina` WATER, `lyra` NATURE, `seraphine` LIGHT, `vex` DARKNESS: `createScene({ heroes: withLeader(id, element) })`, `ctx.click()` -> `fx(ctx).play.mock.calls[0][0]` is the element.
+10. `before the heroes load the effect is FIRE`: `createScene({ heroes: new Promise(() => {}) })`, `ctx.click()` -> `[ [ 'FIRE', 670, 440 ] ]`.
+11. `a leader change between two clicks changes the effect`: heroes `{ leaderId: 'kael', heroes: [ heroEntry('kael', { 0: 1 }), { ...heroEntry('vex', { 0: 1 }), element: 'DARKNESS' } ] }`; `ctx.click()`; `heroesGateway.setLeader.mockResolvedValue({ leaderId: 'vex' })`; `await ctx.scene.heroes.setLeader('vex')`; `ctx.click()` -> elements of the two play calls `[ 'FIRE', 'DARKNESS' ]`.
+12. `Lyra's double click plays one effect and one recoil`: `createScene({ heroes: withLeader('lyra', 'NATURE') })`, `ctx.dice.value = 0` (the roll of `describe('ClickerGame Lyra double click')`), `ctx.click()` -> two orange `2` texts (`ctx.texts` colours `#ff8a1f`), `play` called once with `'NATURE'`, `recoil` called once.
+13. `the effect plays before the strike`: `fx(ctx).play.mockImplementation(() => { seen = ctx.texts.length; return null; })`; `ctx.click()` -> `seen` 0 and `ctx.texts` length 1 afterwards.
+14. `the killing click still plays its effect and its recoil`: start with `progress()` (monster of 10) and `COMBO` maxed; click until `ctx.scene.monster.dead` -> `play` called once per click including the last; the last `recoil` call targets `[ monsterArt, monsterBody ]`.
+15. `the auto click plays nothing`: `createScene({ start: { ...progress(), chapter: 2 } })` (auto click on by default), `ctx.scene.update(0, 500)` -> `ctx.scene.monster.health` below 10 (one auto click landed), `play` and `recoil` not called.
+16. `a skill plays nothing`: the setup of `uses the skill of slot 1 on the key 1` (`:3186`), `ctx.scene.useSkill(1)` -> monster health below its start, `play` and `recoil` not called.
+17. `a damage-over-time tick plays nothing`: the same setup with a skill that ticks (grep `tick` in `describe('ClickerGame skills')` for the one that lands ticks), `useSkill`, then `ctx.scene.update(0, 1000)` three times -> health falls, `play` and `recoil` not called.
+18. `an ignored click plays nothing: paused, hero screen open, dead monster`: three separate `it`s: (a) `ctx.scene.pauseFight()`, `ctx.click()`; (b) a hero screen opened as in `:2471`, `ctx.click()`; (c) monster killed (`ctx.scene.monster.hit(ctx.scene.monster.health); ctx.scene.afterDamage()`), `fx(ctx).play.mockClear()`, `ctx.click()` -> in each, `play` and `recoil` not called after the setup.
+19. `a story scene holds clicks: no effect`: `ctx.scene.playStory(STORY_SCENES[0])` (not awaited), `ctx.click()` -> `play` not called.
+20. `every encounter change, boss timeout, chapter end and shutdown clears the effects`: four separate `it`s, each after `fx(ctx).clear.mockClear()`: (a) `ctx.scene.showEncounter(ctx.scene.session.encounter())` -> `clear` called once; (b) a boss start `progress(1, 'MINIBOSS')`, `ctx.scene.bossTimedOut()` -> once; (c) `ctx.scene.showEncounter(null)` -> once; (d) `ctx.eventHandlers.shutdown()` -> once.
+21. (in `describe('ClickerGame hero team')`) `the team strike adds no effect: one click with Lyra in slot 1 plays once`: `open([ 'lyra', null, null, null ])`, `ctx.click()` -> gold `1` and light-blue `2` shown, `play` called once with `'FIRE'`, `recoil` once; `team(ctx)` -> still once each.
+22. (in `describe('ClickerGame miniboss adds')`) `a hand click on Lacaio 1 plays at the pointer and recoils its body from 480`: `addsScene()`, `const body = ctx.scene.addParts.get(1).body`, `ctx.click({ x: 470, y: 350 })` -> `play` `[ [ 'FIRE', 470, 350 ] ]`, `recoil` `[ [ [ body ], 480 ] ]`.
+23. `a click on no monster with Lacaio 2 as target plays at (480, 540)`: `ctx.click({ x: 470, y: 530 })` (choose Lacaio 2), `fx(ctx).play.mockClear()`, `ctx.click()` (100, 100) -> `play` `[ [ 'FIRE', 480, 540 ] ]`; last `recoil` targets `[ ctx.scene.addParts.get(2).body ]` with 480.
+24. `a click that kills its add still recoils that add's body`: `addsScene({ adds: [ { health: 1, defenseBuff: 30 }, ADD ] })`, `const body = ctx.scene.addParts.get(1).body`, `ctx.click({ x: 470, y: 350 })` -> the add is dead and `recoil` `[ [ [ body ], 480 ] ]`.
+25. `a click on the miniboss recoils the main art, not an add`: `ctx.click({ x: 670, y: 440 })` -> `recoil` `[ [ [ ctx.scene.monsterArt, ctx.scene.monsterBody ], 670 ] ]`.
+
+**Gate**: `cd game && npm test && npm run build`
+**Done when**:
+
+- [ ] The 25 cases (31 `it`s) pass; every existing test still passes unchanged.
+- [ ] Gate passes.
+- [ ] `graphify update .` run.
+
+**Commit**: `feat(game): show the hit effect and the recoil of a hand click`
+
+---
+
+### Phase 2: Tests in the browser and author check
+
+#### T4: The hit effects in the browser [ ]
+
+**Owner**: test-engineer
+**Goal**: Every player-visible AC and edge case of HFX-01 to HFX-04 (except the unit-only ones of spec § Edge Cases) is pinned in Chrome with the spec's values.
+**Where**: `game/e2e/hitEffects.spec.js` (new)
+**Files**:
+- Read first: spec § Effect Table, § Examples, § Edge Cases; `game/e2e/teamClickDamage.spec.js:1-145` (`scene`, `health`, `advance`, `texts`, `freeze`, `wake`, `recordShownMonsters`, `recordNumbers`, `startTeam`, `useSkill`, `strike`, `hitAt`, `clickAt`), `:254-275` (skill and damage-over-time scenarios); `game/e2e/minibossAddsTarget.spec.js:13-85` (`addsChapter`, `startAdds`); `game/e2e/support/leader.js` (`openLeaderList`); `game/e2e/support/game.js` (`openMainMenu`)
+**Depends on**: T3
+**Requirement**: HFX-01, HFX-02, HFX-03, HFX-04
+
+**Helpers** (in the file; copy `startTeam` as `start` with the same options and `startAdds` as they are, plus):
+
+- `pieces(page)`: `scene(page, '(s) => s.children.list.filter((o) => o.name?.startsWith("hit-fx:")).map((o) => ({ name: o.name, texture: o.texture.key, x: o.x, y: o.y, angle: o.angle, depth: o.depth, alpha: o.alpha, scaleX: o.scaleX }))')`.
+- `recordEffects(page)`: wraps `s.hitEffects.play` and `s.hitEffects.recoil` (as `recordNumbers` wraps `showDamage`) pushing `{ element, x, y, parts: result?.parts.length ?? 0 }` into `window.__plays` and `{ restX }` into `window.__recoils`; `plays(page)`, `recoils(page)` read them.
+- `recordX(page, read)`: `s.events.on('postupdate', () => window.__xs.push(<read>(s)))` with `read` a string such as `'(s) => ({ art: s.monsterArt.x, bar: s.monsterParts[1].x })'`; `xs(page)` reads `window.__xs`.
+- `distance(p, x, y)` = `Math.hypot(p.x - x, p.y - y)`.
+- `countRolls(page)`: after `openMainMenu` and before the login click, `page.evaluate` wraps `registry.get('services').random` with a counter in `window.__rolls` (the scene captures it at `create`).
+
+**Test cases** (`test.describe` per requirement; the loop sleeps unless the case says `stop: false`; Kael leads, FIRE monster of 1000 with art, chapter 5, unless named):
+
+`describe('The effect of the leader element (HFX-01)')`:
+1. `a real mouse click at (700, 420) plays the FIRE effect there` (`stop: false`): `recordEffects`, `clickAt(page, 700, 420)` -> poll `plays` length 1; `element` `FIRE`; `|x - 700| <= 1`, `|y - 420| <= 1`; `parts` 9.
+2. `Kael: 9 pieces hit-fx:FIRE, the streak at the click, angle -35` (X1): `hitAt(page, 670, 440)` -> 9 pieces, all `hit-fx:FIRE`, depth 0.95; exactly one `hitfx-slash` at (670, 440) with angle -35; 8 `hitfx-flame`, each `distance <= 65`.
+3. `Orina: 10 bubbles hit-fx:WATER within 30 px` (X2): leader `orina` -> 10 pieces `hit-fx:WATER`, texture `hitfx-bubble`, each `distance <= 30`.
+4. `Lyra: 8 leaves hit-fx:NATURE above the click` (X3): leader `lyra` -> 8 pieces `hit-fx:NATURE`, texture `hitfx-leaf`, each x in [620, 720] and y in [400, 430].
+5. `Seraphine: a burst and 5 sparkles hit-fx:LIGHT` (X4): leader `seraphine` -> 6 pieces `hit-fx:LIGHT`; one `hitfx-flash` at (670, 440); 5 `hitfx-spark` with `distance` in [15, 45].
+6. `Vex: 7 puffs hit-fx:DARKNESS within 20 px` (X5): leader `vex` -> 7 pieces `hit-fx:DARKNESS`, texture `hitfx-smoke`, each `distance <= 20`.
+7. `a click on no monster plays at the main body centre (670, 440)` (X6): `hitAt(page, 100, 100)` -> the `hitfx-slash` piece at (670, 440).
+8. `a leader change between two clicks changes the effect` (`stop: false`): `recordEffects`; `hitAt`; `openLeaderList(page)`, click `leader-entry-vex`, wait for the leader to be Vex (`scene(page, '(s) => s.heroes.leaderId()')` polls `vex`), close Equipe (click `hud-team`); `hitAt` -> `plays` elements `[ 'FIRE', 'DARKNESS' ]`.
+9. `Lyra's double click shows one effect` (X8): leader `lyra`, roll 0 -> `hitAt` -> orange (`#ff8a1f`) texts `[ '2', '2' ]`; 8 pieces `hit-fx:NATURE`; `plays` length 1.
+10. `an effect is gone within its lifetime` (`stop: false`): leader `lyra` (790 ms, the longest); `recordEffects`; `clickAt(page, 670, 440)` -> `plays[0].parts` 8; poll `pieces` length 0 within 2000 ms.
+
+`describe('The recoil (HFX-02)')`:
+11. `the art recoils right and stops at exactly 670; the bar does not move` (`stop: false`): `recordX(page, '(s) => ({ art: s.monsterArt.x, bar: s.monsterParts[1].x })')`; `clickAt(page, 670, 440)`; wait 400 ms -> max art in (670, 680]; min art >= 665; last art 670; every bar 550.
+12. `the art is tinted #ff8080 at the click and not after the recoil`: `hitAt` -> `s.monsterArt.isTinted` true and `s.monsterArt.tintTopLeft` `0xff8080`; `wake`; wait 400 ms -> `isTinted` false; `s.monsterArt.x` 670.
+13. `an add recoils from 480 and the main art stays at 670` (X10, `startAdds` with `stop: false`): `recordX(page, '(s) => ({ add: s.addParts.get(1)?.body.x, art: s.monsterArt.x })')`; `clickAt(page, 470, 350)`; wait 400 ms -> max add in (480, 490]; last add 480; every art 670.
+14. `two clicks 20 ms apart never push the art past 680 or 665` (`stop: false`): `recordX` art; `hitAt`; wait 20 ms; `hitAt`; wait 400 ms -> max <= 680, min >= 665, last 670.
+15. `a killing click: the fade ends and the next monster stands at 670 with no effect` (X12, health 1, `stop: false`): `recordShownMonsters`; `recordEffects`; `clickAt(page, 670, 440)` -> `plays` length 1; poll `shownMonsters` length 1 within 5000 ms with `{ health: 1, dead: false }`; then `s.monsterArt.x` 670, `s.monsterArt.alpha` 1, `pieces` `[]`.
+
+`describe('Only hand clicks (HFX-03)')`:
+16. `the auto click plays nothing` (X7): `autoClick: true`, `recordEffects`, `advance(page, 500)` -> health 999; `plays` `[]`; `recoils` `[]`; `pieces` `[]`; `s.monsterArt.x` 670.
+17. `the team strike adds no effect` (X11): `team: { boughtSlots: 1, allies: [ 'lyra', null, null, null ] }`, `recordEffects`, `hitAt` -> gold `[ '1' ]`, light-blue `[ '2' ]`; `plays` length 1 (`FIRE`); 9 pieces.
+18. `a skill adds no effect`: the setup of `teamClickDamage.spec.js` scenario at `:254` (skill 1), `recordEffects`, `useSkill(page, 1)` -> health below 1000; `plays` `[]`.
+19. `a damage-over-time tick adds no effect`: the setup of `teamClickDamage.spec.js:265` (skill 2 and its ticks), `recordEffects` -> health below 1000 after the ticks; `plays` `[]`.
+20. `a click with the pause menu open plays nothing`: `s.pauseFight()`, `recordEffects`, `hitAt` -> `plays` `[]`, `pieces` `[]`.
+21. `a click with a story scene open plays nothing`: `s.playStory(s.storyScenes.find((x) => x.id === 'prologue'))` (not awaited), `recordEffects`, `hitAt` -> `plays` `[]`.
+22. `a click with a hero screen open plays nothing`: open Equipe (`hud-team`), `recordEffects`, `hitAt` -> `plays` `[]`.
+23. `a click on a dead monster plays nothing`: health 1; `strike(page)` (kills, through the scene, no effect); `recordEffects`; `hitAt` -> `plays` `[]`.
+
+`describe('Light and tidy (HFX-04)')`:
+24. `seven clicks keep six effects: 54 pieces` (X9): 7 `hitAt(page, 670, 440)` -> `pieces` length 54; `s.hitEffects.live.length` 6.
+25. `the pause menu holds the effect; it ends after resume` (`stop: false`): `hitAt`; `s.pauseFight()` in the same `evaluate`; snapshot `pieces`; wait 600 ms -> `pieces` equal to the snapshot; `s.resumeFight()`; poll `pieces` length 0 within 3000 ms.
+26. `a story scene holds the effect; it ends after the scene closes` (`stop: false`, leader `lyra`): `hitAt` and `s.playStory(<prologue>)` in the same `evaluate`; snapshot; wait 600 ms -> equal; click `story-skip`; poll `pieces` length 0 within 3000 ms.
+27. `a new encounter clears the effects and the recoil`: `hitAt`; `s.showEncounter(s.session.encounter())` -> `pieces` `[]`; `s.monsterArt.x` 670; `s.monsterArt.isTinted` false.
+28. `a boss timeout clears the effects`: `encounter: 'MINIBOSS'`; `hitAt`; `s.bossTimedOut()` -> `pieces` `[]`; `s.monsterArt.x` 670.
+29. `the chapter end clears the effects`: `hitAt`; `s.showEncounter(null)` -> `pieces` `[]`.
+30. `the 7 textures are baked and no particle emitter exists`: `hitAt` -> each of `hitfx-slash`, `hitfx-flame`, `hitfx-bubble`, `hitfx-leaf`, `hitfx-flash`, `hitfx-spark`, `hitfx-smoke` passes `s.textures.exists`; `s.children.list.some((o) => o.type === 'ParticleEmitter')` false.
+31. `the effects never draw from the combat roll`: `start` with the auto click off and `countRolls` installed between `openMainMenu` and the login click; rolls before and after one `hitAt` -> `hand`; `s.switchAutoClick(true)`; rolls before and after `advance(page, 500)` (exactly one auto click) -> `auto`; `hand > 0` and `hand === auto`.
+
+**Tests**: e2e
+**Gate**: `cd game && npm test && npx playwright test e2e/hitEffects.spec.js`
+**Done when**:
+
+- [ ] The 31 scenarios pass with the exact values above.
+- [ ] Gate passes.
+
+**Commit**: `test(game): pin the hit effects and the recoil in the browser`
+
+---
+
+#### T5: Author check of the hit effects [ ]
+
+**Owner**: test-engineer
+**Goal**: Every AC, example and edge case maps to an exact assertion, the riskiest code kills its mutants, and the CI run of the branch head is green (the feature's test gate).
+**Where**: `.specs/features/hit-effects/tasks.md` (§ Author check, appended)
+**Files**:
+- Read first: `.claude/agents/test-engineer.md` (§ Author check), the spec, the tests of T1 to T4, `scripts/sensor.mjs` (format at its top), `CLAUDE.md` § Agent team 4, `.specs/features/team-click-damage/tasks.md` § Author check (layout)
+**Depends on**: T4
+**Requirement**: HFX-01, HFX-02, HFX-03, HFX-04
+
+**Steps**:
+
+1. Build the AC to assertion table (unit and e2e columns, `file:line`, exact value) covering HFX-01 AC 1 to 12, HFX-02 AC 1 to 7, HFX-03 AC 1 to 4, HFX-04 AC 1 to 9, X1 to X12 and every Edge Case (unit-only ones as spec § Edge Cases names them).
+2. Write a scratch `mutants.json` (not committed) with at least: (M1) `strike` calls `showHitEffect` (the auto click plays; T4 scenario 16); (M2) `RECOIL.points` peak `[ 40, 20 ]` (scenario 11); (M3) the recoil `onComplete` without the settle (art left at 670 + last offset; scenarios 11, 12); (M4) `MAX_LIVE_HIT_EFFECTS = 100` (scenario 24); (M5) `HIT_EFFECT_KINDS` WATER -> `leaves` (scenario 3); (M6) `clearAdds` without `this.hitEffects.clear()` (scenario 27); (M7) `new HitEffects(this, this.random)` (scenario 31); (M8) `recoil` restarting with `scene.tweens.killTweensOf(targets)` (scenario 15: the fade of a killing click never ends); (M9) `HIT_EFFECT_DEPTH = 1.5` (unit T2 case 3 and the ui review); (M10) `showHitEffect` called after `strike` (unit T3 cases 13 and 24).
+3. Push (`git push origin HEAD:ci/hit-effects`), run the mutants in CI: `gh workflow run tests.yml --ref ci/hit-effects -f mutants="$(cat mutants.json)" -f suites=false`, then `node scripts/ci-wait.mjs ci/hit-effects --event workflow_dispatch` (foreground, `timeout: 600000`).
+4. Run `node scripts/ci-wait.mjs ci/hit-effects` (foreground, `timeout: 600000`) for the push run of the branch head: every job green (backend, game unit, e2e 12 shards, deploy).
+5. Append § Author check with the table, the mutant results, the CI run ids and the suite totals; any surviving mutant, AC without an exact assertion or red job becomes a fix task listed there with its owner.
+
+**Tests**: e2e + unit (runs the suites in CI, writes no production code)
+**Gate**: `node scripts/ci-wait.mjs ci/hit-effects` exits 0
+**Done when**:
+
+- [ ] Every AC, example and edge case maps to a test; every mutant is killed or a fix task is listed; the CI run of the branch head is green.
+
+**Commit**: `test: author check of the hit effects`
+
+---
+
+### Phase 3: UI review
+
+#### T6: UI review of the five effects and the recoil [ ]
+
+**Owner**: ui-artist
+**Goal**: Each effect reads as its element (fire slash, water bubbles, falling leaves, flashes of light, smoke), stays under the damage numbers, never hides the monster's health bar or HP text, and the recoil reads as a blow (HFX-01, HFX-02, HFX-04 AC 1).
+**Where**: `game/ui-review/hitEffects.shots.js` (new)
+**Files**:
+- Also creates: `.specs/features/hit-effects/ui-review.html` (from `.claude/templates/ui-review.html`), `.specs/features/hit-effects/ui-review/*.png`
+- Read first: `game/ui-review/monsterArt.shots.js` (start of a fight with art), `game/ui-review/techDebtPolish.shots.js:50-60` (`tick`: loop asleep, `game.step(performance.now(), 0)` draws one frame), `game/ui-review/support/shots.js`, spec § Effect Table, § Examples
+**Depends on**: T5
+**Requirement**: HFX-01, HFX-02, HFX-04
+
+**How each canvas shot freezes an effect**: start the fight (chapter 5 stage 1 phase 1, FIRE phase monster of 1000 with its art, the leader named), put the loop to sleep, call `scene.hitMonster({ x: 670, y: 440 })`, then `scene.tweens.getTweens().forEach((t) => t.seek(<ms>))` (the effect pieces and the damage number move to that instant), then draw one frame with `game.step(performance.now(), 0)` and shoot. For the recoil shot seek the counter with `t.seek(40, 16.6, true)` so its `onUpdate` runs.
+
+**Shots** (desktop 1280 x 720 only):
+
+- `01-fire-slash`: Kael, seek 100 ms.
+- `02-water-bubbles`: Orina, seek 200 ms.
+- `03-nature-leaves`: Lyra, seek 300 ms.
+- `04-light-flashes`: Seraphine, seek 100 ms.
+- `05-darkness-smoke`: Vex, seek 250 ms.
+- `06-recoil-peak`: Kael, seek 40 ms (art at x 680, tinted `#ff8080`).
+- `07-rapid-clicks`: Kael, 10 hand clicks at (650 + 5 i, 430 + 3 i), seek 120 ms: 6 effects alive.
+- `08-critical-over-slash`: Kael, roll 0 (orange 48 px critical number), seek 100 ms: the number over the streak.
+- `09-add-hit`: chapter 11 miniboss with adds (`minibossAddsTarget.spec.js` fixture), Kael, a click at (470, 350) on Lacaio 1, seek 100 ms.
+- `10-no-art-monster`: an act 2 phase monster (chapter 6, placeholder box), Vex, seek 250 ms.
+
+**Check against**: spec § Effect Table (shape, colours, counts); each effect identifiable as its element at a glance; the effect never covers the health bar (y 281 to 297) or the HP text; the damage number stays readable over every effect (depth 0.95 under 1); the light flashes do not wash out the monster art; the smoke stays visible on the forest; the recoil shot shows a clear knock-back without the bar moving; shot 07 stays readable. Write each finding with the shot name.
+
+**Tests**: none (review artifact; findings become tasks)
+**Gate**: `cd game && npm run ui:shots -- hitEffects`
+**Done when**:
+
+- [ ] `ui-review.html` lists the 10 shots with `APROVADO`, or each finding as a new task in this file with its owner.
+
+**Commit**: `docs(ui): review the hit effects`
+
+---
+
+## Validation Tables
+
+### Task Granularity Check
+
+| Task | Scope | Status |
+| ---- | ----- | ------ |
+| T1 | One pure module and its tests | ✅ Granular |
+| T2 | One adapter class and its tests | ✅ Granular |
+| T3 | One scene path (`hitMonster`, `showHitEffect`, `clearAdds`, `create`) and its tests | ✅ Granular |
+| T4 | One new e2e file | ✅ Granular |
+| T5 | Check | ✅ |
+| T6 | Review | ✅ |
+
+### Diagram-Definition Cross-Check
+
+| Task | Depends On (task body) | Diagram Shows | Status |
+| ---- | ---------------------- | ------------- | ------ |
+| T1 | None | Phase 1 start | ✅ Match |
+| T2 | T1 | T1 → T2 | ✅ Match |
+| T3 | T2 | T2 → T3 | ✅ Match |
+| T4 | T3 (phase 1) | Phase 2 start | ✅ Match |
+| T5 | T4 | T4 → T5 | ✅ Match |
+| T6 | T5 (phase 2) | Phase 3 | ✅ Match |
+
+### Test Co-location Validation
+
+| Task | Code Layer Created/Modified | Matrix Requires | Task Says | Status |
+| ---- | --------------------------- | --------------- | --------- | ------ |
+| T1 | Game domain | unit | unit | ✅ OK |
+| T2 | Phaser adapter | unit | unit | ✅ OK |
+| T3 | Game scene | unit | unit | ✅ OK (its player-visible behaviour gets e2e in T4) |
+| T4 | E2E | e2e | e2e | ✅ OK |
+| T5 | check | - | e2e + unit runs | ✅ OK |
+| T6 | UI review artifact | none | none | ✅ OK |
