@@ -539,7 +539,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ## Author check (T5, test-engineer, 2026-12-18)
 
-**Status: OPEN.** One fix task (F1) is red in CI; T5 stays unticked until the CI run of the branch head is green.
+**Status: F1 resolved by the orchestrator's decision (option b); T5 is ticked when the CI run of the branch head is green.**
 
 ### Fix tasks
 
@@ -547,7 +547,9 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 | --- | --- | --- | --- |
 | F1 | game-dev (decision of the orchestrator: production or re-pin) | The existing `game/e2e/minibossAdds.spec.js:130` (`a dead add fades its body, bar, fill and text out over 500 ms ...`) fails with `TypeError: Cannot read properties of null (reading 'some')` at `:136`, in the push run of 2c81b00f (e2e shard 5/12, 3 of 3 attempts) and twice alone with `--workers=1 --retries=0` on this machine. Cause: the test calls `hitAt` 30 times on Lacaio 1 (`:133`); the 7th effect makes `HitEffects.destroy` (`game/src/adapters/phaser/hitEffects.js:259-263`) call `scene.tweens.killTweensOf(effect.parts)`, which runs `Tween.destroy()` (`node_modules/phaser/src/tweens/TweenManager.js:1062-1069`) and sets `targets = null`; the loop is asleep in the test, so the manager does not drop those tweens and `tweens.getTweens()` still returns them. The design table (Risks, "e2e files that filter tweens") judged this filter safe; it is not. The test is not listed in T4 and is not changed here. | CI run 50369091895 (push of 2c81b00f), "Failed tests" of `ci-wait` |
 
-Options for F1 (not decided here): (a) production: `destroy` calls `tween.stop()` on the tweens of the parts (`getTweensOf(parts)`) instead of `killTweensOf`, which keeps `targets` until the next frame; this contradicts T2 case 8 (`killTweensOf` called once with the parts array), so that unit case is re-pinned by the orchestrator; (b) re-pin `minibossAdds.spec.js:136` to `tween.targets?.some(...)` (an existing test, so the orchestrator authorises it). After either, the rest of the CI run must be green.
+**F1 resolved (orchestrator decision, 2026-12-18): option (b).** Production stays as is: `killTweensOf` is the normal Phaser call (`ClickerGame` uses it elsewhere); the destroyed tweens linger with null targets only because the e2e loop sleeps, so the fragile part was the old test's assumption. `game/e2e/minibossAdds.spec.js:136` now reads `tween.targets?.some(...)` (the only line of that file that iterates tween targets over all tweens; `:138` maps the targets of tweens the filter kept). Authorised by the orchestrator.
+
+Options considered for F1: (a) production: `destroy` calls `tween.stop()` on the tweens of the parts (`getTweensOf(parts)`) instead of `killTweensOf`, which keeps `targets` until the next frame; this contradicts T2 case 8 (`killTweensOf` called once with the parts array), so that unit case is re-pinned by the orchestrator; (b) re-pin `minibossAdds.spec.js:136` to `tween.targets?.some(...)` (an existing test, so the orchestrator authorises it). After either, the rest of the CI run must be green.
 
 ### Added by the author check (beyond T4 as written)
 
