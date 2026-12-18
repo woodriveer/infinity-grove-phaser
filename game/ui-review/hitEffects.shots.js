@@ -79,11 +79,11 @@ const crop = (page, testInfo, name) => page.screenshot({
 });
 
 const CASES = [
-    [ '01-fire-slash', { leader: 'kael' }, [ [ 670, 440 ] ], 100 ],
-    [ '02-water-bubbles', { leader: 'orina' }, [ [ 670, 440 ] ], 200 ],
-    [ '03-nature-leaves', { leader: 'lyra' }, [ [ 670, 440 ] ], 300 ],
-    [ '04-light-flashes', { leader: 'seraphine' }, [ [ 670, 440 ] ], 100 ],
-    [ '05-darkness-smoke', { leader: 'vex' }, [ [ 670, 440 ] ], 250 ]
+    [ '01-fire-slash', { leader: 'kael' }, [ [ 670, 489 ] ], 100 ],
+    [ '02-water-bubbles', { leader: 'orina' }, [ [ 670, 489 ] ], 200 ],
+    [ '03-nature-leaves', { leader: 'lyra' }, [ [ 670, 489 ] ], 300 ],
+    [ '04-light-flashes', { leader: 'seraphine' }, [ [ 670, 489 ] ], 100 ],
+    [ '05-darkness-smoke', { leader: 'vex' }, [ [ 670, 489 ] ], 250 ]
 ];
 
 for (const [ name, options, points, ms ] of CASES)
@@ -100,14 +100,36 @@ for (const [ name, options, points, ms ] of CASES)
 test('01c-fire-slash-start', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'PC only');
     await start(page);
-    await hitAndStep(page, [ [ 670, 440 ] ], 30);
+    await hitAndStep(page, [ [ 670, 489 ] ], 30);
     await crop(page, testInfo, '01c-fire-slash-start-crop');
+});
+
+test('01d-fire-slash-fade', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'PC only');
+    await start(page);
+    await hitAndStep(page, [ [ 670, 489 ] ], 200);
+    await crop(page, testInfo, '01d-fire-slash-fade-crop');
+});
+
+test('06b-recoil-tint-end', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'PC only');
+    await start(page);
+    console.log('tint-end', await hitAndStep(page, [ [ 670, 489 ] ], 60));
+    await shot(page, testInfo, '06b-recoil-tint-end');
+});
+
+test('11-click-beside', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'PC only');
+    await start(page);
+    await hitAndStep(page, [ [ 100, 100 ] ], 100);
+    await shot(page, testInfo, '11-click-beside');
+    await crop(page, testInfo, '11-click-beside-crop');
 });
 
 test('06-recoil-peak', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'PC only');
     await start(page);
-    console.log('recoil', await hitAndStep(page, [ [ 670, 440 ] ], 40));
+    console.log('recoil', await hitAndStep(page, [ [ 670, 489 ] ], 40));
     await shot(page, testInfo, '06-recoil-peak');
 });
 
@@ -121,7 +143,7 @@ test('07-rapid-clicks', async ({ page }, testInfo) => {
 test('08-critical-over-slash', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'PC only');
     await start(page, { roll: 0 });
-    await hitAndStep(page, [ [ 670, 440 ] ], 100);
+    await hitAndStep(page, [ [ 670, 489 ] ], 100);
     await shot(page, testInfo, '08-critical-over-slash');
 });
 
