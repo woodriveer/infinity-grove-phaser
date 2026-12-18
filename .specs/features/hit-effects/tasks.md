@@ -362,7 +362,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 
 ### Phase 2: Tests in the browser and author check
 
-#### T4: The hit effects in the browser [ ]
+#### T4: The hit effects in the browser [x]
 
 **Owner**: test-engineer
 **Goal**: Every player-visible AC and edge case of HFX-01 to HFX-04 (except the unit-only ones of spec § Edge Cases) is pinned in Chrome with the spec's values.
@@ -425,8 +425,8 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 **Gate**: `cd game && npm test && npx playwright test e2e/hitEffects.spec.js`
 **Done when**:
 
-- [ ] The 31 scenarios pass with the exact values above.
-- [ ] Gate passes.
+- [x] The 31 scenarios pass with the exact values above.
+- [x] Gate passes.
 
 **Commit**: `test(game): pin the hit effects and the recoil in the browser`
 
