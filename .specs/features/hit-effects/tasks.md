@@ -897,11 +897,11 @@ for (let i = 0; i < 8; i++)
 **Gate**: `cd game && npm test`
 **Done when**:
 
-- [ ] Cases 1 to 8 pass with the values above; every other existing test passes unchanged.
-- [ ] `git grep -n "fillStyle(0xffffff, 0.6)" game/src` prints nothing (the old middle ring is gone).
-- [ ] `git grep -n "particles\|createEmitter" game/src` prints nothing.
-- [ ] `git diff --stat HEAD~1 HEAD -- game/e2e game/ui-review game/src/adapters/phaser/ClickerGame.js game/src/adapters/phaser/ClickerGame.test.js` prints nothing.
-- [ ] Gate passes; `graphify update .` run; the commit is pushed to `origin/ci/hit-effects-polish`.
+- [x] Cases 1 to 8 pass with the values above; every other existing test passes unchanged.
+- [x] `git grep -n "fillStyle(0xffffff, 0.6)" game/src` prints nothing (the old middle ring is gone).
+- [x] `git grep -n "particles\|createEmitter" game/src` prints nothing.
+- [x] `git diff --stat HEAD~1 HEAD -- game/e2e game/ui-review game/src/adapters/phaser/ClickerGame.js game/src/adapters/phaser/ClickerGame.test.js` prints nothing.
+- [x] Gate passes; `graphify update .` run; the commit is pushed to `origin/ci/hit-effects-polish`. (graphify updated in the main checkout after the merge)
 
 **Commit**: `fix(game): vary the fire flames and soften the darkness smoke`
 
