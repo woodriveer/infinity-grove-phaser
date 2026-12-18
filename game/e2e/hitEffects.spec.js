@@ -129,7 +129,7 @@ const specOffset = (ms) => {
 };
 
 const start = async (page, {
-    chapter: campaignChapter = 5, stage = 1, encounter = 'PHASE', cleared = [ 5 ], team, leader = 'kael', stars = {},
+    chapter: campaignChapter = 5, stage = 1, encounter = 'PHASE', completed, cleared = [ 5 ], team, leader = 'kael', stars = {},
     monster = monsterOf('FIRE'), health: monsterHealth = 1000, roll, stop = true, autoClick = false, countRolls = false
 } = {}) => {
     const copies = {
@@ -141,7 +141,7 @@ const start = async (page, {
         users: { yan: 'secret123' },
         definition: chapter(monster, monsterHealth),
         cards: { yan: { leader, cleared, copies } },
-        progress: { yan: { chapter: campaignChapter, stage, encounter, phase: 1 } },
+        progress: { yan: { chapter: campaignChapter, stage, encounter, phase: 1, ...(completed && { completed }) } },
         wallets: { yan: 0 },
         team: team ? { yan: team } : {}
     });
@@ -366,6 +366,24 @@ test.describe('The effect of the leader element (HFX-01)', () => {
         await hitAt(page, 670, 440);
 
         expect((await plays(page)).map(({ element }) => element)).toEqual([ 'FIRE', 'DARKNESS' ]);
+    });
+
+    test('a hand click in a farm fight plays the effect and the recoil as in the campaign', async ({ page }) => {
+        await start(page, { completed: true, encounter: 'CHAPTER_BOSS', stop: false });
+        await page.getByTestId('hud-farm').click();
+        await page.getByTestId('farm-entry-miniboss-1').click();
+        await expect(page.locator('.stage-hud')).toHaveText('Rever chefe: Miniboss 1');
+        await freeze(page);
+        await recordEffects(page);
+
+        await hitAt(page, 700, 420);
+
+        const played = await plays(page);
+
+        expect(played).toHaveLength(1);
+        expect(played[0]).toMatchObject({ element: 'FIRE', x: 700, y: 420, parts: 9 });
+        expect(await recoils(page)).toEqual([ { restX: 670 } ]);
+        expect(await pieces(page)).toHaveLength(9);
     });
 
     test('Lyra\'s double click shows one effect and one recoil', async ({ page }) => {
