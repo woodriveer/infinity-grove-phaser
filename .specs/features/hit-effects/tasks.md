@@ -534,3 +534,93 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 | T4 | E2E | e2e | e2e | ✅ OK |
 | T5 | check | - | e2e + unit runs | ✅ OK |
 | T6 | UI review artifact | none | none | ✅ OK |
+
+---
+
+## Author check (T5, test-engineer, 2026-12-18)
+
+**Status: OPEN.** One fix task (F1) is red in CI; T5 stays unticked until the CI run of the branch head is green.
+
+### Fix tasks
+
+| # | Owner | Finding | Evidence |
+| --- | --- | --- | --- |
+| F1 | game-dev (decision of the orchestrator: production or re-pin) | The existing `game/e2e/minibossAdds.spec.js:130` (`a dead add fades its body, bar, fill and text out over 500 ms ...`) fails with `TypeError: Cannot read properties of null (reading 'some')` at `:136`, in the push run of 2c81b00f (e2e shard 5/12, 3 of 3 attempts) and twice alone with `--workers=1 --retries=0` on this machine. Cause: the test calls `hitAt` 30 times on Lacaio 1 (`:133`); the 7th effect makes `HitEffects.destroy` (`game/src/adapters/phaser/hitEffects.js:259-263`) call `scene.tweens.killTweensOf(effect.parts)`, which runs `Tween.destroy()` (`node_modules/phaser/src/tweens/TweenManager.js:1062-1069`) and sets `targets = null`; the loop is asleep in the test, so the manager does not drop those tweens and `tweens.getTweens()` still returns them. The design table (Risks, "e2e files that filter tweens") judged this filter safe; it is not. The test is not listed in T4 and is not changed here. | CI run 50368862297 era push run of 2c81b00f; log "Failed tests" of `ci-wait` |
+
+Options for F1 (not decided here): (a) production: `destroy` calls `tween.stop()` on the tweens of the parts (`getTweensOf(parts)`) instead of `killTweensOf`, which keeps `targets` until the next frame; this contradicts T2 case 8 (`killTweensOf` called once with the parts array), so that unit case is re-pinned by the orchestrator; (b) re-pin `minibossAdds.spec.js:136` to `tween.targets?.some(...)` (an existing test, so the orchestrator authorises it). After either, the rest of the CI run must be green.
+
+### Added by the author check (beyond T4 as written)
+
+- `hitEffects.spec.js`: `kind` of each effect asserted in the five element scenarios (M5 survived without it); `the art and the body follow the curve of the spec` (M2 survived the sampled scenario: frames sampled by `postupdate` miss the peak on a slow runner); `a hand click in a farm fight ...` (spec Edge Case, no scenario in T4).
+- `ClickerGame.test.js`: `the effect plays before the strike when the pointer is on the monster` (M10b survived: case 13 clicks on no monster).
+
+### AC to assertion table
+
+U = unit, E = e2e (`game/e2e/hitEffects.spec.js`). Domain = `game/src/domain/combat/hitEffects.test.js`, Adapter = `game/src/adapters/phaser/hitEffects.test.js`, Scene = `game/src/adapters/phaser/ClickerGame.test.js`.
+
+| AC | Unit (file:line, exact value) | E2E (line, exact value) |
+| --- | --- | --- |
+| HFX-01 AC1 FIRE 9 pieces `hit-fx:FIRE` (X1) | Domain:26 streak `toEqual` object, 9 pieces; :37 flame 0 (617.574, 476.709); Adapter:128 9 images named `hit-fx:FIRE` | :257 9 pieces, depth 0.95, streak (670, 440) angle -35, 8 flames within 65 px with tints `[0xff4500, 0xff8a1f, 0xffd35c]` by i mod 3, kind `slash`; :241 real click (700, 420), parts 9 |
+| AC2 WATER 10 (X2) | Domain:83 10 bubbles (655, 440), scale 0.7, `to.y` 385; Adapter:162 | :280 10 `hit-fx:WATER` within 30 px, kind `bubbles` |
+| AC3 NATURE 8 (X3) | Domain:116 8 leaves (670, 415) to y 490, +180; Adapter:162 | :294 8 `hit-fx:NATURE`, x in [620, 720], y in [400, 430], tints by i mod 3, kind `leaves` |
+| AC4 LIGHT 6 (X4) | Domain:148 burst + 5 sparkles, delays `[30..190]`; Adapter:162 blend ADD | :309 6 `hit-fx:LIGHT`, burst (670, 440), 5 sparks 15 to 45 px, blend ADD (1), kind `flashes` |
+| AC5 DARKNESS 7 (X5) | Domain:185 7 puffs (660, 440) to (625, 425); Adapter:162 | :329 7 `hit-fx:DARKNESS` within 20 px, tints by i mod 3, kind `smoke` |
+| AC6 effect at the pointer (X1, X10) | Scene:7489 `[ 'FIRE', 700, 420 ]`; Scene:6469 add `[ 'FIRE', 470, 350 ]` | :241 (700, 420 within 1 px); :469 add click (470, 350) |
+| AC7 effect at the body centre (X6) | Scene:7481 `[ 'FIRE', 670, 440 ]`; Scene:6479 `[ 'FIRE', 480, 540 ]` | :344 streak at (670, 440) |
+| AC8 leader change | Scene:7524 `[ 'FIRE', 'DARKNESS' ]` | :356 plays `[ 'FIRE', 'DARKNESS' ]` after Orina... Vex chosen in the leader list |
+| AC9 FIRE before heroes load | Scene:7516 `[ [ 'FIRE', 670, 440 ] ]` | unit only (spec § Edge Cases, L-099) |
+| AC10 Lyra double click one effect (X8) | Scene:7536 two `1` orange, `play` once, `recoil` once | :389 orange `[ '1', '1' ]`, health 998, 8 `hit-fx:NATURE`, plays 1, recoils 1 |
+| AC11 depth 0.95 and lifetimes | Domain:230 lifetimes 490/590/790/490/750; Domain:258 `HIT_EFFECT_DEPTH` 0.95; Adapter:128 depth 0.95, :181 destroy on last tween | :257 depth 0.95; :407 Lyra effect gone within 2000 ms, parts 8 |
+| AC12 unknown element: no effect, recoil stays | Domain:14 and :208 null / `[]`; Adapter:205 null, nothing drawn | unit only (no hero has another element) |
+| HFX-02 AC1 main recoil +10/-5/+2/0 (X1) | Domain:250 offsets; Adapter:269 680, 665, 672 | :438 art and body = 670 + spec curve at 20, 40, 60, 80, 100, 120, 140 ms (3 digits); :421 max in (670, 680], min >= 665, last 670 |
+| AC2 add recoils from 480, main stays (X10) | Scene:6469 `[ [ [ body ], 480 ] ]`; Scene:6501 main art for a click on the miniboss | :469 add max in (480, 490], last 480, art always 670 |
+| AC3 tint #ff8080 until 80 ms | Domain:258 `RECOIL.tint` 0xff8080, tint window 0..80; Adapter:254, :289 | :438 `isTinted === (counter < 80)`; :454 `tintTopLeft` 0xff8080 at the click, `isTinted` false after |
+| AC4 ends at rest x, no tint | Adapter:308 x 670, `clearTint`, `recoils.size` 0 | :421 last art 670; :454 x 670, not tinted |
+| AC5 restart, never past +10/-5 | Adapter:326 `first.stop` once, art 670 | :486 two clicks 20 ms apart: max <= 680, min >= 665, last 670 |
+| AC6 bar/text/marker/numbers do not move | Scene:7497 targets are art and body only | :421 bar x 550 on every frame |
+| AC7 killing click (X12) | Scene:7576 `play` per click, last `recoil` on art and body | :502 `plays` 1, next monster `{ health: 1, dead: false }`, art x 670, alpha 1, no pieces |
+| HFX-03 AC1 auto click (X7) | Scene:7577 | :518 health 999, plays/recoils/pieces `[]`, art 670 |
+| AC2 team strike (X11) | Scene:5666 `play` once `'FIRE'`, still once after `team` | :531 gold `[ '1' ]`, light-blue `[ '2' ]`, one FIRE play, 9 pieces |
+| AC3 skill and tick | Scene:7587, :7598 | :547, :559 health < 1000, plays/recoils/pieces `[]` |
+| AC4 ignored clicks | Scene:7616, :7626, :7652 (pause, hero screen, dead), :7651 story | :572 pause, :584 story, :597 hero screen, :610 dead monster: plays/recoils/pieces `[]` |
+| HFX-04 AC1 7th effect (X9) | Adapter:216 oldest destroyed, `killTweensOf(parts)`, 63 images | :628 54 pieces, `live.length` 6 |
+| AC2 pause holds | Scene (pause path is `tweens.paused`, Adapter:128 one tween per image) | :640 snapshot after 600 ms equals the first (9 pieces), gone within 3000 ms after resume |
+| AC3 story holds | same | :658 8 pieces held 600 ms, gone within 3000 ms after `story-skip` |
+| AC4 new encounter clears (X12) | Scene:7675 `clear` once; Adapter:409 | :676 pieces `[]`, art > 670 before and 670 after, `isTinted` false |
+| AC5 boss timeout | Scene:7688 area (`bossTimedOut` case) | :693 pieces `[]`, art 670 |
+| AC6 chapter end | Scene (`showEncounter(null)` case) | :707 pieces `[]` |
+| AC7 killing effect plays to its end, none left | Adapter:181 | :502 `pieces` `[]` at the next encounter |
+| AC8 7 textures, no emitter, one tween per image | Adapter:100 7 entries once; Adapter:149 one tween per image; `git grep` prints nothing | :719 each key `textures.exists`, no `ParticleEmitter` |
+| AC9 own random source | Adapter:235 `Math.random` default, 50 draws; Scene:7473 `[ ctx.scene ]` | :732 hand roll count equals auto roll count and is > 0 |
+| Edge: add dies from the click | Scene:6491 | unit only (spec) |
+| Edge: farm fight | n/a | :371 `[ 'FIRE', 700, 420 ]`, parts 9, recoil `{ restX: 670 }` |
+| Edge: farm start/leave, no art, shutdown | Scene:7675 (encounter), Adapter:374/:388, Scene:7702 | unit only (spec) |
+| Edge: 20 ms apart | Adapter:326 | :486 |
+
+### Mutants (sensor in CI, run 50371859005 of 2eba3e09; M2 rerun 50373673212 of ce0d9233)
+
+| Mutant | Change | Command | Result |
+| --- | --- | --- | --- |
+| M1 | `strike` calls `showHitEffect` | e2e `the auto click plays nothing` | killed |
+| M2 | `RECOIL.points` peak 20 | e2e curve + recoil scenarios | survived the first run (sampling); killed after `follow the curve` was added (run 50373673212) |
+| M3 | recoil `onComplete` without `settle` | e2e recoil and tint | survived: equivalent in the browser (the last counter value is 160, offset 0, tint cleared by `apply`) |
+| M3u | same | `hitEffects.test.js` | killed (Adapter:308) |
+| M4 | `MAX_LIVE_HIT_EFFECTS = 100` | e2e `seven clicks keep six` | killed |
+| M5 | WATER kind `leaves` | e2e `Orina` | killed (after the `kind` assertions) |
+| M6 | `clearAdds` without `clear` | e2e `a new encounter clears` | killed |
+| M7 | `new HitEffects(this, this.random)` | e2e `never draw from the combat roll` | killed |
+| M8 | restart with `killTweensOf(targets)` | `hitEffects.test.js` | killed |
+| M8e | same | e2e `killing click` and `two clicks 20 ms` | survived: equivalent for the player (settle at restart, the old counter only settles to 670 again late in the new recoil) |
+| M9 | `HIT_EFFECT_DEPTH = 1.5` | e2e `Kael: 9 pieces` | killed |
+| M10 | add branch: effect after strike | `ClickerGame.test.js` | killed |
+| M10b | main box branch: effect after strike | `ClickerGame.test.js` | survived; killed after the new case at Scene:7562 (local sensor run) |
+| M11 | tint `0xff8081` | e2e `tinted #ff8080` | killed |
+| M12 | flame tint `0xffd35d` | e2e `Kael: 9 pieces` | killed |
+| M13 | rest x `MONSTER.x + 5` | e2e `the art recoils right` | killed |
+
+16 mutants: 13 killed in CI plus M2 and M10b killed after a test was added; M3 and M8e survive only in the browser and are equivalent there (their unit twins M3u and M8 are killed). No CSS value is named by this spec.
+
+### CI
+
+- Push run of 2c81b00f: backend 1496/1496, game unit 2872/2872, deploy 306/306, e2e 944/945 (F1).
+- Green run of the branch head: pending F1.
