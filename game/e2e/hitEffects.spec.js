@@ -12,12 +12,13 @@ const HERO_IDS = [ 'kael', 'lyra', 'orina', 'seraphine', 'vex' ];
 const GOLD = '#ffd35c';
 const ORANGE = '#ff8a1f';
 const ALLY = '#7fd4ff';
-//  Phaser.BlendModes.ADD
+//  Phaser.BlendModes.ADD and NORMAL
 const ADD = 1;
+const NORMAL = 0;
 //  The sprites of the effect pieces: the colours of the Effect Table's tint column
 const FLAME_TINTS = [ 0xff4500, 0xff8a1f, 0xffd35c ];
 const LEAF_TINTS = [ 0x4caf50, 0x8bc34a, 0x2e7d32 ];
-const PUFF_TINTS = [ 0x2b2236, 0x463a58, 0x1a1420 ];
+const PUFF_TINTS = [ 0x2b2236, 0x8a78a8, 0x6b5a85 ];
 
 //  A monster of the payload: the defense and both legacy columns equal
 const monsterOf = (element, defense = 0, critResistance = 0) => ({ element, defense, critResistance });
@@ -306,7 +307,7 @@ test.describe('The effect of the leader element (HFX-01)', () => {
         expect(all.map(({ tint }) => tint)).toEqual([ 0, 1, 2, 3, 4, 5, 6, 7 ].map((i) => LEAF_TINTS[i % 3]));
     });
 
-    test('Seraphine: a burst and 5 sparkles hit-fx:LIGHT', async ({ page }) => {
+    test('Seraphine: a burst (ADD) and 5 sparkles (NORMAL) hit-fx:LIGHT', async ({ page }) => {
         await start(page, { leader: 'seraphine' });
         await recordEffects(page);
 
@@ -318,12 +319,15 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
         expect((await plays(page)).map(({ kind }) => kind)).toEqual([ 'flashes' ]);
         expect(all).toHaveLength(6);
-        expect(all.every(({ name, blend }) => name === 'hit-fx:LIGHT' && blend === ADD)).toBe(true);
+        expect(all.every(({ name }) => name === 'hit-fx:LIGHT')).toBe(true);
         expect(bursts).toHaveLength(1);
+        expect(bursts[0].blend).toBe(ADD);
         expect(bursts[0].x).toBeCloseTo(670, 3);
         expect(bursts[0].y).toBeCloseTo(440, 3);
         expect(sparks).toHaveLength(5);
-        expect(sparks.every((spark) => distance(spark, 670, 440) >= 15 && distance(spark, 670, 440) <= 45)).toBe(true);
+        //  The sparkles are drawn with normal blend so they read on a light background (spec Q17)
+        expect(sparks.every(({ blend }) => blend === NORMAL)).toBe(true);
+        expect(sparks.every((spark) => distance(spark, 670, 440) >= 20 && distance(spark, 670, 440) <= 55)).toBe(true);
     });
 
     test('Vex: 7 puffs hit-fx:DARKNESS within 20 px', async ({ page }) => {
@@ -341,8 +345,11 @@ test.describe('The effect of the leader element (HFX-01)', () => {
         expect(all.map(({ tint }) => tint)).toEqual([ 0, 1, 2, 3, 4, 5, 6 ].map((i) => PUFF_TINTS[i % 3]));
     });
 
-    test('a click on no monster plays at the main body centre (670, 440)', async ({ page }) => {
+    test('a click on no monster plays at the art\'s visual centre (670, 489)', async ({ page }) => {
         await start(page);
+
+        //  The monster stands with its art, whose centre is below the centre of its box
+        expect(await scene(page, '(s) => s.monsterArt.texture.key')).toBe('monster_a1-fire-monster');
 
         await hitAt(page, 100, 100);
 
@@ -350,7 +357,23 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
         expect(streaks).toHaveLength(1);
         expect(streaks[0].x).toBeCloseTo(670, 3);
-        expect(streaks[0].y).toBeCloseTo(440, 3);
+        expect(streaks[0].y).toBe(489);
+    });
+
+    test('a click on no monster without art plays at the box centre (670, 440)', async ({ page }) => {
+        //  Chapter 6 has no art: the placeholder body is what the player sees
+        await start(page, { chapter: 6 });
+
+        expect(await scene(page, '(s) => s.monsterArt.alpha')).toBe(0);
+        expect(await scene(page, '(s) => s.monsterBody.alpha')).toBe(1);
+
+        await hitAt(page, 100, 100);
+
+        const streaks = (await pieces(page)).filter(({ texture }) => texture === 'hitfx-slash');
+
+        expect(streaks).toHaveLength(1);
+        expect(streaks[0].x).toBeCloseTo(670, 3);
+        expect(streaks[0].y).toBe(440);
     });
 
     test('a leader change between two clicks changes the effect', async ({ page }) => {
@@ -435,7 +458,7 @@ test.describe('The recoil (HFX-02)', () => {
         expect(seen.every(({ bar }) => bar === 550)).toBe(true);
     });
 
-    test('the art and the body follow the curve of the spec: +10 at 40 ms, -5 at 80, +2 at 120, tinted before 80', async ({ page }) => {
+    test('the art and the body follow the curve of the spec: +10 at 40 ms, -5 at 80, +2 at 120, tinted before 50', async ({ page }) => {
         await start(page);
 
         for (const ms of [ 20, 40, 60, 80, 100, 120, 140 ])
@@ -447,7 +470,7 @@ test.describe('The recoil (HFX-02)', () => {
             expect(Math.abs(at.counter - ms)).toBeLessThanOrEqual(1);
             expect(at.x).toBeCloseTo(670 + specOffset(at.counter), 3);
             expect(at.bodyX).toBe(at.x);
-            expect(at.tinted).toBe(at.counter < 80);
+            expect(at.tinted).toBe(at.counter < 50);
         }
     });
 
