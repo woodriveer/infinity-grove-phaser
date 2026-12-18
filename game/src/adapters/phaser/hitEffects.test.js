@@ -250,8 +250,8 @@ describe('HitEffects', () =>
 
         const smoke = drawnBy(scene, 'hitfx-smoke');
 
-        expect(smoke.fillStyle.mock.calls).toEqual([ [ 0xffffff, 0.35 ], [ 0xffffff, 0.6 ], [ 0xffffff, 0.9 ] ]);
-        expect(smoke.fillCircle.mock.calls).toEqual([ [ 28, 28, 28 ], [ 28, 28, 20 ], [ 28, 28, 12 ] ]);
+        expect(smoke.fillStyle.mock.calls).toEqual([ [ 0xffffff, 0.35 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ], [ 0xffffff, 0.12 ] ]);
+        expect(smoke.fillCircle.mock.calls).toEqual([ [ 28, 28, 28 ], [ 28, 28, 24 ], [ 28, 28, 20 ], [ 28, 28, 16 ], [ 28, 28, 12 ], [ 28, 28, 8 ] ]);
 
         expect(drawnBy(scene, 'hitfx-leaf').fillEllipse.mock.calls).toEqual([ [ 9, 5, 18, 10 ] ]);
 
@@ -261,6 +261,31 @@ describe('HitEffects', () =>
             { key: 'hitfx-flash', width: 64, height: 64 }, { key: 'hitfx-spark', width: 32, height: 32 },
             { key: 'hitfx-smoke', width: 56, height: 56 }
         ]);
+    });
+
+    it('the smoke puff is soft: alpha 0.35 at the rim, at most 0.08 more a ring, 0.657 at the centre', () =>
+    {
+        const scene = createScene();
+
+        new HitEffects(scene, half).play('DARKNESS', 670, 440);
+
+        const smoke = drawnBy(scene, 'hitfx-smoke');
+        let clear = 1;
+        const stacked = smoke.fillStyle.mock.calls.map(([ , alpha ]) => 1 - (clear *= 1 - alpha));
+        const expected = [ 0.35, 0.428, 0.4966, 0.557, 0.6102, 0.657 ];
+
+        expect(stacked).toHaveLength(6);
+        stacked.forEach((value, k) => expect(value).toBeCloseTo(expected[k], 3));
+
+        for (let k = 1; k < 6; k++)
+        {
+            expect(stacked[k] - stacked[k - 1]).toBeGreaterThan(0);
+            expect(stacked[k] - stacked[k - 1]).toBeLessThanOrEqual(0.08);
+        }
+
+        expect(stacked[5]).toBeLessThan(0.7);
+        expect(smoke.fillCircle.mock.calls.map(([ , , radius ]) => radius)).toEqual([ 28, 24, 20, 16, 12, 8 ]);
+        smoke.fillStyle.mock.calls.forEach(([ colour ]) => expect(colour).toBe(0xffffff));
     });
 
     it('play returns the effect and keeps it live until its last image ends', () =>

@@ -61,12 +61,15 @@ const DRAW = {
     },
     'hitfx-smoke': (graphics) =>
     {
+        //  A soft puff: a rim of alpha 0.35, then 5 rings of 0.12 that stack to 0.657 at the centre, no hard dark core (spec hit-effects Q19, revision 3)
         graphics.fillStyle(0xffffff, 0.35);
         graphics.fillCircle(28, 28, 28);
-        graphics.fillStyle(0xffffff, 0.6);
-        graphics.fillCircle(28, 28, 20);
-        graphics.fillStyle(0xffffff, 0.9);
-        graphics.fillCircle(28, 28, 12);
+
+        for (const radius of [ 24, 20, 16, 12, 8 ])
+        {
+            graphics.fillStyle(0xffffff, 0.12);
+            graphics.fillCircle(28, 28, radius);
+        }
     }
 };
 
