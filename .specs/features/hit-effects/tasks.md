@@ -931,3 +931,6 @@ U = unit, E = e2e. Domain = `game/src/domain/combat/hitEffects.test.js`, Adapter
 No CSS property or value is named by this spec (canvas effects only), so there is no `toHaveCSS` assertion to write.
 
 ### CI
+
+- Green run of the branch head: 50397301711 of eaee877a (first attempt, every job green, mutants skipped by design): backend 1496/1496, game unit 2879/2879, deploy 306/306, e2e 948/948 (12 shards; `hitEffects.spec.js` has 34 scenarios). Coverage: backend lines 98.61% branches 93.91%; game unit lines 98.74% branches 94.86%; e2e lines 93.72% branches 77.61%.
+- Failures not caused by the feature: none.
