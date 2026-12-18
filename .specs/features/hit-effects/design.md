@@ -1,7 +1,7 @@
 # Hit Effects Design
 
 **Spec**: `.specs/features/hit-effects/spec.md`
-**Status**: Approved (spec Q1 to Q16 confirmed by the owner, 2026-12-18)
+**Status**: Approved (spec Q1 to Q16 confirmed by the owner, 2026-12-18). Revision 2 (2026-12-18, after the `ui-artist` review, spec Q17): texture sizes, `alphaEase`, the default point of the main monster (`monsterArtShown`), the 50 ms tint and the shot stepping below.
 
 ---
 
@@ -47,7 +47,7 @@ Why tweens and not particle emitters: `pauseFight` and `playStory` hold the figh
 | `monsterArt.js` | `game/src/domain/combat/monsterArt.js` | Precedent for a pure visual-choice module in `domain/combat` |
 | e2e scene access | `game/e2e/teamClickDamage.spec.js:30-140` (`scene`, `advance`, `freeze`, `recordNumbers`, `recordShownMonsters`, `startTeam`, `hitAt`, `clickAt`, `useSkill`) | Copied into the new e2e file; `recordEffects` wraps `hitEffects.play` and `hitEffects.recoil` the way `recordNumbers` wraps `showDamage` |
 | Adds e2e fixture | `game/e2e/minibossAddsTarget.spec.js:13-80` (`addsChapter`, `startAdds`) | Copied for the add scenarios |
-| Shot stepping | `game/ui-review/techDebtPolish.shots.js:51-58` (`game.step(performance.now(), 0)` with the loop asleep) | The review shots draw one frame of a frozen effect |
+| Shot stepping | `game/ui-review/hitEffects.shots.js:48-73` (`hitAndStep`): the loop asleep, `Date.now` replaced by a clock that moves 16.6 ms per `game.step` | The Phaser tween manager reads `Date.now`, so the shots and the revision 2 e2e timing scenarios (`stepBy`) move every tween to an exact instant. `Tween.seek` is not used on effect images: in Phaser 3.90 it throws them off their path (seen by the review); `seek` on the recoil counter (`e2e/hitEffects.spec.js` `recoilAt`) works |
 
 ### Integration Points
 
@@ -70,14 +70,14 @@ Why tweens and not particle emitters: `pauseFight` and `playStory` hold the figh
 - **Interfaces**:
   - `HIT_EFFECT_KINDS`: `{ FIRE: 'slash', WATER: 'bubbles', NATURE: 'leaves', LIGHT: 'flashes', DARKNESS: 'smoke' }`
   - `HIT_EFFECT_DEPTH = 0.95`, `MAX_LIVE_HIT_EFFECTS = 6`
-  - `HIT_TEXTURES`: `{ 'hitfx-slash': { width: 160, height: 16 }, 'hitfx-flame': { width: 12, height: 16 }, 'hitfx-bubble': { width: 24, height: 24 }, 'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 20, height: 20 }, 'hitfx-smoke': { width: 40, height: 40 } }`
+  - `HIT_TEXTURES`: `{ 'hitfx-slash': { width: 160, height: 24 }, 'hitfx-flame': { width: 18, height: 24 }, 'hitfx-bubble': { width: 24, height: 24 }, 'hitfx-leaf': { width: 18, height: 10 }, 'hitfx-flash': { width: 64, height: 64 }, 'hitfx-spark': { width: 32, height: 32 }, 'hitfx-smoke': { width: 56, height: 56 } }` (revision 2)
   - `hitEffectKindOf(element): string | null` (null for anything not in the table)
   - `hitEffectPieces(element, { x, y }, random): Piece[]` (`[]` for an unknown element), where
-    `Piece = { texture, x, y, angle, scaleX, scaleY, alpha, tint: number | null, blend: 'NORMAL' | 'ADD', to: { x, y, angle, scaleX, scaleY, alpha }, duration, delay, ease }`. `to` always carries all six fields (an unchanged field repeats its start value), so the adapter passes it to the tween as is.
+    `Piece = { texture, x, y, angle, scaleX, scaleY, alpha, tint: number | null, blend: 'NORMAL' | 'ADD', alphaEase: string | null, to: { x, y, angle, scaleX, scaleY, alpha }, duration, delay, ease }`. `to` always carries all six fields (an unchanged field repeats its start value), so the adapter passes it to the tween as is. `alphaEase` (revision 2) is null when the alpha follows `ease`; `'Quad.easeIn'` for the LIGHT burst and sparkles and the DARKNESS puffs.
   - `hitEffectLifetimeMs(pieces): number` (largest `delay + duration`, 0 for `[]`)
-  - `RECOIL = { points: [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ], durationMs: 160, tint: 0xff8080, tintMs: 80 }`
+  - `RECOIL = { points: [ [ 0, 0 ], [ 40, 10 ], [ 80, -5 ], [ 120, 2 ], [ 160, 0 ] ], durationMs: 160, tint: 0xff8080, tintMs: 50 }` (tint 50 ms since revision 2)
   - `recoilOffsetAt(ms): number`: 0 for `ms <= 0` and `ms >= 160`; linear between the points otherwise (20 -> 5, 60 -> 2.5, 100 -> -1.5, 140 -> 1).
-  - `recoilTinted(ms): boolean`: `ms >= 0 && ms < 80`.
+  - `recoilTinted(ms): boolean`: `ms >= 0 && ms < 50`.
 - **Rules of `hitEffectPieces`** (spec § Effect Table; `cos`/`sin` take degrees converted with `Math.PI / 180`; each `random()` call below is one `r`, drawn in the order written, piece by piece):
   - FIRE: piece 0 the streak (no random); pieces 1 to 8 the flames i = 0..7, each `rDrift`, then `rRise`.
   - WATER: bubbles i = 0..9, each `rAngle`, `rRadius`, `rScale`, `rDrift`, `rRise`.
@@ -93,7 +93,7 @@ Why tweens and not particle emitters: `pauseFight` and `playStory` hold the figh
 - **Interfaces**:
   - `constructor(scene, random = Math.random)`: stores both; `this.live = []` (oldest first), `this.recoils = new Map()` (key: the first target object). Draws nothing.
   - `bake(): void`: for each key of `HIT_TEXTURES` that `scene.textures.exists` reports missing, draws it with `scene.make.graphics({ add: false })`, `generateTexture(key, width, height)`, `destroy()`. Drawing per key in task T2.
-  - `play(element, x, y): { element, kind, x, y, parts } | null`: null (and nothing drawn) for an unknown element. Otherwise `bake()`; while `live.length >= MAX_LIVE_HIT_EFFECTS` drop the oldest (`scene.tweens.killTweensOf(parts)`, `destroy()` each part, `shift()`); then one image per piece: `scene.add.image(p.x, p.y, p.texture).setName('hit-fx:' + element).setDepth(HIT_EFFECT_DEPTH).setAngle(p.angle).setScale(p.scaleX, p.scaleY).setAlpha(p.alpha).setBlendMode(p.blend)`, plus `.setTint(p.tint)` when `p.tint !== null`, and one `scene.tweens.add({ targets: image, ...p.to, duration: p.duration, delay: p.delay, ease: p.ease, onComplete })` whose `onComplete` destroys the image and removes the effect from `live` when its last image is gone. Pushes the effect on `live` and returns it.
+  - `play(element, x, y): { element, kind, x, y, parts } | null`: null (and nothing drawn) for an unknown element. Otherwise `bake()`; while `live.length >= MAX_LIVE_HIT_EFFECTS` drop the oldest (`scene.tweens.killTweensOf(parts)`, `destroy()` each part, `shift()`); then one image per piece: `scene.add.image(p.x, p.y, p.texture).setName('hit-fx:' + element).setDepth(HIT_EFFECT_DEPTH).setAngle(p.angle).setScale(p.scaleX, p.scaleY).setAlpha(p.alpha).setBlendMode(p.blend)`, plus `.setTint(p.tint)` when `p.tint !== null`, and one `scene.tweens.add({ targets: image, ...p.to, alpha, duration: p.duration, delay: p.delay, ease: p.ease, onComplete })` with `alpha = p.alphaEase === null ? p.to.alpha : { value: p.to.alpha, ease: p.alphaEase }` (Phaser 3.90 `TweenBuilder` reads a per-property `ease`, `node_modules/phaser/src/tweens/builders/TweenBuilder.js:132`) whose `onComplete` destroys the image and removes the effect from `live` when its last image is gone. Pushes the effect on `live` and returns it.
   - `recoil(targets, restX): void`: key `targets[0]`. A running recoil on that key is stopped (`tween.stop()`) and its targets put back (`x = restX`, `clearTint()` where the target has it). Then `apply(0)` at once and `scene.tweens.addCounter({ from: 0, to: RECOIL.durationMs, duration: RECOIL.durationMs, onUpdate: (tween) => apply(tween.getValue()), onComplete: () => settle })`. `apply(ms)`: for every target whose `scene` is set (not destroyed): `x = restX + recoilOffsetAt(ms)`; when it has `setTint`: `recoilTinted(ms) ? setTint(RECOIL.tint) : clearTint()`. `settle`: `x = restX`, `clearTint()` where it exists, delete the key.
   - `clear(): void`: every live effect: `scene.tweens.killTweensOf(parts)`, `destroy()` each part; `live = []`. Every recoil: `tween.stop()`, settle its targets; `recoils.clear()`.
 - **Never** calls `killTweensOf` on anything but its own effect images.
@@ -107,7 +107,7 @@ Why tweens and not particle emitters: `pauseFight` and `playStory` hold the figh
   - add branch: `this.showHitEffect(pointer.x, pointer.y, add.monster);`
   - main box branch: `this.showHitEffect(pointer.x, pointer.y, this.monster);`
   - no-monster branch: `const { x, y } = this.bodyCentreOf(target); this.showHitEffect(x, y, target);`
-- New `bodyCentreOf(monster)`: `{ x: ADD_BOXES[slot].x, y: ADD_BOXES[slot].y }` for an add, `{ x: MONSTER.x, y: MONSTER.y }` otherwise.
+- New `bodyCentreOf(monster)`: `{ x: ADD_BOXES[slot].x, y: ADD_BOXES[slot].y }` for an add; revision 2: `{ x: MONSTER.x, y: Math.round(this.monsterArt.y - this.monsterArt.height * this.monsterArt.scale / 2) }` for the main monster while `this.monsterArtShown` (the art's visual centre: (670, 489) for `a1-fire-monster`), `{ x: MONSTER.x, y: MONSTER.y }` otherwise. `monsterArtShown` is set by `showMonsterArt`: `false` in its no-art branch, `true` after `setTexture`. `height * scale` is used instead of `displayHeight` because a Phaser Image has both `height` and `scale` (`Transform.js:125`) and the unit fake of `ClickerGame.test.js` has them too.
 - New `showHitEffect(x, y, monster)`: `this.hitEffects.play(this.leaderAttacker().element, x, y);` then the recoil: for an add (`this.fight?.addOf(monster)`) with parts in `this.addParts`, `this.hitEffects.recoil([ parts.body ], ADD_BOXES[add.slot].x)`; for an add without parts, nothing; otherwise `this.hitEffects.recoil([ this.monsterArt, this.monsterBody ], MONSTER.x)`.
 - `clearAdds` (`:1100`): first statement `this.hitEffects.clear();`.
 - `create`'s `shutdown` handler: add `this.hitEffects.clear();`.
@@ -155,5 +155,8 @@ None. Nothing is stored or sent.
 | Random source | `Math.random` inside `HitEffects`, never `services.random` | Combat rolls (critical hits, Lyra's double click) stay unchanged |
 | Call before `strike` | Yes | An add killed by the click still has its body in `addParts` for the recoil |
 | Test seam for e2e | Pieces named `hit-fx:<ELEMENT>`; `scene.hitEffects` reachable from the page | The e2e reads `children.list` and wraps `hitEffects.play`, like `recordNumbers` |
+| A piece that holds, then fades (revision 2) | The FIRE streak waits at its start values through its tween `delay` (120 ms); the LIGHT and DARKNESS alphas follow `Quad.easeIn` through a per-property ease | Keeps one tween per image (spec Q9, HFX-04 AC 8), so the pause and the sleeping e2e loop still hold every piece |
+| Default point of the main monster (revision 2) | The art's visual centre from its y, height and scale; the box centre without art | The art stands on the bottom of the 220 x 250 box; the review saw the effect float above the fox's head |
+| e2e seam for exact start values (revision 2) | The e2e sets `scene.hitEffects.random = () => 0.5` before a click | `play` reads `this.random` at each call, so every row of the Effect Table gets an exact assertion in the browser (L-081) without touching the combat roll |
 
 No conflict with an active AD (checked AD-003, AD-014, AD-022, AD-035, AD-036); no new AD.
