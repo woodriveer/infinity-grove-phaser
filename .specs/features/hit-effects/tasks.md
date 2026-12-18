@@ -957,7 +957,7 @@ for (let i = 0; i < 8; i++)
 
 ---
 
-#### T11: UI review of the varied flames and the soft smoke (revision 3) [ ]
+#### T11: UI review of the varied flames and the soft smoke (revision 3) [x]
 
 **Owner**: ui-artist
 **Goal**: Suggestion A (flames no longer a straight row of equal drops) and suggestion B (soft smoke, no ink hole) are checked on fresh shots, with revision 1 finding 2 (smoke visible on the forest) still resolved; the verdict is APROVADO or each new finding is a task (spec Q19; HFX-01 AC 1 and 5).
@@ -981,8 +981,8 @@ Works in the worktree `C:/Users/Internal.IT/Developer/igp-polish` on `ci/hit-eff
 **Gate**: `cd game && npm run ui:shots -- hitEffects -g "01-fire-slash|05-darkness-smoke|10-no-art-monster"`
 **Done when**:
 
-- [ ] `ui-review.html` (revision 3, from `.claude/templates/ui-review.html`) names suggestion A with shots 01 and 01b and suggestion B with shots 05, 05b and 10, says resolved or not for each, and its verdict is APROVADO, or each new finding is a new task in this file with its owner.
-- [ ] The 5 PNGs, `ui-review.html` and this file are committed and pushed to `origin/ci/hit-effects-polish`.
+- [x] `ui-review.html` (revision 3, from `.claude/templates/ui-review.html`) names suggestion A with shots 01 and 01b and suggestion B with shots 05, 05b and 10, says resolved or not for each, and its verdict is APROVADO, or each new finding is a new task in this file with its owner.
+- [x] The 5 PNGs, `ui-review.html` and this file are committed and pushed to `origin/ci/hit-effects-polish`.
 
 **Commit**: `docs(ui): review the varied flames and the soft smoke (revision 3)`
 

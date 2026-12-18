@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revisão de UI (revisão 2) · Efeitos de golpe e recuo do monstro</title>
+<title>Revisão de UI (revisão 3) · Efeitos de golpe e recuo do monstro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
@@ -101,17 +101,17 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
 </head>
 <body>
 <main>
-    <div class="brand">Infinity Grove · Revisão de UI · revisão 2</div>
+    <div class="brand">Infinity Grove · Revisão de UI · revisão 3</div>
 
     <section class="panel">
         <div class="head">
             <div>
                 <h1>Efeitos de golpe e recuo do monstro</h1>
                 <div class="meta">
-                    <code>.specs/features/hit-effects</code> · commit <code>3634e734</code> (ramo <code>ci/hit-effects</code>) · 2026-12-18 · jogo local, Chrome com WebGL · só desktop 1280×720
+                    <code>.specs/features/hit-effects</code> · commit <code>24ac16c8</code> (ramo <code>ci/hit-effects-polish</code>, revisão 3) · 2026-12-18 · jogo local, Chrome com WebGL · só desktop 1280×720
                 </div>
             </div>
-            <span class="chip verdict ok">APROVADO</span>
+            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
         </div>
         <p style="margin-top:16px">Os quatro achados da revisão 1 estão resolvidos e as três sugestões aceitas funcionam. O fogo agora é uma lâmina de espada com chamas, a água tem bolhas com corpo, a luz dá clarões fortes, a escuridão solta fumaça visível sobre a floresta, a natureza tem folhas maiores e o monstro leva a pancada (recuo, tingimento de 50 ms) com o efeito no centro da raposa mesmo quando o clique cai fora dela. Restam duas sugestões de gosto, que não bloqueiam.</p>
         <div class="stats">
@@ -123,7 +123,25 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
     </section>
 
     <section class="panel">
+        <h2>Revisão 3 · sugestões A e B (T10, commit 24ac16c8)</h2>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span><strong>A. Chamas do fogo: resolvido.</strong> Aos 100 ms as 8 chamas têm tamanhos diferentes e ficam a distâncias diferentes dos dois lados da lâmina; já não formam uma fileira de gotas iguais. A lâmina é a mesma (cor creme no miolo, -35 graus) e o 1 de dano lê por cima (01, 01b).</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>B sobre a raposa: melhor.</strong> As baforadas aos 250 ms são lilás e macias, sem miolo escuro, e continuam visíveis sobre a floresta; o achado #2 da revisão 1 segue resolvido (05, 05b).</span></li>
+            <li class="no"><span class="mark">✗</span><span><strong>B sobre o retângulo (10): não resolvido por completo.</strong> Sobre o fundo claro a baforada central ainda é um disco roxo-escuro de borda nítida e as da esquerda e de baixo parecem discos cinzentos com contorno visível: leem como manchas de tinta, não como fumaça (achado #1 abaixo).</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>Sem mudança:</strong> nenhum efeito cobre a barra de vida (y 281 a 297) nem o texto de HP; nada em inglês; a execução não acusou erro nem recurso faltando.</span></li>
+        </ul>
+        <div class="shots" style="margin-top:14px">
+            <figure><a href="ui-review/01-fire-slash-desktop.png" target="_blank"><img src="ui-review/01-fire-slash-desktop.png" alt="01 · Fogo, 100 ms" loading="lazy"></a><figcaption><span class="t">01 · Fogo, 100 ms</span><span class="d">Chamas de tamanhos e afastamentos variados.</span><span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">A resolvido</span></span></figcaption></figure>
+            <figure><a href="ui-review/01-fire-slash-crop-desktop.png" target="_blank"><img src="ui-review/01-fire-slash-crop-desktop.png" alt="01b · Fogo, recorte" loading="lazy"></a><figcaption><span class="t">01b · Fogo, 100 ms (recorte)</span><span class="d">Lê-se como corte de espada com fogo.</span><span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">A resolvido</span></span></figcaption></figure>
+            <figure><a href="ui-review/05-darkness-smoke-desktop.png" target="_blank"><img src="ui-review/05-darkness-smoke-desktop.png" alt="05 · Escuridão, 250 ms" loading="lazy"></a><figcaption><span class="t">05 · Escuridão, 250 ms</span><span class="d">Fumaça lilás suave sobre a raposa.</span><span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span></figcaption></figure>
+            <figure><a href="ui-review/05-darkness-smoke-crop-desktop.png" target="_blank"><img src="ui-review/05-darkness-smoke-crop-desktop.png" alt="05b · Escuridão, recorte" loading="lazy"></a><figcaption><span class="t">05b · Escuridão, 250 ms (recorte)</span><span class="d">Sem miolo escuro; visível sobre a floresta.</span><span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span></figcaption></figure>
+            <figure><a href="ui-review/10-no-art-monster-desktop.png" target="_blank"><img src="ui-review/10-no-art-monster-desktop.png" alt="10 · Monstro sem arte" loading="lazy"></a><figcaption><span class="t">10 · Monstro sem arte, 250 ms</span><span class="d">Disco central escuro de borda nítida.</span><span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #1</span></span></figcaption></figure>
+        </div>
+    </section>
+
+    <section class="panel">
         <h2>Fidelidade à spec</h2>
+        <p class="empty">As seções abaixo vêm da revisão 2; a revisão 3 está no painel anterior e substitui o veredito. Capturas 01, 01b, 05, 05b e 10 foram refeitas na revisão 3; as demais ficam como na revisão 2.</p>
         <ul class="checks">
             <li class="yes"><span class="mark">✓</span><span>Cinco efeitos distintos, um por elemento, na cor do elemento, que nascem no centro visual da raposa (670, 489) <code>spec § Effect Table, Q4</code></span></li>
             <li class="yes"><span class="mark">✓</span><span>Fogo: faixa de lâmina de 160 px a -35 graus desde o primeiro quadro, forte aos 100 ms e esmaecendo aos 200 ms, com chamas saindo dela (achado #1 da revisão 1 resolvido) <code>spec § Effect Table, FIRE</code></span></li>
@@ -336,7 +354,18 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
 
     <section class="panel">
         <h2>Achados</h2>
-        <p class="empty">Nenhum achado novo. Nada para o game-dev corrigir.</p>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-media">#1 · Média</span><strong>Fumaça da Escuridão ainda lê como disco de tinta sobre fundo claro</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Monstro sem arte, capítulo 6 (desktop 1280×720)</dd>
+                    <dt>O que está errado</dt><dd>Aos 250 ms a baforada central é um disco roxo-escuro com borda nítida e miolo mais escuro; as outras são discos cinzentos de contorno visível. Sobre a raposa (05b) o problema some, porque o pelo escuro esconde o contraste.</dd>
+                    <dt>Como deveria ficar</dt><dd>Baforadas de borda difusa, sem contorno e sem miolo escuro. Próxima alavanca: tom escuro mais claro que <code>#2b2236</code>, o que é pergunta ao dono (spec Q19); o achado vai ao orquestrador, não direto ao game-dev.</dd>
+                    <dt>Arquivo</dt><dd><code>game/src/adapters/phaser/hitEffects.js</code></dd>
+                </dl>
+            </div>
+            <a href="ui-review/10-no-art-monster-desktop.png" target="_blank"><img src="ui-review/10-no-art-monster-desktop.png" alt="Captura do achado #1"></a>
+        </article>
     </section>
 
     <section class="panel">
@@ -353,7 +382,7 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
         <p class="empty">Os 14 cenários rodaram sem erro; nenhum recurso faltando (a execução não acusou 404 nem exceção).</p>
     </section>
 
-    <footer>Revisão do ui-artist · revisão 2 · 2026-12-18</footer>
+    <footer>Revisão do ui-artist · revisão 3 · 2026-12-18</footer>
 </main>
 </body>
 </html>
