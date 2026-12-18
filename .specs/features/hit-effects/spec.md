@@ -104,7 +104,7 @@ Every example: chapter 5, auto click off, FIRE phase monster of 1000 health with
 | X5 | Vex leads | hand click at (670, 440) | one `smoke` effect: 7 pieces `hit-fx:DARKNESS`, each within 20 px of (670, 440) |
 | X6 | Kael leads | hand click at (100, 100) (no monster there) | the effect at (670, 440), the main body centre |
 | X7 | Kael leads, auto click on at level 0 (500 ms) | 500 ms of fight | health 999; no piece named `hit-fx:*`; the art stays at x 670 |
-| X8 | Lyra leads, roll 0 (double click) | hand click at (670, 440) | two orange `2`; one `leaves` effect (8 pieces); one recoil |
+| X8 | Lyra leads, roll 0 (double click) | hand click at (670, 440) | two orange `1` (two critical hits; NATURE against the FIRE monster deals x0.5, so 1 x 0.5 x 2 = 1 each); health 998; one `leaves` effect (8 pieces); one recoil |
 | X9 | Kael leads | 7 hand clicks in a row with the effects frozen | 6 effects alive, 54 pieces `hit-fx:FIRE`; the pieces of the first effect are destroyed |
 | X10 | Chapter 11 miniboss with Lacaio 1 (480, 360) and Lacaio 2 (480, 540), Kael leads | hand click at (470, 350) on Lacaio 1 | the effect at (470, 350); Lacaio 1's body recoils (peak x 490, back at 480); the main art stays at 670 |
 | X11 | Kael leads, Lyra in slot 1 | hand click at (670, 440) | gold `1`, light-blue `2`; exactly one effect (FIRE); Lyra's sprite steps as today with no effect of its own |

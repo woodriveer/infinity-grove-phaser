@@ -334,7 +334,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 5. to 9. `the leader's element picks the effect: <id> plays <ELEMENT>`: one case each for `kael` FIRE, `orina` WATER, `lyra` NATURE, `seraphine` LIGHT, `vex` DARKNESS: `createScene({ heroes: withLeader(id, element) })`, `ctx.click()` -> `fx(ctx).play.mock.calls[0][0]` is the element.
 10. `before the heroes load the effect is FIRE`: `createScene({ heroes: new Promise(() => {}) })`, `ctx.click()` -> `[ [ 'FIRE', 670, 440 ] ]`.
 11. `a leader change between two clicks changes the effect`: heroes `{ leaderId: 'kael', heroes: [ heroEntry('kael', { 0: 1 }), { ...heroEntry('vex', { 0: 1 }), element: 'DARKNESS' } ] }`; `ctx.click()`; `heroesGateway.setLeader.mockResolvedValue({ leaderId: 'vex' })`; `await ctx.scene.heroes.setLeader('vex')`; `ctx.click()` -> elements of the two play calls `[ 'FIRE', 'DARKNESS' ]`.
-12. `Lyra's double click plays one effect and one recoil`: `createScene({ heroes: withLeader('lyra', 'NATURE') })`, `ctx.dice.value = 0` (the roll of `describe('ClickerGame Lyra double click')`), `ctx.click()` -> two orange `2` texts (`ctx.texts` colours `#ff8a1f`), `play` called once with `'NATURE'`, `recoil` called once.
+12. `Lyra's double click plays one effect and one recoil`: `createScene({ heroes: withLeader('lyra', 'NATURE') })`, `ctx.dice.value = 0` (the roll of `describe('ClickerGame Lyra double click')`), `ctx.click()` -> `ctx.texts` as `[ text, colour ]` equal `[ [ '1', '#ff8a1f' ], [ '1', '#ff8a1f' ] ]` (two critical hits; NATURE against the default FIRE monster deals x0.5, so 1 x 0.5 x 2 = 1 each), `play` called once with `'NATURE'`, `recoil` called once.
 13. `the effect plays before the strike`: `fx(ctx).play.mockImplementation(() => { seen = ctx.texts.length; return null; })`; `ctx.click()` -> `seen` 0 and `ctx.texts` length 1 afterwards.
 14. `the killing click still plays its effect and its recoil`: start with `progress()` (monster of 10) and `COMBO` maxed; click until `ctx.scene.monster.dead` -> `play` called once per click including the last; the last `recoil` call targets `[ monsterArt, monsterBody ]`.
 15. `the auto click plays nothing`: `createScene({ start: { ...progress(), chapter: 2 } })` (auto click on by default), `ctx.scene.update(0, 500)` -> `ctx.scene.monster.health` below 10 (one auto click landed), `play` and `recoil` not called.
@@ -352,7 +352,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [x] The 25 cases (31 `it`s) pass; every existing test still passes unchanged.
+- [x] The 25 cases (30 `it`s: case 18 is 3 and case 20 is 4) pass; every existing test still passes unchanged.
 - [x] Gate passes.
 - [x] `graphify update .` run.
 
@@ -391,7 +391,7 @@ Texture drawing in `bake` (one `scene.make.graphics({ add: false })` per missing
 6. `Vex: 7 puffs hit-fx:DARKNESS within 20 px` (X5): leader `vex` -> 7 pieces `hit-fx:DARKNESS`, texture `hitfx-smoke`, each `distance <= 20`.
 7. `a click on no monster plays at the main body centre (670, 440)` (X6): `hitAt(page, 100, 100)` -> the `hitfx-slash` piece at (670, 440).
 8. `a leader change between two clicks changes the effect` (`stop: false`): `recordEffects`; `hitAt`; `openLeaderList(page)`, click `leader-entry-vex`, wait for the leader to be Vex (`scene(page, '(s) => s.heroes.leaderId()')` polls `vex`), close Equipe (click `hud-team`); `hitAt` -> `plays` elements `[ 'FIRE', 'DARKNESS' ]`.
-9. `Lyra's double click shows one effect` (X8): leader `lyra`, roll 0 -> `hitAt` -> orange (`#ff8a1f`) texts `[ '2', '2' ]`; 8 pieces `hit-fx:NATURE`; `plays` length 1.
+9. `Lyra's double click shows one effect` (X8): leader `lyra` (NATURE in the fake backend), default FIRE monster, roll 0; `recordEffects`; `hitAt(page, 670, 440)` -> orange (`#ff8a1f`) texts `[ '1', '1' ]` (two critical hits; NATURE against FIRE deals x0.5, so 1 x 0.5 x 2 = 1 each); `health` 998; 8 pieces `hit-fx:NATURE`; `plays` length 1; `recoils` length 1.
 10. `an effect is gone within its lifetime` (`stop: false`): leader `lyra` (790 ms, the longest); `recordEffects`; `clickAt(page, 670, 440)` -> `plays[0].parts` 8; poll `pieces` length 0 within 2000 ms.
 
 `describe('The recoil (HFX-02)')`:
