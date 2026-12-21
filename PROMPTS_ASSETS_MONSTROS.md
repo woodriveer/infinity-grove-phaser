@@ -19,21 +19,21 @@ Prompts para gerar a arte dos inimigos da campanha de **30 capítulos em 6 atos*
 | 5 | 21 a 25 | O Submundo | Demônios nativos |
 | 6 | 26 a 30 | Trono Sob as Raízes | A guarda de elite de Morvath |
 
-Total: atos 1 e 2 com 15 imagens cada (5 comuns, 5 minibosses, 5 chefes) e atos 3 a 6 com 20 (mais 5 adds) = **110 imagens**.
+Total: atos 1 e 2 com 20 imagens cada (5 comuns + 5 variações, 5 minibosses, 5 chefes) e atos 3 a 6 com 25 (mais 5 adds) = **140 imagens**.
 
 > **Prioridade:** gere o ato 1 primeiro. O jogo hoje vai até o capítulo 15 (atos 1 a 3); os atos 4 a 6 dependem da extensão da campanha para 30 capítulos.
 
 ## Como usar
 
 1. Cada bloco é **autocontido**: copie o bloco inteiro e cole no Gemini.
-2. Gere uma **família inteira na mesma conversa** (monstro, add, miniboss e chefe do mesmo elemento), para o bicho crescer com o mesmo traço. A partir do segundo, anexe a imagem já aprovada da família e acrescente: *"Same creature family and art style as the attached image, next rank: bigger and more corrupted."*
+2. Gere uma **família inteira na mesma conversa** (monstro comum, variação v2, add, miniboss e chefe do mesmo elemento), para o bicho crescer com o mesmo traço. Para a variação (`v2`), anexe o monstro comum aprovado e acrescente: *"Same art style and power tier as the attached image, alternate common enemy variation from the same family."* Para os níveis seguintes, anexe a imagem já aprovada da família e acrescente: *"Same creature family and art style as the attached image, next rank: bigger and more corrupted."*
 3. Todos pedem **fundo magenta chapado (#FF00FF)**. Remova com chroma key (Photoshop, GIMP, Photopea) e exporte PNG com transparência.
 4. Os monstros olham para a **ESQUERDA** (os heróis ficam à esquerda da tela). Se vier virado, peça: *"Mirror the creature so it faces LEFT."*
 5. Exporte em 1024×1024 e salve com o nome do título em `game/public/assets/monsters/`. No jogo a área do monstro tem 220×250 px; chefes podem passar disso.
 6. Se vier com cenário, chão, sombra ou texto, repita com: *"No text, no frame, no ground, no shadow, no scenery, flat solid magenta #FF00FF background."*
 7. Se a marca do Submundo sumir (olhos de outra cor, sem chifres), repita a linha `UNDERWORLD MARK`.
 
-Nomes de arquivo: `a<ato>-<elemento>-monster.png`, `a<ato>-<elemento>-add.png`, `a<ato>-<elemento>-miniboss.png` e `boss-c<capítulo>.png`.
+Nomes de arquivo: `a<ato>-<elemento>-monster.png`, `a<ato>-<elemento>-monster-v2.png`, `a<ato>-<elemento>-add.png`, `a<ato>-<elemento>-miniboss.png` e `boss-c<capítulo>.png`.
 
 > Ligar essas imagens no jogo (carregar no `Preloader`, escolher pelo ato, elemento e tipo do encontro) é uma feature à parte.
 
@@ -41,13 +41,13 @@ Nomes de arquivo: `a<ato>-<elemento>-monster.png`, `a<ato>-<elemento>-add.png`, 
 
 ## Ato 1 — Bosque Desperto (capítulos 1 a 5)
 
-| Elemento | Família | Monstro comum | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|
-| Fogo | raposas e ursos | Raposa Brasa | Urso Brasa | Urso Fornalha |
-| Água | felinos | Gato-do-Brejo | Lince do Brejo | Pantera do Brejo |
-| Natureza | cervos e javalis | Gamo de Musgo | Javali Espinheiro | Rei-Javali Espinheiro |
-| Luz | corujas | Mocho Lúmen | Coruja Solar | Coruja Áurea, Guardiã da Seiva |
-| Trevas | serpentes | Víbora Umbral | Cobra-Real Umbral | Serpente Umbral, a Devoradora da Clareira |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|
+| Fogo | raposas e ursos | Raposa Brasa | Raposa Fumegante | Urso Brasa | Urso Fornalha |
+| Água | felinos | Gato-do-Brejo | Gato-da-Corredeira | Lince do Brejo | Pantera do Brejo |
+| Natureza | cervos e javalis | Gamo de Musgo | Leitão Espinheiro | Javali Espinheiro | Rei-Javali Espinheiro |
+| Luz | corujas | Mocho Lúmen | Corujinha de Seiva | Coruja Solar | Coruja Áurea, Guardiã da Seiva |
+| Trevas | serpentes | Víbora Umbral | Serpente-Cipó Umbral | Cobra-Real Umbral | Serpente Umbral, a Devoradora da Clareira |
 
 ### 1. `a1-fire-monster.png` — Raposa Brasa
 
@@ -65,6 +65,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small young fox with ember-orange fur tipped in charcoal black, its tail ending in a small living flame, two short black horns, glowing molten cracks along its legs, sly crouched pose.
+```
+
+### 1b. `a1-fire-monster-v2.png` — Raposa Fumegante
+
+Monstro comum (variação) · Fogo · família: raposas e ursos · capítulos 1 a 5
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 1 THEME: the awakened forest. Real woodland animals of a sunlit ancient forest, corrupted by the Underworld. They still look like the animal they were.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small scruffy charcoal-black woodland fox with a fiery orange ruff around its neck, a bristled arched back venting tiny sparks, short swept-back black horns, a bushy tail curled high like a smoking ember torch, aggressive snarling stance with bared fangs.
 ```
 
 ### 2. `a1-water-monster.png` — Gato-do-Brejo
@@ -85,6 +103,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small wildcat with wet dark-blue fur and teal stripes, tufted ears with short black horns, water dripping from its fur, crouched ready to pounce.
 ```
 
+### 2b. `a1-water-monster-v2.png` — Gato-da-Corredeira
+
+Monstro comum (variação) · Água · família: felinos · capítulos 1 a 5
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 1 THEME: the awakened forest. Real woodland animals of a sunlit ancient forest, corrupted by the Underworld. They still look like the animal they were.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small sleek river wildcat with deep-blue fur covered in pale cyan spots, a wet matted ridge of fur along its spine, short curved black horns, watery foam dripping from its jaws and one raised front paw poised to swipe.
+```
+
 ### 3. `a1-nature-monster.png` — Gamo de Musgo
 
 Monstro comum · Natureza · família: cervos e javalis · capítulos 1 a 5
@@ -101,6 +137,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small fawn with mossy brown fur and white spots, short black horn-nubs sprouting thorny twigs, leaves stuck to its back, skittish but hostile stance.
+```
+
+### 3b. `a1-nature-monster-v2.png` — Leitão Espinheiro
+
+Monstro comum (variação) · Natureza · família: cervos e javalis · capítulos 1 a 5
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 1 THEME: the awakened forest. Real woodland animals of a sunlit ancient forest, corrupted by the Underworld. They still look like the animal they were.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small bristly forest piglet with bark-brown fur and mossy green patches, tiny budding tusks, short black horns, a tangle of sharp brambles and leaves stuck across its back, low charging stance.
 ```
 
 ### 4. `a1-light-monster.png` — Mocho Lúmen
@@ -121,6 +175,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small round little owl with warm golden feathers, two tiny black horns like ear tufts, amber light leaking between its feathers.
 ```
 
+### 4b. `a1-light-monster-v2.png` — Corujinha de Seiva
+
+Monstro comum (variação) · Luz · família: corujas · capítulos 1 a 5
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 1 THEME: the awakened forest. Real woodland animals of a sunlit ancient forest, corrupted by the Underworld. They still look like the animal they were.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small slender screech owl with ivory-white and pale amber speckled feathers, one wing flicked half open shedding tiny golden motes, short forward-curved black horns, glowing amber sap droplets clinging to its beak and talons, alert hostile stance.
+```
+
 ### 5. `a1-darkness-monster.png` — Víbora Umbral
 
 Monstro comum · Trevas · família: serpentes · capítulos 1 a 5
@@ -137,6 +209,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small coiled viper with violet and black scales, two short black horns, hissing with a forked tongue, a drop of purple venom on its fangs.
+```
+
+### 5b. `a1-darkness-monster-v2.png` — Serpente-Cipó Umbral
+
+Monstro comum (variação) · Trevas · família: serpentes · capítulos 1 a 5
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 1 THEME: the awakened forest. Real woodland animals of a sunlit ancient forest, corrupted by the Underworld. They still look like the animal they were.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small slender dark-indigo woodland snake reared in a jagged striking loop, spiked black dorsal ridge, short twin black horns, dark smoke trailing from its rattle-like tail tip, fangs bared dripping purple venom.
 ```
 
 ### 6. `a1-fire-miniboss.png` — Urso Brasa
@@ -323,13 +413,13 @@ CREATURE: a colossal majestic owl, the ancient guardian of the sap, wings fully 
 
 ## Ato 2 — Raízes Profundas (capítulos 6 a 10)
 
-| Elemento | Família | Monstro comum | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|
-| Fogo | salamandras | Salamandra de Magma | Salamandra-Forja | Wyrm da Forja |
-| Água | axolotes e sapos de caverna | Axolote Cego | Sapo das Cavernas | Leviatã do Lago Cego |
-| Natureza | toupeiras e texugos | Toupeira Raiz | Texugo Couraçado | Toupeira-Titã Soterrada |
-| Luz | morcegos albinos | Morceguinho Albino | Morcego Lanterna | Morcego Prismático |
-| Trevas | aranhas | Aranha das Raízes | Aranha Tecelã | Rainha-Aranha do Abismo |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|
+| Fogo | salamandras | Salamandra de Magma | Salamandra de Escória | Salamandra-Forja | Wyrm da Forja |
+| Água | axolotes e sapos de caverna | Axolote Cego | Sapinho Cego da Gruta | Sapo das Cavernas | Leviatã do Lago Cego |
+| Natureza | toupeiras e texugos | Toupeira Raiz | Texugo de Musgo | Texugo Couraçado | Toupeira-Titã Soterrada |
+| Luz | morcegos albinos | Morceguinho Albino | Morcego de Cristal | Morcego Lanterna | Morcego Prismático |
+| Trevas | aranhas | Aranha das Raízes | Aranha-Escorpião das Raízes | Aranha Tecelã | Rainha-Aranha do Abismo |
 
 ### 16. `a2-fire-monster.png` — Salamandra de Magma
 
@@ -347,6 +437,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small salamander with black skin cracked by glowing magma lines, short black horns, a tail tip dripping lava, low crawling pose.
+```
+
+### 16b. `a2-fire-monster-v2.png` — Salamandra de Escória
+
+Monstro comum (variação) · Fogo · família: salamandras · capítulos 6 a 10
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 2 THEME: the deep roots. Underground and cave animals living among the giant glowing roots of the Great Tree, corrupted by the Underworld: pale cave skin, mineral crusts, root fragments and glowing sap stains.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small stout cave newt with dark volcanic rock crust plates along its back, glowing ember-orange frills around its neck, short black horns, a curled tail glowing red-hot, hunched hissing stance with sparks rising from its back.
 ```
 
 ### 17. `a2-water-monster.png` — Axolote Cego
@@ -367,6 +475,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small pale blind axolotl with frilly teal gills, milky skin, short black horns, glowing red eyes despite the blindness, dripping wet.
 ```
 
+### 17b. `a2-water-monster-v2.png` — Sapinho Cego da Gruta
+
+Monstro comum (variação) · Água · família: axolotes e sapos de caverna · capítulos 6 a 10
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 2 THEME: the deep roots. Underground and cave animals living among the giant glowing roots of the Great Tree, corrupted by the Underworld: pale cave skin, mineral crusts, root fragments and glowing sap stains.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small pale translucent cave frog with glowing cyan throat bubbles and teal-spotted glossy wet skin, short black horns above its brow, tiny mineral crystals stuck to its back, crouched ready to leap.
+```
+
 ### 18. `a2-nature-monster.png` — Toupeira Raiz
 
 Monstro comum · Natureza · família: toupeiras e texugos · capítulos 6 a 10
@@ -383,6 +509,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small mole with brown velvet fur, oversized digging claws wrapped in roots, short black horns, soil falling from its back.
+```
+
+### 18b. `a2-nature-monster-v2.png` — Texugo de Musgo
+
+Monstro comum (variação) · Natureza · família: toupeiras e texugos · capítulos 6 a 10
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 2 THEME: the deep roots. Underground and cave animals living among the giant glowing roots of the Great Tree, corrupted by the Underworld: pale cave skin, mineral crusts, root fragments and glowing sap stains.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small compact young cave badger with dark bark-brown and moss-striped fur, thorny root fragments tangled in its coat, short black horns, chunky front claws raised in a scrappy defensive stance.
 ```
 
 ### 19. `a2-light-monster.png` — Morceguinho Albino
@@ -403,6 +547,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small white bat with translucent wings glowing faint gold, short black horns, hanging pose turned upright, tiny fangs.
 ```
 
+### 19b. `a2-light-monster-v2.png` — Morcego de Cristal
+
+Monstro comum (variação) · Luz · família: morcegos albinos · capítulos 6 a 10
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 2 THEME: the deep roots. Underground and cave animals living among the giant glowing roots of the Great Tree, corrupted by the Underworld: pale cave skin, mineral crusts, root fragments and glowing sap stains.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small ivory cave bat hovering low with wide swept translucent wings edged in warm amber light, tiny golden mineral shards clinging to its shoulders, oversized ears with short black horns, screeching with glowing red eyes.
+```
+
 ### 20. `a2-darkness-monster.png` — Aranha das Raízes
 
 Monstro comum · Trevas · família: aranhas · capítulos 6 a 10
@@ -419,6 +581,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small black spider with violet markings, short black horns on its head, standing on a single strand of web.
+```
+
+### 20b. `a2-darkness-monster-v2.png` — Aranha-Escorpião das Raízes
+
+Monstro comum (variação) · Trevas · família: aranhas · capítulos 6 a 10
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 2 THEME: the deep roots. Underground and cave animals living among the giant glowing roots of the Great Tree, corrupted by the Underworld: pale cave skin, mineral crusts, root fragments and glowing sap stains.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched cave spider with spiny indigo legs, a bulbous black abdomen cracked with glowing purple veins and oozing dark smoke, short black horns, front legs raised menacingly to strike.
 ```
 
 ### 21. `a2-fire-miniboss.png` — Salamandra-Forja
@@ -605,13 +785,13 @@ CREATURE: a colossal albino bat with huge wings made of prismatic crystal membra
 
 ## Ato 3 — Copa Celeste (capítulos 11 a 15)
 
-| Elemento | Família | Monstro comum | Add (lacaio) | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|---|
-| Fogo | gaviões | Gavião Brasa | Falcão Brasa | Gavião-Real Flamejante | Fênix Cinzenta, a Ave do Fim |
-| Água | rãs-arborícolas | Rã-de-Copa | Rã-de-Chuva | Rã Tempestade | Rã-Trovão |
-| Natureza | esquilos e macacos | Esquilo Espinho | Esquilo Voador | Macaco-Galho | Símio da Árvore Apodrecida |
-| Luz | borboletas douradas | Borboleta Lúmen | Borboleta Solar | Borboleta-Rainha Áurea | A Luz Faminta, Serafim Caído da Grande Árvore |
-| Trevas | corvos | Corvo Umbral | Corvo Sentinela | Corvo Ancião | Corvo do Eclipse |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Add (lacaio) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|---|
+| Fogo | gaviões | Gavião Brasa | Peneireiro de Cinzas | Falcão Brasa | Gavião-Real Flamejante | Fênix Cinzenta, a Ave do Fim |
+| Água | rãs-arborícolas | Rã-de-Copa | Perereca de Orvalho | Rã-de-Chuva | Rã Tempestade | Rã-Trovão |
+| Natureza | esquilos e macacos | Esquilo Espinho | Sagui de Folha | Esquilo Voador | Macaco-Galho | Símio da Árvore Apodrecida |
+| Luz | borboletas douradas | Borboleta Lúmen | Mariposa Lúmen | Borboleta Solar | Borboleta-Rainha Áurea | A Luz Faminta, Serafim Caído da Grande Árvore |
+| Trevas | corvos | Corvo Umbral | Gralha da Névoa | Corvo Sentinela | Corvo Ancião | Corvo do Eclipse |
 
 ### 31. `a3-fire-monster.png` — Gavião Brasa
 
@@ -629,6 +809,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small hawk with ember-orange feathers and black wingtips, short black horns, wings half open, sparks falling from its tail.
+```
+
+### 31b. `a3-fire-monster-v2.png` — Peneireiro de Cinzas
+
+Monstro comum (variação) · Fogo · família: gaviões · capítulos 11 a 15
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 3 THEME: the sky canopy. Animals of the treetops and the sky above the Great Tree, corrupted by the Underworld: feathers, high canopy leaves, clouds and wind.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small agile kestrel-like hawk hovering mid-flap, charcoal-black plumage streaked with molten red, fanned fiery tail feathers, short swept-back black horns, talons thrust forward with tiny sparks trailing.
 ```
 
 ### 32. `a3-water-monster.png` — Rã-de-Copa
@@ -649,6 +847,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small tree frog with bright teal skin and blue spots, short black horns, sticky toes, glossy wet highlights.
 ```
 
+### 32b. `a3-water-monster-v2.png` — Perereca de Orvalho
+
+Monstro comum (variação) · Água · família: rãs-arborícolas · capítulos 11 a 15
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 3 THEME: the sky canopy. Animals of the treetops and the sky above the Great Tree, corrupted by the Underworld: feathers, high canopy leaves, clouds and wind.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small slender gliding tree frog with deep-blue skin and glowing cyan belly stripes, translucent webbed toes spread wide, water droplets and tiny bubbles clinging to its back, short black horns, leaning forward mid-hop.
+```
+
 ### 33. `a3-nature-monster.png` — Esquilo Espinho
 
 Monstro comum · Natureza · família: esquilos e macacos · capítulos 11 a 15
@@ -665,6 +881,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small squirrel with a tail made of thorny leaves, mossy fur, short black horns, holding a spiky seed.
+```
+
+### 33b. `a3-nature-monster-v2.png` — Sagui de Folha
+
+Monstro comum (variação) · Natureza · família: esquilos e macacos · capítulos 11 a 15
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 3 THEME: the sky canopy. Animals of the treetops and the sky above the Great Tree, corrupted by the Underworld: feathers, high canopy leaves, clouds and wind.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small wiry canopy marmoset with lime-moss tufts around its ears, bark-brown fur wrapped in tiny thorny vines, short black horns, a long curled leafy tail, crouched low baring sharp little teeth.
 ```
 
 ### 34. `a3-light-monster.png` — Borboleta Lúmen
@@ -685,6 +919,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small butterfly with glowing golden wings, short black horns instead of antennae, light dust falling from its wings.
 ```
 
+### 34b. `a3-light-monster-v2.png` — Mariposa Lúmen
+
+Monstro comum (variação) · Luz · família: borboletas douradas · capítulos 11 a 15
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 3 THEME: the sky canopy. Animals of the treetops and the sky above the Great Tree, corrupted by the Underworld: feathers, high canopy leaves, clouds and wind.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small fluffy ivory-white and warm-gold canopy moth with scalloped glowing amber wings patterned with dark eye-spots, a feathery golden collar, short curved black horns, drifting motes of light around it.
+```
+
 ### 35. `a3-darkness-monster.png` — Corvo Umbral
 
 Monstro comum · Trevas · família: corvos · capítulos 11 a 15
@@ -701,6 +953,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small black crow with violet sheen, short black horns, cawing with its beak open.
+```
+
+### 35b. `a3-darkness-monster-v2.png` — Gralha da Névoa
+
+Monstro comum (variação) · Trevas · família: corvos · capítulos 11 a 15
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 3 THEME: the sky canopy. Animals of the treetops and the sky above the Great Tree, corrupted by the Underworld: feathers, high canopy leaves, clouds and wind.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched dark-indigo crow with ruffled smoky tail feathers, wings tucked tight and head lowered forward to peck, short curved black horns, wisps of purple-black smoke curling from its beak.
 ```
 
 ### 36. `a3-fire-add.png` — Falcão Brasa
@@ -977,13 +1247,13 @@ CREATURE: a colossal six-winged seraph-butterfly of blinding gold light, its win
 
 ## Ato 4 — Terras Fendidas (capítulos 16 a 20)
 
-| Elemento | Família | Monstro comum | Add (lacaio) | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|---|
-| Fogo | raposas e ursos | Raposa Infernal | Raposa de Fenda | Urso Demônio | Behemoth Fornalha |
-| Água | felinos | Gato de Fenda | Lince Abissal | Pantera de Piche | Pantera do Rio Negro |
-| Natureza | cervos e javalis | Gamo Carniçal | Cervo de Osso | Javali Demônio | Javali Colosso da Fenda |
-| Luz | corujas | Mocho Profano | Coruja Fendida | Coruja Demônio | Guardião dos Portões |
-| Trevas | serpentes | Víbora de Fenda | Naja Infernal | Cobra Demônio | Hidra da Fenda |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Add (lacaio) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|---|
+| Fogo | raposas e ursos | Raposa Infernal | Raposa de Cinza Fendida | Raposa de Fenda | Urso Demônio | Behemoth Fornalha |
+| Água | felinos | Gato de Fenda | Gato Afogado | Lince Abissal | Pantera de Piche | Pantera do Rio Negro |
+| Natureza | cervos e javalis | Gamo Carniçal | Leitão de Fenda | Cervo de Osso | Javali Demônio | Javali Colosso da Fenda |
+| Luz | corujas | Mocho Profano | Corujinha de Osso Áureo | Coruja Fendida | Coruja Demônio | Guardião dos Portões |
+| Trevas | serpentes | Víbora de Fenda | Áspide de Osso | Naja Infernal | Cobra Demônio | Hidra da Fenda |
 
 ### 51. `a4-fire-monster.png` — Raposa Infernal
 
@@ -1001,6 +1271,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a fox with charred cracked skin and patches of burning fur, bone spikes along the spine, longer black horns, a tail of fire.
+```
+
+### 51b. `a4-fire-monster-v2.png` — Raposa de Cinza Fendida
+
+Monstro comum (variação) · Fogo · família: raposas e ursos · capítulos 16 a 20
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 4 THEME: the rift lands. The same woodland animals of act 1, now half fused with demons: cracked charred skin, exposed glowing purple flesh, bone spikes, chains and burning rifts across the body. Much more monstrous than act 1.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small gaunt demon-fox with a partially exposed glowing ribcage, a broken iron shackle around one front leg, charred black coat split by molten orange cracks, short sharp black horns, snarling low with a split tail of embers.
 ```
 
 ### 52. `a4-water-monster.png` — Gato de Fenda
@@ -1021,6 +1309,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a wildcat with black tar-like fur dripping, bone spikes on its back, longer black horns, glowing rifts on its legs.
 ```
 
+### 52b. `a4-water-monster-v2.png` — Gato Afogado
+
+Monstro comum (variação) · Água · família: felinos · capítulos 16 a 20
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 4 THEME: the rift lands. The same woodland animals of act 1, now half fused with demons: cracked charred skin, exposed glowing purple flesh, bone spikes, chains and burning rifts across the body. Much more monstrous than act 1.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched demon-wildcat with slick deep-blue waterlogged skin stretched over exposed bone shoulders, cyan-glowing dark tar dripping from its jagged jaws, short jagged black horns, a tail ending in a bony fin, arched back ready to pounce.
+```
+
 ### 53. `a4-nature-monster.png` — Gamo Carniçal
 
 Monstro comum · Natureza · família: cervos e javalis · capítulos 16 a 20
@@ -1037,6 +1343,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a gaunt fawn with exposed ribs grown with thorns, rotten moss, longer black horns, glowing purple flesh in its wounds.
+```
+
+### 53b. `a4-nature-monster-v2.png` — Leitão de Fenda
+
+Monstro comum (variação) · Natureza · família: cervos e javalis · capítulos 16 a 20
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 4 THEME: the rift lands. The same woodland animals of act 1, now half fused with demons: cracked charred skin, exposed glowing purple flesh, bone spikes, chains and burning rifts across the body. Much more monstrous than act 1.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small twisted demon-piglet with charred bark skin split by glowing purple rifts, crooked bone tusks, spiky dead vines bursting through its spine, short curved black horns, crouched low ready to gore.
 ```
 
 ### 54. `a4-light-monster.png` — Mocho Profano
@@ -1057,6 +1381,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a little owl with tarnished gold feathers, bald patches of glowing flesh, longer black horns, a cracked halo above its head.
 ```
 
+### 54b. `a4-light-monster-v2.png` — Corujinha de Osso Áureo
+
+Monstro comum (variação) · Luz · família: corujas · capítulos 16 a 20
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 4 THEME: the rift lands. The same woodland animals of act 1, now half fused with demons: cracked charred skin, exposed glowing purple flesh, bone spikes, chains and burning rifts across the body. Much more monstrous than act 1.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched demon-owl with a half-skeletal ivory skull face, ragged gilded wings dragging tiny broken chains, short twisted black horns, glowing purple fissures pulsing beneath tarnished amber plumage.
+```
+
 ### 55. `a4-darkness-monster.png` — Víbora de Fenda
 
 Monstro comum · Trevas · família: serpentes · capítulos 16 a 20
@@ -1073,6 +1415,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a viper with cracked scales glowing purple from within, bone spikes, longer black horns, venom smoking.
+```
+
+### 55b. `a4-darkness-monster-v2.png` — Áspide de Osso
+
+Monstro comum (variação) · Trevas · família: serpentes · capítulos 16 a 20
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 4 THEME: the rift lands. The same woodland animals of act 1, now half fused with demons: cracked charred skin, exposed glowing purple flesh, bone spikes, chains and burning rifts across the body. Much more monstrous than act 1.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small demon-viper with exposed white vertebrae running along its dark-violet coils, a small iron collar with snapped chain links behind its neck, short curved black horns, jaws unhinged spewing dark purple smoke.
 ```
 
 ### 56. `a4-fire-add.png` — Raposa de Fenda
@@ -1349,13 +1709,13 @@ CREATURE: a colossal demon owl guardian standing like a sentinel, wings folded l
 
 ## Ato 5 — O Submundo (capítulos 21 a 25)
 
-| Elemento | Família | Monstro comum | Add (lacaio) | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|---|
-| Fogo | diabretes de brasa | Diabrete de Brasa | Diabrete Lanceiro | Demônio de Brasa | Senhor das Cinzas |
-| Água | enguias de cinza | Enguia de Cinza | Enguia de Piche | Moreia do Rio de Cinza | Serpente-Rio, a Que Bebe a Seiva |
-| Natureza | árvores de osso | Broto de Osso | Galho Ossudo | Ent de Osso | Árvore Invertida |
-| Luz | anjos falsos | Querubim Falso | Anjo de Latão | Anjo Dourado Falso | Arauto da Falsa Aurora |
-| Trevas | sombras vivas | Sombra Rastejante | Sombra Gêmea | Sombra Devoradora | Eco Sem Rosto |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Add (lacaio) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|---|
+| Fogo | diabretes de brasa | Diabrete de Brasa | Diabrete Piroclasto | Diabrete Lanceiro | Demônio de Brasa | Senhor das Cinzas |
+| Água | enguias de cinza | Enguia de Cinza | Lampreia de Cinza | Enguia de Piche | Moreia do Rio de Cinza | Serpente-Rio, a Que Bebe a Seiva |
+| Natureza | árvores de osso | Broto de Osso | Muda de Espinho Ósseo | Galho Ossudo | Ent de Osso | Árvore Invertida |
+| Luz | anjos falsos | Querubim Falso | Acólito de Latão | Anjo de Latão | Anjo Dourado Falso | Arauto da Falsa Aurora |
+| Trevas | sombras vivas | Sombra Rastejante | Fagulha Sombria | Sombra Gêmea | Sombra Devoradora | Eco Sem Rosto |
 
 ### 71. `a5-fire-monster.png` — Diabrete de Brasa
 
@@ -1373,6 +1733,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small imp of black coal skin with glowing magma cracks, short black horns, a pointed tail, a mischievous grin.
+```
+
+### 71b. `a5-fire-monster-v2.png` — Diabrete Piroclasto
+
+Monstro comum (variação) · Fogo · família: diabretes de brasa · capítulos 21 a 25
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 5 THEME: the Underworld itself. Native demons of a world of ash rivers, bone forests and stolen golden sap flowing downward. Not animals: demonic creatures with an ancient, otherworldly look.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched fire imp with jagged volcanic obsidian plates on its shoulders, tiny bat-like ember wings flaring behind it, short curved black horns, clutching a glowing coal chunk in one clawed hand, cackling pose.
 ```
 
 ### 72. `a5-water-monster.png` — Enguia de Cinza
@@ -1393,6 +1771,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small eel of grey ash-water, short black horns, glowing purple stripes, swimming upright in the air.
 ```
 
+### 72b. `a5-water-monster-v2.png` — Lampreia de Cinza
+
+Monstro comum (variação) · Água · família: enguias de cinza · capítulos 21 a 25
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 5 THEME: the Underworld itself. Native demons of a world of ash rivers, bone forests and stolen golden sap flowing downward. Not animals: demonic creatures with an ancient, otherworldly look.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small coiled dark-teal ash-water lamprey hovering horizontally in an S-curve, translucent fin-frills glowing cyan, a circular toothed maw turned left, short black horns, dripping grey ash-water and small bubbles.
+```
+
 ### 73. `a5-nature-monster.png` — Broto de Osso
 
 Monstro comum · Natureza · família: árvores de osso · capítulos 21 a 25
@@ -1409,6 +1805,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small walking sapling of white bone with twig-like bone fingers, short black horns, a few black leaves.
+```
+
+### 73b. `a5-nature-monster-v2.png` — Muda de Espinho Ósseo
+
+Monstro comum (variação) · Natureza · família: árvores de osso · capítulos 21 a 25
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 5 THEME: the Underworld itself. Native demons of a world of ash rivers, bone forests and stolen golden sap flowing downward. Not animals: demonic creatures with an ancient, otherworldly look.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hunched thorn-bush demon made of tangled dark roots and jagged white bone spikes, mossy lime rot clinging to its core, short black horns sprouting from a skull-like wooden knot, a few drifting spores around it.
 ```
 
 ### 74. `a5-light-monster.png` — Querubim Falso
@@ -1429,6 +1843,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small cherub-like demon with gilded skin, tiny golden wings, short black horns, a mask-like smiling face.
 ```
 
+### 74b. `a5-light-monster-v2.png` — Acólito de Latão
+
+Monstro comum (variação) · Luz · família: anjos falsos · capítulos 21 a 25
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 5 THEME: the Underworld itself. Native demons of a world of ash rivers, bone forests and stolen golden sap flowing downward. Not animals: demonic creatures with an ancient, otherworldly look.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small floating porcelain-faced false cherub wrapped in tattered ivory and gold ribbons, four tiny stiff golden pinions, a cracked brass halo ring tilted behind its short black horns, hands clasped mockingly in prayer.
+```
+
 ### 75. `a5-darkness-monster.png` — Sombra Rastejante
 
 Monstro comum · Trevas · família: sombras vivas · capítulos 21 a 25
@@ -1445,6 +1877,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small creature of living shadow crawling on four limbs, short black horns, red eyes in a faceless head.
+```
+
+### 75b. `a5-darkness-monster-v2.png` — Fagulha Sombria
+
+Monstro comum (variação) · Trevas · família: sombras vivas · capítulos 21 a 25
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 5 THEME: the Underworld itself. Native demons of a world of ash rivers, bone forests and stolen golden sap flowing downward. Not animals: demonic creatures with an ancient, otherworldly look.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small upright hunched wisp-demon of condensed indigo shadow with oversized smoky claws dangling low, a jagged hood-like dark silhouette, short black horns poking through the mist, glowing red eyes and purple veins flickering within.
 ```
 
 ### 76. `a5-fire-add.png` — Diabrete Lanceiro
@@ -1721,13 +2171,13 @@ CREATURE: a colossal false angel herald blowing a golden horn, huge radiant wing
 
 ## Ato 6 — Trono Sob as Raízes (capítulos 26 a 30)
 
-| Elemento | Família | Monstro comum | Add (lacaio) | Miniboss | Chefe do capítulo |
-|---|---|---|---|---|---|
-| Fogo | cães infernais | Cão Infernal | Cão de Guarda Rubro | Mastim do Trono | Cérbero da Forja Rubra |
-| Água | krakens | Polvo Negro | Lula do Fosso | Kraken Jovem | Kraken do Fosso do Trono |
-| Natureza | gólens de raiz | Pedrisco de Raiz | Gólem de Raiz | Gólem Colosso | Titã das Raízes Mortas |
-| Luz | arautos dourados | Lacaio Dourado | Arauto Dourado | Paladino da Falsa Luz | Morvath, o Rei Sob as Raízes |
-| Trevas | cavaleiros ocos | Escudeiro Oco | Cavaleiro Oco | Comandante Oco | General Oco, a Mão de Morvath |
+| Elemento | Família | Monstro comum | Variação (comum v2) | Add (lacaio) | Miniboss | Chefe do capítulo |
+|---|---|---|---|---|---|---|
+| Fogo | cães infernais | Cão Infernal | Sabujo do Trono | Cão de Guarda Rubro | Mastim do Trono | Cérbero da Forja Rubra |
+| Água | krakens | Polvo Negro | Náutilo do Fosso | Lula do Fosso | Kraken Jovem | Kraken do Fosso do Trono |
+| Natureza | gólens de raiz | Pedrisco de Raiz | Sentinela de Raiz | Gólem de Raiz | Gólem Colosso | Titã das Raízes Mortas |
+| Luz | arautos dourados | Lacaio Dourado | Trombeteiro Dourado | Arauto Dourado | Paladino da Falsa Luz | Morvath, o Rei Sob as Raízes |
+| Trevas | cavaleiros ocos | Escudeiro Oco | Pajem Oco | Cavaleiro Oco | Comandante Oco | General Oco, a Mão de Morvath |
 
 ### 91. `a6-fire-monster.png` — Cão Infernal
 
@@ -1745,6 +2195,24 @@ ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molt
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small hellhound with black coal skin, a mane of flames, short black horns, a black and gold collar.
+```
+
+### 91b. `a6-fire-monster-v2.png` — Sabujo do Trono
+
+Monstro comum (variação) · Fogo · família: cães infernais · capítulos 26 a 30
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 6 THEME: the Throne Beneath the Roots. The elite guard of Morvath, the demon king: the strongest Underworld creatures wearing black and gold armor, royal regalia, chains and sigils. The most ornate enemies of the game.
+
+ELEMENT FIRE: palette of ember orange, deep red and charcoal black, glowing molten cracks, small sparks and heat shimmer.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small lean royal hellhound with sleek charcoal hide and a gold-trimmed black muzzle-guard, burning ember ridges running down its back and tail, short curved black horns, prowling low ready to lunge.
 ```
 
 ### 92. `a6-water-monster.png` — Polvo Negro
@@ -1765,6 +2233,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small black octopus with gold rings on its tentacles, short black horns, glowing purple suckers.
 ```
 
+### 92b. `a6-water-monster-v2.png` — Náutilo do Fosso
+
+Monstro comum (variação) · Água · família: krakens · capítulos 26 a 30
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 6 THEME: the Throne Beneath the Roots. The elite guard of Morvath, the demon king: the strongest Underworld creatures wearing black and gold armor, royal regalia, chains and sigils. The most ornate enemies of the game.
+
+ELEMENT WATER: palette of deep blue, teal and cyan, wet glossy highlights, droplets and small bubbles.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small deep-blue abyssal nautilus-squid with an ornate black-and-gold spiral shell on its back, short black horns jutting from its brow, cyan-tipped curling tentacles poised forward, glossy water droplets around it.
+```
+
 ### 93. `a6-nature-monster.png` — Pedrisco de Raiz
 
 Monstro comum · Natureza · família: gólens de raiz · capítulos 26 a 30
@@ -1781,6 +2267,24 @@ ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and v
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small golem of stone and black roots, short black horns, a glowing purple core in its chest.
+```
+
+### 93b. `a6-nature-monster-v2.png` — Sentinela de Raiz
+
+Monstro comum (variação) · Natureza · família: gólens de raiz · capítulos 26 a 30
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 6 THEME: the Throne Beneath the Roots. The elite guard of Morvath, the demon king: the strongest Underworld creatures wearing black and gold armor, royal regalia, chains and sigils. The most ornate enemies of the game.
+
+ELEMENT NATURE: palette of moss green, bark brown and lime, leaves, thorns and vines, a few drifting spores.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small squat royal root-construct bound with gilded brass bands and mossy dark bark plates, thorny lime-green tendrils forming two uneven arms, short black horns set into its stone head, heavy stomping stance.
 ```
 
 ### 94. `a6-light-monster.png` — Lacaio Dourado
@@ -1801,6 +2305,24 @@ ROLE: common weak enemy, the youngest and smallest of its family. Small and comp
 CREATURE: a small gilded imp in a tiny golden robe, short black horns, holding a lantern of false light.
 ```
 
+### 94b. `a6-light-monster-v2.png` — Trombeteiro Dourado
+
+Monstro comum (variação) · Luz · família: arautos dourados · capítulos 26 a 30
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 6 THEME: the Throne Beneath the Roots. The elite guard of Morvath, the demon king: the strongest Underworld creatures wearing black and gold armor, royal regalia, chains and sigils. The most ornate enemies of the game.
+
+ELEMENT LIGHT: palette of warm gold, amber and ivory white, soft radiant glow, tiny floating motes of light.
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small ornate demon page in black-and-gold livery with a tiny gilded half-mask, short black horns, holding a small glowing amber bell-censer trailing false golden light motes, pompous hunched stance.
+```
+
 ### 95. `a6-darkness-monster.png` — Escudeiro Oco
 
 Monstro comum · Trevas · família: cavaleiros ocos · capítulos 26 a 30
@@ -1817,6 +2339,24 @@ ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark s
 ROLE: common weak enemy, the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
 
 CREATURE: a small hollow suit of black armor with nothing inside but purple smoke, short black horns on its helm, a dented shield.
+```
+
+### 95b. `a6-darkness-monster-v2.png` — Pajem Oco
+
+Monstro comum (variação) · Trevas · família: cavaleiros ocos · capítulos 26 a 30
+
+```
+Style: 2D hand-painted fantasy game art, clean bold dark outlines, soft cel shading with rich painterly color, vibrant saturated palette, high contrast. Enemy creature for a side-view idle/clicker RPG. ONE creature, full body, side view facing LEFT (three-quarter turned slightly to the viewer), menacing idle stance, feet or body on the same invisible ground line, readable silhouette at 220x250 px. Mystical forest-of-light world (the Great Tree, glowing sap magic). Flat solid magenta #FF00FF background, no scenery, no ground, no cast shadow, no text, no watermark, no frame, no UI. Square 1:1 image. Avoid: photorealism, 3D render, blurry, extra limbs, cropped body, multiple creatures, humans, background scenery, text, logo, magenta or pink on the creature itself.
+
+UNDERWORLD MARK (same on every creature of the game): glowing RED eyes, curved BLACK horns, and glowing purple veins pulsing under the fur, feathers, scales or skin. The higher the rank, the bigger the horns and the more veins.
+
+ACT 6 THEME: the Throne Beneath the Roots. The elite guard of Morvath, the demon king: the strongest Underworld creatures wearing black and gold armor, royal regalia, chains and sigils. The most ornate enemies of the game.
+
+ELEMENT DARKNESS: palette of deep violet, indigo and near-black, wisps of dark smoke, purple venom (the eyes stay red).
+
+ROLE: common weak enemy (alternate visual variant), the youngest and smallest of its family. Small and compact, simple shape, short horns. FRAMING (critical): the creature fills about 55% of the canvas height, centered, at least 15% empty magenta margin on every side.
+
+CREATURE: a small hollow animated black-and-gold breastplate and horned sallet helm held together by swirling indigo shadow, wielding a notched short dagger gleaming with purple venom, short black horns on its helm, aggressive crouched fencing stance.
 ```
 
 ### 96. `a6-fire-add.png` — Cão de Guarda Rubro
@@ -2096,10 +2636,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | # | Ato | Tipo | Elemento | Monstro | Arquivo | Gerado |
 |---|---|---|---|---|---|---|
 | 1 | 1 | Monstro comum | Fogo | Raposa Brasa | `a1-fire-monster.png` | [ ] |
+| 1b | 1 | Monstro comum (v2) | Fogo | Raposa Fumegante | `a1-fire-monster-v2.png` | [ ] |
 | 2 | 1 | Monstro comum | Água | Gato-do-Brejo | `a1-water-monster.png` | [ ] |
+| 2b | 1 | Monstro comum (v2) | Água | Gato-da-Corredeira | `a1-water-monster-v2.png` | [ ] |
 | 3 | 1 | Monstro comum | Natureza | Gamo de Musgo | `a1-nature-monster.png` | [ ] |
+| 3b | 1 | Monstro comum (v2) | Natureza | Leitão Espinheiro | `a1-nature-monster-v2.png` | [ ] |
 | 4 | 1 | Monstro comum | Luz | Mocho Lúmen | `a1-light-monster.png` | [ ] |
+| 4b | 1 | Monstro comum (v2) | Luz | Corujinha de Seiva | `a1-light-monster-v2.png` | [ ] |
 | 5 | 1 | Monstro comum | Trevas | Víbora Umbral | `a1-darkness-monster.png` | [ ] |
+| 5b | 1 | Monstro comum (v2) | Trevas | Serpente-Cipó Umbral | `a1-darkness-monster-v2.png` | [ ] |
 | 6 | 1 | Miniboss | Fogo | Urso Brasa | `a1-fire-miniboss.png` | [ ] |
 | 7 | 1 | Miniboss | Água | Lince do Brejo | `a1-water-miniboss.png` | [ ] |
 | 8 | 1 | Miniboss | Natureza | Javali Espinheiro | `a1-nature-miniboss.png` | [ ] |
@@ -2111,10 +2656,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | 14 | 1 | Chefe do capítulo | Natureza | Rei-Javali Espinheiro | `boss-c04.png` | [ ] |
 | 15 | 1 | Chefe do capítulo | Luz | Coruja Áurea, Guardiã da Seiva | `boss-c05.png` | [ ] |
 | 16 | 2 | Monstro comum | Fogo | Salamandra de Magma | `a2-fire-monster.png` | [ ] |
+| 16b | 2 | Monstro comum (v2) | Fogo | Salamandra de Escória | `a2-fire-monster-v2.png` | [ ] |
 | 17 | 2 | Monstro comum | Água | Axolote Cego | `a2-water-monster.png` | [ ] |
+| 17b | 2 | Monstro comum (v2) | Água | Sapinho Cego da Gruta | `a2-water-monster-v2.png` | [ ] |
 | 18 | 2 | Monstro comum | Natureza | Toupeira Raiz | `a2-nature-monster.png` | [ ] |
+| 18b | 2 | Monstro comum (v2) | Natureza | Texugo de Musgo | `a2-nature-monster-v2.png` | [ ] |
 | 19 | 2 | Monstro comum | Luz | Morceguinho Albino | `a2-light-monster.png` | [ ] |
+| 19b | 2 | Monstro comum (v2) | Luz | Morcego de Cristal | `a2-light-monster-v2.png` | [ ] |
 | 20 | 2 | Monstro comum | Trevas | Aranha das Raízes | `a2-darkness-monster.png` | [ ] |
+| 20b | 2 | Monstro comum (v2) | Trevas | Aranha-Escorpião das Raízes | `a2-darkness-monster-v2.png` | [ ] |
 | 21 | 2 | Miniboss | Fogo | Salamandra-Forja | `a2-fire-miniboss.png` | [ ] |
 | 22 | 2 | Miniboss | Água | Sapo das Cavernas | `a2-water-miniboss.png` | [ ] |
 | 23 | 2 | Miniboss | Natureza | Texugo Couraçado | `a2-nature-miniboss.png` | [ ] |
@@ -2126,10 +2676,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | 29 | 2 | Chefe do capítulo | Natureza | Toupeira-Titã Soterrada | `boss-c09.png` | [ ] |
 | 30 | 2 | Chefe do capítulo | Luz | Morcego Prismático | `boss-c10.png` | [ ] |
 | 31 | 3 | Monstro comum | Fogo | Gavião Brasa | `a3-fire-monster.png` | [ ] |
+| 31b | 3 | Monstro comum (v2) | Fogo | Peneireiro de Cinzas | `a3-fire-monster-v2.png` | [ ] |
 | 32 | 3 | Monstro comum | Água | Rã-de-Copa | `a3-water-monster.png` | [ ] |
+| 32b | 3 | Monstro comum (v2) | Água | Perereca de Orvalho | `a3-water-monster-v2.png` | [ ] |
 | 33 | 3 | Monstro comum | Natureza | Esquilo Espinho | `a3-nature-monster.png` | [ ] |
+| 33b | 3 | Monstro comum (v2) | Natureza | Sagui de Folha | `a3-nature-monster-v2.png` | [ ] |
 | 34 | 3 | Monstro comum | Luz | Borboleta Lúmen | `a3-light-monster.png` | [ ] |
+| 34b | 3 | Monstro comum (v2) | Luz | Mariposa Lúmen | `a3-light-monster-v2.png` | [ ] |
 | 35 | 3 | Monstro comum | Trevas | Corvo Umbral | `a3-darkness-monster.png` | [ ] |
+| 35b | 3 | Monstro comum (v2) | Trevas | Gralha da Névoa | `a3-darkness-monster-v2.png` | [ ] |
 | 36 | 3 | Add (lacaio) | Fogo | Falcão Brasa | `a3-fire-add.png` | [ ] |
 | 37 | 3 | Add (lacaio) | Água | Rã-de-Chuva | `a3-water-add.png` | [ ] |
 | 38 | 3 | Add (lacaio) | Natureza | Esquilo Voador | `a3-nature-add.png` | [ ] |
@@ -2146,10 +2701,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | 49 | 3 | Chefe do capítulo | Natureza | Símio da Árvore Apodrecida | `boss-c14.png` | [ ] |
 | 50 | 3 | Chefe do capítulo | Luz | A Luz Faminta, Serafim Caído da Grande Árvore | `boss-c15.png` | [ ] |
 | 51 | 4 | Monstro comum | Fogo | Raposa Infernal | `a4-fire-monster.png` | [ ] |
+| 51b | 4 | Monstro comum (v2) | Fogo | Raposa de Cinza Fendida | `a4-fire-monster-v2.png` | [ ] |
 | 52 | 4 | Monstro comum | Água | Gato de Fenda | `a4-water-monster.png` | [ ] |
+| 52b | 4 | Monstro comum (v2) | Água | Gato Afogado | `a4-water-monster-v2.png` | [ ] |
 | 53 | 4 | Monstro comum | Natureza | Gamo Carniçal | `a4-nature-monster.png` | [ ] |
+| 53b | 4 | Monstro comum (v2) | Natureza | Leitão de Fenda | `a4-nature-monster-v2.png` | [ ] |
 | 54 | 4 | Monstro comum | Luz | Mocho Profano | `a4-light-monster.png` | [ ] |
+| 54b | 4 | Monstro comum (v2) | Luz | Corujinha de Osso Áureo | `a4-light-monster-v2.png` | [ ] |
 | 55 | 4 | Monstro comum | Trevas | Víbora de Fenda | `a4-darkness-monster.png` | [ ] |
+| 55b | 4 | Monstro comum (v2) | Trevas | Áspide de Osso | `a4-darkness-monster-v2.png` | [ ] |
 | 56 | 4 | Add (lacaio) | Fogo | Raposa de Fenda | `a4-fire-add.png` | [ ] |
 | 57 | 4 | Add (lacaio) | Água | Lince Abissal | `a4-water-add.png` | [ ] |
 | 58 | 4 | Add (lacaio) | Natureza | Cervo de Osso | `a4-nature-add.png` | [ ] |
@@ -2166,10 +2726,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | 69 | 4 | Chefe do capítulo | Natureza | Javali Colosso da Fenda | `boss-c19.png` | [ ] |
 | 70 | 4 | Chefe do capítulo | Luz | Guardião dos Portões | `boss-c20.png` | [ ] |
 | 71 | 5 | Monstro comum | Fogo | Diabrete de Brasa | `a5-fire-monster.png` | [ ] |
+| 71b | 5 | Monstro comum (v2) | Fogo | Diabrete Piroclasto | `a5-fire-monster-v2.png` | [ ] |
 | 72 | 5 | Monstro comum | Água | Enguia de Cinza | `a5-water-monster.png` | [ ] |
+| 72b | 5 | Monstro comum (v2) | Água | Lampreia de Cinza | `a5-water-monster-v2.png` | [ ] |
 | 73 | 5 | Monstro comum | Natureza | Broto de Osso | `a5-nature-monster.png` | [ ] |
+| 73b | 5 | Monstro comum (v2) | Natureza | Muda de Espinho Ósseo | `a5-nature-monster-v2.png` | [ ] |
 | 74 | 5 | Monstro comum | Luz | Querubim Falso | `a5-light-monster.png` | [ ] |
+| 74b | 5 | Monstro comum (v2) | Luz | Acólito de Latão | `a5-light-monster-v2.png` | [ ] |
 | 75 | 5 | Monstro comum | Trevas | Sombra Rastejante | `a5-darkness-monster.png` | [ ] |
+| 75b | 5 | Monstro comum (v2) | Trevas | Fagulha Sombria | `a5-darkness-monster-v2.png` | [ ] |
 | 76 | 5 | Add (lacaio) | Fogo | Diabrete Lanceiro | `a5-fire-add.png` | [ ] |
 | 77 | 5 | Add (lacaio) | Água | Enguia de Piche | `a5-water-add.png` | [ ] |
 | 78 | 5 | Add (lacaio) | Natureza | Galho Ossudo | `a5-nature-add.png` | [ ] |
@@ -2186,10 +2751,15 @@ CREATURE: the colossal demon king Morvath, tall and regal, a body of black roots
 | 89 | 5 | Chefe do capítulo | Natureza | Árvore Invertida | `boss-c24.png` | [ ] |
 | 90 | 5 | Chefe do capítulo | Luz | Arauto da Falsa Aurora | `boss-c25.png` | [ ] |
 | 91 | 6 | Monstro comum | Fogo | Cão Infernal | `a6-fire-monster.png` | [ ] |
+| 91b | 6 | Monstro comum (v2) | Fogo | Sabujo do Trono | `a6-fire-monster-v2.png` | [ ] |
 | 92 | 6 | Monstro comum | Água | Polvo Negro | `a6-water-monster.png` | [ ] |
+| 92b | 6 | Monstro comum (v2) | Água | Náutilo do Fosso | `a6-water-monster-v2.png` | [ ] |
 | 93 | 6 | Monstro comum | Natureza | Pedrisco de Raiz | `a6-nature-monster.png` | [ ] |
+| 93b | 6 | Monstro comum (v2) | Natureza | Sentinela de Raiz | `a6-nature-monster-v2.png` | [ ] |
 | 94 | 6 | Monstro comum | Luz | Lacaio Dourado | `a6-light-monster.png` | [ ] |
+| 94b | 6 | Monstro comum (v2) | Luz | Trombeteiro Dourado | `a6-light-monster-v2.png` | [ ] |
 | 95 | 6 | Monstro comum | Trevas | Escudeiro Oco | `a6-darkness-monster.png` | [ ] |
+| 95b | 6 | Monstro comum (v2) | Trevas | Pajem Oco | `a6-darkness-monster-v2.png` | [ ] |
 | 96 | 6 | Add (lacaio) | Fogo | Cão de Guarda Rubro | `a6-fire-add.png` | [ ] |
 | 97 | 6 | Add (lacaio) | Água | Lula do Fosso | `a6-water-add.png` | [ ] |
 | 98 | 6 | Add (lacaio) | Natureza | Gólem de Raiz | `a6-nature-add.png` | [ ] |
