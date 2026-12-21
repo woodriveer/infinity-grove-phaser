@@ -1,38 +1,38 @@
 {
   ".claude/skills/tlc-spec-driven/scripts/check_commit.py": {
-    "mtime": 1794684225.084643,
-    "seen": 1795736622.2400372,
+    "mtime": 1797617244.030851,
+    "seen": 1797620585.8276072,
     "ast_hash": "22c2287a8d6a292f7ad0b591976c34ff",
     "semantic_hash": "22c2287a8d6a292f7ad0b591976c34ff"
   },
   ".claude/skills/tlc-spec-driven/scripts/lessons.py": {
-    "mtime": 1794684225.0856588,
-    "seen": 1795736622.2400408,
+    "mtime": 1797617244.031852,
+    "seen": 1797620585.8276107,
     "ast_hash": "4034140055ef90b619ad7171883a3b7f",
     "semantic_hash": "4034140055ef90b619ad7171883a3b7f"
   },
   ".claude/skills/tlc-spec-driven/scripts/validate_spec.py": {
-    "mtime": 1794684225.0856588,
-    "seen": 1795736622.240044,
+    "mtime": 1797617244.031852,
+    "seen": 1797620585.8276136,
     "ast_hash": "6a274de5b6c714e50da40a523e5e4486",
     "semantic_hash": "6a274de5b6c714e50da40a523e5e4486"
   },
   ".claude/skills/tlc-spec-driven/scripts/validate_state.py": {
-    "mtime": 1794684225.086717,
-    "seen": 1795736622.2400472,
+    "mtime": 1797617244.031852,
+    "seen": 1797620585.8276165,
     "ast_hash": "ad2b4e4f925d39b55e67d7f07735e601",
     "semantic_hash": "ad2b4e4f925d39b55e67d7f07735e601"
   },
   ".claude/skills/tlc-spec-driven/scripts/validate_tasks.py": {
-    "mtime": 1794684225.086717,
-    "seen": 1795736622.24005,
+    "mtime": 1797617244.0333593,
+    "seen": 1797620585.8276193,
     "ast_hash": "03dd35699a452eb9b5e136fd6ee704e7",
     "semantic_hash": "03dd35699a452eb9b5e136fd6ee704e7"
   },
   ".specs/lessons.json": {
-    "mtime": 1795109638.9573548,
-    "seen": 1795736622.2401185,
-    "ast_hash": "793eda4c694bce4a181f24f2647ae24b",
+    "mtime": 1797617296.1709833,
+    "seen": 1797620585.8336504,
+    "ast_hash": "05542f3d0546b809c9ca0f367ab1e121",
     "semantic_hash": ""
   },
   "art/kael_rig/kael_rig.json": {
@@ -444,8 +444,8 @@
     "semantic_hash": ""
   },
   "backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/domain/Equipment.kt": {
-    "mtime": 1795197393.065514,
-    "seen": 1795736622.2405329,
+    "mtime": 1795919826.067051,
+    "seen": 1795940523.174303,
     "ast_hash": "4a346951b84358a4cac34382f2cda33a",
     "semantic_hash": ""
   },
@@ -1032,8 +1032,8 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentControllerIT.kt": {
-    "mtime": 1795197393.087088,
-    "seen": 1795736622.2410135,
+    "mtime": 1795919826.0676672,
+    "seen": 1795940523.2183242,
     "ast_hash": "8a8298c547eb7f0d015dcacec03153fc",
     "semantic_hash": ""
   },
@@ -1044,14 +1044,14 @@
     "semantic_hash": "cea15f75b13eaf92fe6912dd819468dc"
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentRefineIT.kt": {
-    "mtime": 1795197393.0891392,
-    "seen": 1795736622.2410185,
+    "mtime": 1795919826.0691936,
+    "seen": 1795940523.2186484,
     "ast_hash": "da1a4e63953e341988bf66c3b87c2d07",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentRerollIT.kt": {
-    "mtime": 1795197393.090093,
-    "seen": 1795736622.2410212,
+    "mtime": 1795919826.070211,
+    "seen": 1795940523.2186534,
     "ast_hash": "6b05ea8195df217056e2281e7041daaa",
     "semantic_hash": ""
   },
@@ -1170,8 +1170,8 @@
     "semantic_hash": "8a3bc993befe0c8f1e8f4580d8d99a5b"
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/EquipmentTest.kt": {
-    "mtime": 1795197393.0953822,
-    "seen": 1795736622.2411191,
+    "mtime": 1795919826.071767,
+    "seen": 1795940523.2267551,
     "ast_hash": "abfffe5a8b31553e3cb4a93de264bf65",
     "semantic_hash": ""
   },
@@ -1248,8 +1248,8 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/WalletTest.kt": {
-    "mtime": 1794684226.6912956,
-    "seen": 1795736622.241168,
+    "mtime": 1795919246.0270078,
+    "seen": 1795940523.231982,
     "ast_hash": "69c13ac9b301113f8c3ba74b07e3561e",
     "semantic_hash": "69c13ac9b301113f8c3ba74b07e3561e"
   },
@@ -1524,8 +1524,8 @@
     "semantic_hash": ""
   },
   "game/e2e/equipment.spec.js": {
-    "mtime": 1795887498.8313243,
-    "seen": 1795915810.0348003,
+    "mtime": 1795919826.0747783,
+    "seen": 1795940523.2528589,
     "ast_hash": "c539668775319d38befe04ff9b9e4276",
     "semantic_hash": ""
   },
@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "game/e2e/farm.spec.js": {
-    "mtime": 1795843321.1988192,
-    "seen": 1795915810.0348063,
-    "ast_hash": "c91df7cec741aa7c2d38e85d2824f4cb",
+    "mtime": 1795919246.029008,
+    "seen": 1795940523.2530694,
+    "ast_hash": "4e0bb088acdeb087a276595aff44be82",
     "semantic_hash": ""
   },
   "game/e2e/heroAscension.spec.js": {
@@ -1578,14 +1578,14 @@
     "semantic_hash": ""
   },
   "game/e2e/support/coverage.js": {
-    "mtime": 1795859157.4700894,
-    "seen": 1795915810.035449,
+    "mtime": 1795939882.9144132,
+    "seen": 1795940523.2606616,
     "ast_hash": "1234a62d087bea2539defcd7a6f6f7aa",
     "semantic_hash": ""
   },
   "game/e2e/support/fakeBackend.js": {
-    "mtime": 1795887498.8379583,
-    "seen": 1795915810.0354517,
+    "mtime": 1795919826.0757768,
+    "seen": 1795940523.2606673,
     "ast_hash": "fc3a2d575d34a5adcd07c66bb4a3f149",
     "semantic_hash": ""
   },
@@ -1788,15 +1788,15 @@
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/ClickerGame.js": {
-    "mtime": 1795915477.3079946,
-    "seen": 1795915810.0456064,
-    "ast_hash": "c10aef952bfe9eb2249aa8cf32a86380",
+    "mtime": 1797628665.4012718,
+    "seen": 1797630117.1362903,
+    "ast_hash": "aea0c0d8cdfc0143a2c4a24fead51a62",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/ClickerGame.test.js": {
-    "mtime": 1795915477.3109941,
-    "seen": 1795915810.0456104,
-    "ast_hash": "7124ca8540d22b2753a5a39c7faad998",
+    "mtime": 1797628677.3750248,
+    "seen": 1797630117.1362996,
+    "ast_hash": "97c229b7b5716b292892dfa9959ac4e0",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/HeroUi.js": {
@@ -2238,15 +2238,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/campaign/campaign.js": {
-    "mtime": 1795842172.501603,
-    "seen": 1795843237.6858566,
+    "mtime": 1795919246.0355208,
+    "seen": 1795940523.3044958,
     "ast_hash": "3acf42e32b3ab0770e87f1100b60b971",
     "semantic_hash": ""
   },
   "game/src/domain/campaign/campaign.test.js": {
-    "mtime": 1795842334.9007697,
-    "seen": 1795843237.6858637,
-    "ast_hash": "23af659767f8dd00f8f7b9850de1616e",
+    "mtime": 1795919246.0365243,
+    "seen": 1795940523.304501,
+    "ast_hash": "fe696d9dc007658691577d19a0d0be35",
     "semantic_hash": ""
   },
   "game/src/domain/combat/autoClick.js": {
@@ -2544,129 +2544,129 @@
     "semantic_hash": ""
   },
   ".claude/agents/game-dev.md": {
-    "mtime": 1795806094.496368,
-    "seen": 1795827625.7733119,
+    "mtime": 1797617243.7549443,
+    "seen": 1797620586.1107347,
     "ast_hash": "eee01b5a974adbd8069935e615406504",
     "semantic_hash": ""
   },
   ".claude/agents/gitops.md": {
-    "mtime": 1795806094.4994266,
-    "seen": 1795827625.773314,
-    "ast_hash": "f9fd7e027e98ff7fc87013c041fb40ba",
+    "mtime": 1797630057.5552454,
+    "seen": 1797630117.6557145,
+    "ast_hash": "b36be9e9523363cbf5ced43f15f38de2",
     "semantic_hash": ""
   },
   ".claude/agents/kotlin-backend-dev.md": {
-    "mtime": 1795806094.5014293,
-    "seen": 1795827625.773316,
+    "mtime": 1797617243.756451,
+    "seen": 1797620586.1107419,
     "ast_hash": "1729cf836c32fb335d69b89f407d6277",
     "semantic_hash": ""
   },
   ".claude/agents/product-owner.md": {
-    "mtime": 1795135019.7010796,
-    "seen": 1795736622.2435613,
-    "ast_hash": "fa9e67cefdc4fc164272dac16f30b0ad",
+    "mtime": 1797630057.5575404,
+    "seen": 1797630117.6565068,
+    "ast_hash": "e730fc09c12329c32ad4af0ddc2f3280",
     "semantic_hash": ""
   },
   ".claude/agents/test-engineer.md": {
-    "mtime": 1795806094.5024269,
-    "seen": 1795827625.773457,
-    "ast_hash": "57344b419c9cb45694de9dc66f5fb921",
+    "mtime": 1797630057.5530322,
+    "seen": 1797630117.656515,
+    "ast_hash": "a201318b510b68a76f3ba4b6b19d2c30",
     "semantic_hash": ""
   },
   ".claude/agents/ui-artist.md": {
-    "mtime": 1795552392.0667136,
-    "seen": 1795736622.24357,
-    "ast_hash": "088eb73115e21e4fcf793fcb421b9beb",
+    "mtime": 1797617243.759086,
+    "seen": 1797620586.1107495,
+    "ast_hash": "5f70a60aa4738e9ab9c7db93f139803d",
     "semantic_hash": ""
   },
   ".claude/skills/tlc-spec-driven/SKILL.md": {
-    "mtime": 1795135019.7021725,
-    "seen": 1795736622.24467,
+    "mtime": 1797617244.0238514,
+    "seen": 1797620586.1112823,
     "ast_hash": "750c8ae3153715fef40d43439d5bec42",
     "semantic_hash": ""
   },
   ".claude/skills/tlc-spec-driven/references/code-analysis.md": {
-    "mtime": 1794684225.076607,
-    "seen": 1795736622.2446744,
+    "mtime": 1797617244.024854,
+    "seen": 1797620586.111285,
     "ast_hash": "315766b8b5478a7946bcc7b940bcb69d",
     "semantic_hash": "315766b8b5478a7946bcc7b940bcb69d"
   },
   ".claude/skills/tlc-spec-driven/references/coding-principles.md": {
-    "mtime": 1794684225.0776072,
-    "seen": 1795736622.2446795,
+    "mtime": 1797617244.024854,
+    "seen": 1797620586.1112878,
     "ast_hash": "82cc7ec53cae98f48711079f90279968",
     "semantic_hash": "82cc7ec53cae98f48711079f90279968"
   },
   ".claude/skills/tlc-spec-driven/references/context-limits.md": {
-    "mtime": 1794684225.0786068,
-    "seen": 1795736622.244684,
+    "mtime": 1797617244.0258543,
+    "seen": 1797620586.1112902,
     "ast_hash": "99329520fb495873de5791154a2a472d",
     "semantic_hash": "99329520fb495873de5791154a2a472d"
   },
   ".claude/skills/tlc-spec-driven/references/design.md": {
-    "mtime": 1794684225.0786068,
-    "seen": 1795736622.2446887,
+    "mtime": 1797617244.026856,
+    "seen": 1797620586.1112924,
     "ast_hash": "249d98d9411581aee4a5446aaaaf2f7f",
     "semantic_hash": "249d98d9411581aee4a5446aaaaf2f7f"
   },
   ".claude/skills/tlc-spec-driven/references/discuss.md": {
-    "mtime": 1794684225.0796332,
-    "seen": 1795736622.244693,
+    "mtime": 1797617244.026856,
+    "seen": 1797620586.1112945,
     "ast_hash": "b34474b26848952784535ebf9f575bad",
     "semantic_hash": "b34474b26848952784535ebf9f575bad"
   },
   ".claude/skills/tlc-spec-driven/references/implement.md": {
-    "mtime": 1794684225.0806406,
-    "seen": 1795736622.2446973,
+    "mtime": 1797617244.0278556,
+    "seen": 1797620586.1112971,
     "ast_hash": "805eedf17a016cc0f7f02c7c37aec1b4",
     "semantic_hash": "805eedf17a016cc0f7f02c7c37aec1b4"
   },
   ".claude/skills/tlc-spec-driven/references/lessons.md": {
-    "mtime": 1794684225.0806406,
-    "seen": 1795736622.2447016,
+    "mtime": 1797617244.0278556,
+    "seen": 1797620586.1112993,
     "ast_hash": "84fa19bec4ec18ef743e1c40506b622f",
     "semantic_hash": "84fa19bec4ec18ef743e1c40506b622f"
   },
   ".claude/skills/tlc-spec-driven/references/memory.md": {
-    "mtime": 1794684225.0816655,
-    "seen": 1795736622.2447064,
+    "mtime": 1797617244.0278556,
+    "seen": 1797620586.111302,
     "ast_hash": "d9a37f5060b8448998e6293acaf2803e",
     "semantic_hash": "d9a37f5060b8448998e6293acaf2803e"
   },
   ".claude/skills/tlc-spec-driven/references/specify.md": {
-    "mtime": 1794684225.0816655,
-    "seen": 1795736622.2447104,
+    "mtime": 1797617244.0288563,
+    "seen": 1797620586.1113043,
     "ast_hash": "28443b4faead0e4d1243bff1865cf1a8",
     "semantic_hash": "28443b4faead0e4d1243bff1865cf1a8"
   },
   ".claude/skills/tlc-spec-driven/references/sub-agents.md": {
-    "mtime": 1794684225.0826428,
-    "seen": 1795736622.244715,
+    "mtime": 1797617244.0288563,
+    "seen": 1797620586.1113064,
     "ast_hash": "4aa4dfed00c359dc46c63c30a9d0ac22",
     "semantic_hash": "4aa4dfed00c359dc46c63c30a9d0ac22"
   },
   ".claude/skills/tlc-spec-driven/references/tasks.md": {
-    "mtime": 1794684225.0836692,
-    "seen": 1795736622.2447193,
+    "mtime": 1797617244.029856,
+    "seen": 1797620586.1113088,
     "ast_hash": "acd9fb73c6f5ceb28fd89a4674aa5041",
     "semantic_hash": "acd9fb73c6f5ceb28fd89a4674aa5041"
   },
   ".claude/skills/tlc-spec-driven/references/validate.md": {
-    "mtime": 1794684225.0836692,
-    "seen": 1795736622.2447243,
+    "mtime": 1797617244.029856,
+    "seen": 1797620586.1113114,
     "ast_hash": "3266b8bcc61b560a05d49f6b73bff6b0",
     "semantic_hash": "3266b8bcc61b560a05d49f6b73bff6b0"
   },
   ".claude/templates/ui-review.html": {
-    "mtime": 1795552392.152673,
-    "seen": 1795736622.24473,
-    "ast_hash": "4a63a52fd823c25f6a5681569b9ebf63",
+    "mtime": 1797617244.0344276,
+    "seen": 1797620586.111314,
+    "ast_hash": "f21d45873d7784896d42ed896926ad4d",
     "semantic_hash": ""
   },
   ".specs/LESSONS.md": {
-    "mtime": 1795109638.9583292,
-    "seen": 1795736622.2447674,
-    "ast_hash": "d9ae64f73634910b09aea5ea63dc3f1d",
+    "mtime": 1797617296.1719792,
+    "seen": 1797620586.113348,
+    "ast_hash": "8f89edcdd8310213d0e8113454af5bc7",
     "semantic_hash": ""
   },
   ".specs/STATE.md": {
@@ -2982,8 +2982,8 @@
     "semantic_hash": ""
   },
   ".specs/features/equipment/spec.md": {
-    "mtime": 1794684225.3529346,
-    "seen": 1795736622.245191,
+    "mtime": 1795919826.064753,
+    "seen": 1795940523.5560036,
     "ast_hash": "85ec5016a9806a54fef1e9e47b84abff",
     "semantic_hash": "85ec5016a9806a54fef1e9e47b84abff"
   },
@@ -3090,8 +3090,8 @@
     "semantic_hash": ""
   },
   ".specs/features/normalized-schema/spec.md": {
-    "mtime": 1794684225.5450683,
-    "seen": 1795736622.2453008,
+    "mtime": 1795919246.0240076,
+    "seen": 1795940523.563511,
     "ast_hash": "828a3011271b37597bea8f5f24154f46",
     "semantic_hash": "828a3011271b37597bea8f5f24154f46"
   },
@@ -3246,9 +3246,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795806094.6553915,
-    "seen": 1795827625.8287535,
-    "ast_hash": "3072f641ec60a1543ff5d59d3e5af907",
+    "mtime": 1797630057.5488796,
+    "seen": 1797630118.2870667,
+    "ast_hash": "4a6e8c6d42423d28317ef20d39553b4d",
     "semantic_hash": ""
   },
   "GEMINI.md": {
@@ -4434,8 +4434,8 @@
     "semantic_hash": "9dc7b245053f6aa6acbce9f80f566c0f"
   },
   ".claude/settings.json": {
-    "mtime": 1794684225.0746078,
-    "seen": 1795736622.2397301,
+    "mtime": 1797617243.7600853,
+    "seen": 1797620585.8272953,
     "ast_hash": "c5997ba12f76aa66d41f877fb01e62e5",
     "semantic_hash": ""
   },
@@ -4476,9 +4476,9 @@
     "semantic_hash": ""
   },
   "game/e2e/dragEquip.spec.js": {
-    "mtime": 1795843303.722077,
-    "seen": 1795915810.0347836,
-    "ast_hash": "cefe7786f522ac9aac2ad87409bd4cb7",
+    "mtime": 1795961546.5686336,
+    "seen": 1797620585.948702,
+    "ast_hash": "b55604eebc585473b7c0efb9e4525671",
     "semantic_hash": ""
   },
   "game/ui-review/dragEquip.shots.js": {
@@ -5268,650 +5268,650 @@
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/agents/openai.yaml": {
-    "mtime": 1794741488.8903706,
-    "seen": 1795736622.2397332,
+    "mtime": 1797617243.7654154,
+    "seen": 1797620585.8273005,
     "ast_hash": "adbb734384c2dec0ad8cd25f21da2578",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reversa-bundle.json": {
-    "mtime": 1794741488.9328854,
-    "seen": 1795736622.2397358,
+    "mtime": 1797617243.7894592,
+    "seen": 1797620585.827304,
     "ast_hash": "d2af9fe9bc0f45ab29f8d9ac54f58648",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/command-metadata.json": {
-    "mtime": 1794741488.9348865,
-    "seen": 1795736622.2397404,
+    "mtime": 1797617243.7904582,
+    "seen": 1797620585.8273072,
     "ast_hash": "a1f7999a1969bcc66a9ca3a4f3782f98",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/data/font-index-failures.json": {
-    "mtime": 1794741488.935886,
-    "seen": 1795736622.2397447,
+    "mtime": 1797617243.7914555,
+    "seen": 1797620585.8273103,
     "ast_hash": "5b4fd9d1631c390b9c5883d951b03983",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/impeccable": {
-    "mtime": 1794741488.952174,
-    "seen": 1795736622.239749,
+    "mtime": 1797617243.800539,
+    "seen": 1797620585.8273132,
     "ast_hash": "4e9579c0d180e7c494868e59b461ec8e",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/live-browser-dom.js": {
-    "mtime": 1794741488.954686,
-    "seen": 1795736622.239753,
+    "mtime": 1797617243.8015368,
+    "seen": 1797620585.827316,
     "ast_hash": "b4388522022e65dc3c1da80468ae4be8",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/live-browser-ignores.js": {
-    "mtime": 1794741488.9561753,
-    "seen": 1795736622.239757,
+    "mtime": 1797617243.8025382,
+    "seen": 1797620585.8273187,
     "ast_hash": "e08d31e97007cc803af9a5f0f6a39012",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/live-browser-session.js": {
-    "mtime": 1794741488.9572897,
-    "seen": 1795736622.2397618,
+    "mtime": 1797617243.8025382,
+    "seen": 1797620585.827322,
     "ast_hash": "73d512e932edf8cabd3f62400a83d908",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/live-browser.js": {
-    "mtime": 1794741488.9637897,
-    "seen": 1795736622.2397664,
+    "mtime": 1797617243.806535,
+    "seen": 1797620585.8273253,
     "ast_hash": "d0e7491e2eca542a687a5d465b3f5cfa",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/modern-screenshot.umd.js": {
-    "mtime": 1794741488.9662576,
-    "seen": 1795736622.2397695,
+    "mtime": 1797617243.8075395,
+    "seen": 1797620585.827328,
     "ast_hash": "c6afaf6ebceb162206f6a2e5b0ed653c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-add/agents/openai.yaml": {
-    "mtime": 1794741488.9683125,
-    "seen": 1795736622.2397718,
+    "mtime": 1797617243.8090591,
+    "seen": 1797620585.8273308,
     "ast_hash": "2ff7f3f560ed8d2126a3e716f77ff8e9",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-agents-help/agents/openai.yaml": {
-    "mtime": 1794741488.971984,
-    "seen": 1795736622.2397745,
+    "mtime": 1797617243.8104606,
+    "seen": 1797620585.8273346,
     "ast_hash": "2eb74d7f40d71b74741057247de636ff",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arbiter/agents/openai.yaml": {
-    "mtime": 1794741488.9758873,
-    "seen": 1795736622.2397773,
+    "mtime": 1797617243.812474,
+    "seen": 1797620585.8273377,
     "ast_hash": "eae59ea6a0e3c1323a6878f9c687d0fb",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-archaeologist/agents/openai.yaml": {
-    "mtime": 1794741488.977042,
-    "seen": 1795736622.23978,
+    "mtime": 1797617243.8144855,
+    "seen": 1797620585.8273408,
     "ast_hash": "60130e6a27a902d5cd1fb9179073ccf5",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-architect/agents/openai.yaml": {
-    "mtime": 1794741488.980886,
-    "seen": 1795736622.2397823,
+    "mtime": 1797617243.816739,
+    "seen": 1797620585.8273437,
     "ast_hash": "58338efeb79753cec406adb249df3e28",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/agents/openai.yaml": {
-    "mtime": 1794741488.9831405,
-    "seen": 1795736622.239785,
+    "mtime": 1797617243.8188262,
+    "seen": 1797620585.8273463,
     "ast_hash": "bd5ae94593ca7b990d521cac769720b1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-audit/agents/openai.yaml": {
-    "mtime": 1794741488.9943836,
-    "seen": 1795736622.2397876,
+    "mtime": 1797617243.824996,
+    "seen": 1797620585.827349,
     "ast_hash": "a8a47951d765c18ee26682941ee8707c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-autonomous/agents/openai.yaml": {
-    "mtime": 1794741488.9977837,
-    "seen": 1795736622.23979,
+    "mtime": 1797617243.827516,
+    "seen": 1797620585.8273518,
     "ast_hash": "40a6b768a9202bafdccbb0b875a505b6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-brainstorm/agents/openai.yaml": {
-    "mtime": 1794741489.000041,
-    "seen": 1795736622.2397928,
+    "mtime": 1797617243.828519,
+    "seen": 1797620585.8273547,
     "ast_hash": "58edd01e5a99bb919f91f56f94b4d6f4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-challenger/agents/openai.yaml": {
-    "mtime": 1794741489.002055,
-    "seen": 1795736622.2397957,
+    "mtime": 1797617243.8305757,
+    "seen": 1797620585.8273585,
     "ast_hash": "37bf38d61c99b7b400dbe5af05fb8002",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-clarify/agents/openai.yaml": {
-    "mtime": 1794741489.0051525,
-    "seen": 1795736622.2397985,
+    "mtime": 1797617243.8315773,
+    "seen": 1797620585.8273618,
     "ast_hash": "67d65dcd7b56ee40e5cea1d8e067f04f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-code-express/agents/openai.yaml": {
-    "mtime": 1794741489.0073626,
-    "seen": 1795736622.2398012,
+    "mtime": 1797617243.8336072,
+    "seen": 1797620585.8273652,
     "ast_hash": "1ac9acf41756f75c8b8acf47ede8f58c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-coding/agents/openai.yaml": {
-    "mtime": 1794741489.0093808,
-    "seen": 1795736622.2398038,
+    "mtime": 1797617243.8356054,
+    "seen": 1797620585.827368,
     "ast_hash": "6f338f39c0c457998f4bc3144d830fcd",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-curator/agents/openai.yaml": {
-    "mtime": 1794741489.012393,
-    "seen": 1795736622.2398064,
+    "mtime": 1797617243.8367212,
+    "seen": 1797620585.8273706,
     "ast_hash": "566677e439e568096269bdd4cbf4bb65",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-data-master/agents/openai.yaml": {
-    "mtime": 1794741489.0172873,
-    "seen": 1795736622.2398093,
+    "mtime": 1797617243.8417578,
+    "seen": 1797620585.8273735,
     "ast_hash": "fb56a97ce6aa9a78fd39f8bdaea47da8",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-debate/agents/openai.yaml": {
-    "mtime": 1794741489.0199456,
-    "seen": 1795736622.239812,
+    "mtime": 1797617243.84376,
+    "seen": 1797620585.8273764,
     "ast_hash": "86e1b317e47632c3e809dd701391ae32",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-fix/agents/openai.yaml": {
-    "mtime": 1794741489.0242865,
-    "seen": 1795736622.2398143,
+    "mtime": 1797617243.8457577,
+    "seen": 1797620585.8273795,
     "ast_hash": "f5aae291cb82d52f53718f7bfbe68725",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-graph/agents/openai.yaml": {
-    "mtime": 1794741489.0271804,
-    "seen": 1795736622.2398171,
+    "mtime": 1797617243.8488178,
+    "seen": 1797620585.8273826,
     "ast_hash": "3f938e888750f045b4c61ead39b099d6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger/agents/openai.yaml": {
-    "mtime": 1794741489.0285811,
-    "seen": 1795736622.23982,
+    "mtime": 1797617243.8503304,
+    "seen": 1797620585.8273857,
     "ast_hash": "841f48a4a8fcacb24b9bd39cca56b49b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-decouple/agents/openai.yaml": {
-    "mtime": 1794741489.033381,
-    "seen": 1795736622.2398226,
+    "mtime": 1797617243.8543305,
+    "seen": 1797620585.8273885,
     "ast_hash": "1055a7ca7df29a82d3cbf3191e941a4b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-depth-inspection/agents/openai.yaml": {
-    "mtime": 1794741489.0353901,
-    "seen": 1795736622.2398252,
+    "mtime": 1797617243.8563294,
+    "seen": 1797620585.8273911,
     "ast_hash": "ff8e8e1e50ac5c6ad91c2dc52f4a5b77",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-design-system/agents/openai.yaml": {
-    "mtime": 1794741489.0382323,
-    "seen": 1795736622.2398274,
+    "mtime": 1797617243.8573825,
+    "seen": 1797620585.8273938,
     "ast_hash": "ed4316262b64128756cf21ad550354b0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/agents/openai.yaml": {
-    "mtime": 1794741489.040515,
-    "seen": 1795736622.23983,
+    "mtime": 1797617243.8588917,
+    "seen": 1797620585.8273964,
     "ast_hash": "7cb941b80d66b15c863884c66141d17c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-detective/agents/openai.yaml": {
-    "mtime": 1794741489.0484774,
-    "seen": 1795736622.2398324,
+    "mtime": 1797617243.8658776,
+    "seen": 1797620585.8273993,
     "ast_hash": "443a01aaf30f0ccd3d5ee930619f904a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-analyst/agents/openai.yaml": {
-    "mtime": 1794741489.0512545,
-    "seen": 1795736622.2398348,
+    "mtime": 1797617243.86788,
+    "seen": 1797620585.8274019,
     "ast_hash": "e84facadef3ba2cff56aa02a7ecf02c7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-mapper/agents/openai.yaml": {
-    "mtime": 1794741489.0551898,
-    "seen": 1795736622.2398372,
+    "mtime": 1797617243.8699343,
+    "seen": 1797620585.8274045,
     "ast_hash": "f79769f600fe98a4a89e15b73398bd33",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-publisher/agents/openai.yaml": {
-    "mtime": 1794741489.0638132,
-    "seen": 1795736622.23984,
+    "mtime": 1797617243.8729236,
+    "seen": 1797620585.8274074,
     "ast_hash": "96c25ae92f6932a27c4064ee770e180c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-publisher/references/auxiliary_sources.yaml": {
-    "mtime": 1794741489.0648272,
-    "seen": 1795736622.2398434,
+    "mtime": 1797617243.8739252,
+    "seen": 1797620585.8274112,
     "ast_hash": "02a3d2a8493bfa617c829a6178e0e4a8",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-publisher/references/vendor-pins.yaml": {
-    "mtime": 1794741489.0648272,
-    "seen": 1795736622.2398465,
+    "mtime": 1797617243.8739252,
+    "seen": 1797620585.827414,
     "ast_hash": "6e90e34ec2f82111fdf964849dfc580e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-storyteller/agents/openai.yaml": {
-    "mtime": 1794741489.0678627,
-    "seen": 1795736622.2398486,
+    "mtime": 1797617243.8763475,
+    "seen": 1797620585.8274167,
     "ast_hash": "e428e9ad10ce1b83b13522dce3c56caa",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs/agents/openai.yaml": {
-    "mtime": 1794741489.0708728,
-    "seen": 1795736622.2398512,
+    "mtime": 1797617243.878348,
+    "seen": 1797620585.8274198,
     "ast_hash": "dde886f4bf89f806986f77e66c06cb1a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs/references/config-schema.json": {
-    "mtime": 1794741489.0728745,
-    "seen": 1795736622.2398539,
+    "mtime": 1797617243.8808675,
+    "seen": 1797620585.8274224,
     "ast_hash": "f29b45ceb8b6f56f4d13ff12a55d0f71",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs/references/expected_sources.yaml": {
-    "mtime": 1794741489.0738711,
-    "seen": 1795736622.2398562,
+    "mtime": 1797617243.8808675,
+    "seen": 1797620585.8274252,
     "ast_hash": "69816595a4943f9a7d2d3df0cab82641",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-drafter/agents/openai.yaml": {
-    "mtime": 1794741489.0759878,
-    "seen": 1795736622.2398586,
+    "mtime": 1797617243.8823705,
+    "seen": 1797620585.827428,
     "ast_hash": "41f330fe740ee01355949c0ecbad8147",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-especialista-d3/agents/openai.yaml": {
-    "mtime": 1794741489.07899,
-    "seen": 1795736622.2398612,
+    "mtime": 1797617243.8843787,
+    "seen": 1797620585.827431,
     "ast_hash": "ce1918e82faa51046532639cae314419",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-explorer/agents/openai.yaml": {
-    "mtime": 1794741489.0864356,
-    "seen": 1795736622.2398639,
+    "mtime": 1797617243.8874977,
+    "seen": 1797620585.827434,
     "ast_hash": "550d15184810857174a26c2fe53bf3a5",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-extract-soul/agents/openai.yaml": {
-    "mtime": 1794741489.0894315,
-    "seen": 1795736622.2398667,
+    "mtime": 1797617243.888496,
+    "seen": 1797620585.8274364,
     "ast_hash": "8ce670026642f9466cefe5db5bcd5da1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-forward-autonomous/agents/openai.yaml": {
-    "mtime": 1794741489.0930278,
-    "seen": 1795736622.2398696,
+    "mtime": 1797617243.8910108,
+    "seen": 1797620585.827439,
     "ast_hash": "f4a01a2e77d0b3d007f128b102011300",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-forward/agents/openai.yaml": {
-    "mtime": 1794741489.0960226,
-    "seen": 1795736622.2398725,
+    "mtime": 1797617243.8933651,
+    "seen": 1797620585.8274417,
     "ast_hash": "1ce3e4dbb5f2b332e1d4055276a5bab3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-framer/agents/openai.yaml": {
-    "mtime": 1794741489.0990431,
-    "seen": 1795736622.239875,
+    "mtime": 1797617243.895619,
+    "seen": 1797620585.8274446,
     "ast_hash": "5687812c757697cfeffd82a59b36b25b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/agents/openai.yaml": {
-    "mtime": 1794741489.1025045,
-    "seen": 1795736622.2398775,
+    "mtime": 1797617243.8966208,
+    "seen": 1797620585.827447,
     "ast_hash": "6ac6548d4186be230e5d0ffbf537b1f9",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/scripts/analyze_data.py": {
-    "mtime": 1794741489.1076362,
-    "seen": 1795736622.23988,
+    "mtime": 1797617243.9001267,
+    "seen": 1797620585.8274493,
     "ast_hash": "40a3e7448f21e95dd4d5038cca8eb538",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/scripts/parse_data.py": {
-    "mtime": 1794741489.1088307,
-    "seen": 1795736622.239883,
+    "mtime": 1797617243.9001267,
+    "seen": 1797620585.8274524,
     "ast_hash": "79f2aa43ce2c5d26f42dac0d70e4e58b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/scripts/sample_data.py": {
-    "mtime": 1794741489.1100245,
-    "seen": 1795736622.239886,
+    "mtime": 1797617243.901137,
+    "seen": 1797620585.8274555,
     "ast_hash": "a0d313fcb9ace8c249b1255899b85636",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-ideator/agents/openai.yaml": {
-    "mtime": 1794741489.1125271,
-    "seen": 1795736622.2398884,
+    "mtime": 1797617243.9021368,
+    "seen": 1797620585.8274581,
     "ast_hash": "9e554dbee99b892b1a7d7f0cd780beaa",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-image-prompt-json/agents/openai.yaml": {
-    "mtime": 1794741489.1170037,
-    "seen": 1795736622.239891,
+    "mtime": 1797617243.9041338,
+    "seen": 1797620585.8274605,
     "ast_hash": "798655b5c72f874c385105a3660472db",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-inspector/agents/openai.yaml": {
-    "mtime": 1794741489.1214514,
-    "seen": 1795736622.2398934,
+    "mtime": 1797617243.9071398,
+    "seen": 1797620585.8274632,
     "ast_hash": "793a57ab9f931f8ac50de3fa28f7a5da",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/agents/openai.yaml": {
-    "mtime": 1794741489.1274521,
-    "seen": 1795736622.239896,
+    "mtime": 1797617243.9109213,
+    "seen": 1797620585.827466,
     "ast_hash": "2120dce84390444a3e898a8e2093fc0e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/expected_legacy_artifacts.yaml": {
-    "mtime": 1794741489.1294558,
-    "seen": 1795736622.2398987,
+    "mtime": 1797617243.9123735,
+    "seen": 1797620585.827469,
     "ast_hash": "be856e750768e60c89ace6f5197773b3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/state.json": {
-    "mtime": 1794741489.1304524,
-    "seen": 1795736622.2399008,
+    "mtime": 1797617243.912879,
+    "seen": 1797620585.8274722,
     "ast_hash": "728bb72fcf9353dc7fdbfeacca87dd92",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-modularize/agents/openai.yaml": {
-    "mtime": 1794741489.1386473,
-    "seen": 1795736622.2399035,
+    "mtime": 1797617243.9161658,
+    "seen": 1797620585.8274748,
     "ast_hash": "232fd97d2a7ee0027413151a4c04fc57",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-n8n/agents/openai.yaml": {
-    "mtime": 1794741489.1408832,
-    "seen": 1795736622.2399063,
+    "mtime": 1797617243.9185839,
+    "seen": 1797620585.8274777,
     "ast_hash": "59aef102ece725c4f090c2344310edeb",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-new/agents/openai.yaml": {
-    "mtime": 1794741489.1468816,
-    "seen": 1795736622.239909,
+    "mtime": 1797617243.92127,
+    "seen": 1797620585.8274803,
     "ast_hash": "b679e54ee679a087e3a8bee965696ad3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-optimize/agents/openai.yaml": {
-    "mtime": 1794741489.149883,
-    "seen": 1795736622.239912,
+    "mtime": 1797617243.9228573,
+    "seen": 1797620585.8274834,
     "ast_hash": "4398ccfd8737511b018a7ed950289762",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-paradigm-advisor/agents/openai.yaml": {
-    "mtime": 1794741489.1530528,
-    "seen": 1795736622.239915,
+    "mtime": 1797617243.9250236,
+    "seen": 1797620585.8274863,
     "ast_hash": "68a085f7bdaa04a2f34e61aeebb786c3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-plan/agents/openai.yaml": {
-    "mtime": 1794741489.165609,
-    "seen": 1795736622.2399173,
+    "mtime": 1797617243.9289327,
+    "seen": 1797620585.8274887,
     "ast_hash": "0824712884372cf77e519531270b68bc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pre-spec/agents/openai.yaml": {
-    "mtime": 1794741489.1688287,
-    "seen": 1795736622.2399201,
+    "mtime": 1797617243.930521,
+    "seen": 1797620585.8274913,
     "ast_hash": "87d0f0915bc88140f6b74ee47f0c2b84",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-advisor/agents/openai.yaml": {
-    "mtime": 1794741489.1734774,
-    "seen": 1795736622.2399225,
+    "mtime": 1797617243.9321215,
+    "seen": 1797620585.827494,
     "ast_hash": "c8dd2227c16aadb6e9602a45333ad9cc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-advisor/references/advisor-schema.json": {
-    "mtime": 1794741489.174438,
-    "seen": 1795736622.239925,
+    "mtime": 1797617243.9331765,
+    "seen": 1797620585.827497,
     "ast_hash": "e0603ac2d33516e5f107dbafcb802733",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/agents/openai.yaml": {
-    "mtime": 1794741489.1800294,
-    "seen": 1795736622.239928,
+    "mtime": 1797617243.936505,
+    "seen": 1797620585.8274999,
     "ast_hash": "4207f4151110202304f55c72b0491001",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/estimate-schema.json": {
-    "mtime": 1794741489.182057,
-    "seen": 1795736622.2399309,
+    "mtime": 1797617243.9386652,
+    "seen": 1797620585.8275025,
     "ast_hash": "72feea3b028c8f4233a15b1497b2b99c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/example-estimate.json": {
-    "mtime": 1794741489.1837058,
-    "seen": 1795736622.2399337,
+    "mtime": 1797617243.939827,
+    "seen": 1797620585.8275054,
     "ast_hash": "3844639dcb83ece2d3f137fb6bd30d9a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/agents/openai.yaml": {
-    "mtime": 1794741489.1891243,
-    "seen": 1795736622.239936,
+    "mtime": 1797617243.9437752,
+    "seen": 1797620585.8275077,
     "ast_hash": "86fee5af7c63b6790562e132ec7309f2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/references/product-schema.json": {
-    "mtime": 1794741489.191122,
-    "seen": 1795736622.2399385,
+    "mtime": 1797617243.9453542,
+    "seen": 1797620585.8275104,
     "ast_hash": "a7f1003a90569a841cff79b191ebd4f4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/agents/openai.yaml": {
-    "mtime": 1794741489.1960795,
-    "seen": 1795736622.2399411,
+    "mtime": 1797617243.948028,
+    "seen": 1797620585.8275127,
     "ast_hash": "695897d1a086b0288d1d6542bed831a4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/references/example-profile.json": {
-    "mtime": 1794741489.1975849,
-    "seen": 1795736622.239944,
+    "mtime": 1797617243.9485557,
+    "seen": 1797620585.8275154,
     "ast_hash": "50e95af331ff1b39a95f841d79cd70d0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/references/profile-schema.json": {
-    "mtime": 1794741489.2000475,
-    "seen": 1795736622.2399466,
+    "mtime": 1797617243.9501786,
+    "seen": 1797620585.827518,
     "ast_hash": "ca63dba653e2498585deb121da04be5d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-research/agents/openai.yaml": {
-    "mtime": 1794741489.2042637,
-    "seen": 1795736622.2399487,
+    "mtime": 1797617243.9526956,
+    "seen": 1797620585.8275206,
     "ast_hash": "9d8922cbbf5cc0293b05e8c37fceaaa5",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-research/references/research-schema.json": {
-    "mtime": 1794741489.2062788,
-    "seen": 1795736622.2399514,
+    "mtime": 1797617243.9537027,
+    "seen": 1797620585.8275232,
     "ast_hash": "3e1e463536f944c71c93564297b5a614",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-size/agents/openai.yaml": {
-    "mtime": 1794741489.2082796,
-    "seen": 1795736622.2399547,
+    "mtime": 1797617243.9557023,
+    "seen": 1797620585.8275266,
     "ast_hash": "6d2e2ee7f9f196890778cc7a27f62805",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-size/references/example-size.json": {
-    "mtime": 1794741489.210681,
-    "seen": 1795736622.2399573,
+    "mtime": 1797617243.9562132,
+    "seen": 1797620585.8275292,
     "ast_hash": "063b0f3ad06205afaee1201fef6be722",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-size/references/size-schema.json": {
-    "mtime": 1794741489.210681,
-    "seen": 1795736622.2399597,
+    "mtime": 1797617243.957221,
+    "seen": 1797620585.8275316,
     "ast_hash": "43c0764f34fde3ffea56245e9313076a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing/agents/openai.yaml": {
-    "mtime": 1794741489.2204545,
-    "seen": 1795736622.2399623,
+    "mtime": 1797617243.96022,
+    "seen": 1797620585.8275344,
     "ast_hash": "c65c2ef834f6983e05b92389586ed8ee",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-principles/agents/openai.yaml": {
-    "mtime": 1794741489.2234535,
-    "seen": 1795736622.2399647,
+    "mtime": 1797617243.9627326,
+    "seen": 1797620585.827537,
     "ast_hash": "69481937f632da015029769289f0b00d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-prune/agents/openai.yaml": {
-    "mtime": 1794741489.2409823,
-    "seen": 1795736622.2399673,
+    "mtime": 1797617243.963733,
+    "seen": 1797620585.8275397,
     "ast_hash": "f13e213c14a3d48d02bd880d836a4a2b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-quality/agents/openai.yaml": {
-    "mtime": 1794741489.2449076,
-    "seen": 1795736622.239972,
+    "mtime": 1797617243.9657316,
+    "seen": 1797620585.8275428,
     "ast_hash": "562255a16a409e112bf2f884ee614765",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reconstructor/agents/openai.yaml": {
-    "mtime": 1794741489.249428,
-    "seen": 1795736622.2399747,
+    "mtime": 1797617243.9677324,
+    "seen": 1797620585.8275456,
     "ast_hash": "f54d7a085dc554fa809a6b79449e413c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-refactor/agents/openai.yaml": {
-    "mtime": 1794741489.2550168,
-    "seen": 1795736622.2399786,
+    "mtime": 1797617243.9713304,
+    "seen": 1797620585.8275483,
     "ast_hash": "5e3a48fcad6870c834e3d4d76aa19e0b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-requirements/agents/openai.yaml": {
-    "mtime": 1794741489.2594876,
-    "seen": 1795736622.2399812,
+    "mtime": 1797617243.9746513,
+    "seen": 1797620585.8275506,
     "ast_hash": "3ae9915a615ec96a757c17a00388f18d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-researcher/agents/openai.yaml": {
-    "mtime": 1794741489.2624874,
-    "seen": 1795736622.2399836,
+    "mtime": 1797617243.975651,
+    "seen": 1797620585.8275533,
     "ast_hash": "847b12d8a6e53f2be6302f95015c8564",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-restructure/agents/openai.yaml": {
-    "mtime": 1794741489.2654858,
-    "seen": 1795736622.239986,
+    "mtime": 1797617243.9776661,
+    "seen": 1797620585.827556,
     "ast_hash": "6e1f4a51e9317ce53b524b8e23811004",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-resume/agents/openai.yaml": {
-    "mtime": 1794741489.273255,
-    "seen": 1795736622.2399886,
+    "mtime": 1797617243.9790144,
+    "seen": 1797620585.8275585,
     "ast_hash": "4c33377dc978eb627749b040fc400944",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reviewer/agents/openai.yaml": {
-    "mtime": 1794741489.2872527,
-    "seen": 1795736622.239991,
+    "mtime": 1797617243.9800315,
+    "seen": 1797620585.8275611,
     "ast_hash": "4292b071a8b22308574e19d4ac89c05d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-scout/agents/openai.yaml": {
-    "mtime": 1794741489.292741,
-    "seen": 1795736622.2399936,
+    "mtime": 1797617243.9843419,
+    "seen": 1797620585.8275638,
     "ast_hash": "74b5d054f8827f1ded6c00825801661b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/agents/openai.yaml": {
-    "mtime": 1794741489.2967,
-    "seen": 1795736622.2399962,
+    "mtime": 1797617243.9863427,
+    "seen": 1797620585.8275664,
     "ast_hash": "2615b3baa3aba32a5a08d0586be23b13",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/templates/golden_manifest.yaml": {
-    "mtime": 1794741489.2992277,
-    "seen": 1795736622.239999,
+    "mtime": 1797617243.990372,
+    "seen": 1797620585.827569,
     "ast_hash": "4dc79edf54459a54097ea63df542c5ac",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/templates/inventory.schema.json": {
-    "mtime": 1794741489.3148725,
-    "seen": 1795736622.2400017,
+    "mtime": 1797617243.990372,
+    "seen": 1797620585.827572,
     "ast_hash": "8166dcb02800de26f49d54b42e951a46",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-selo-generativo/agents/openai.yaml": {
-    "mtime": 1794741489.3229616,
-    "seen": 1795736622.2400045,
+    "mtime": 1797617243.9939394,
+    "seen": 1797620585.8275747,
     "ast_hash": "aece037f4958f29634e56b5bdd3b3d98",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-simplify/agents/openai.yaml": {
-    "mtime": 1794741489.3289592,
-    "seen": 1795736622.2400072,
+    "mtime": 1797617243.997966,
+    "seen": 1797620585.827578,
     "ast_hash": "a36831e440e741bcbfabe3b12df00c34",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/agents/openai.yaml": {
-    "mtime": 1794741489.332958,
-    "seen": 1795736622.2400098,
+    "mtime": 1797617243.9999647,
+    "seen": 1797620585.8275807,
     "ast_hash": "d1cb19612c359d83845f7546afb07b8f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/scripts/spec_scorer.py": {
-    "mtime": 1794741489.338567,
-    "seen": 1795736622.2400122,
+    "mtime": 1797617244.003395,
+    "seen": 1797620585.8275836,
     "ast_hash": "6b46e2d59762166cccab4156e4838180",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-standardize/agents/openai.yaml": {
-    "mtime": 1794741489.343551,
-    "seen": 1795736622.2400155,
+    "mtime": 1797617244.0049057,
+    "seen": 1797620585.8275864,
     "ast_hash": "fb0295f73d04e88d058b044ff794b4b6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/agents/openai.yaml": {
-    "mtime": 1794741489.3485582,
-    "seen": 1795736622.2400184,
+    "mtime": 1797617244.0069125,
+    "seen": 1797620585.8275893,
     "ast_hash": "f728de32cbc89fec934ec999c5c25ae4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-sync/agents/openai.yaml": {
-    "mtime": 1794741489.3557327,
-    "seen": 1795736622.2400217,
+    "mtime": 1797617244.011237,
+    "seen": 1797620585.8275921,
     "ast_hash": "38dd751348f7194b1997c158abf376e0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-to-do/agents/openai.yaml": {
-    "mtime": 1794741489.358932,
-    "seen": 1795736622.2400246,
+    "mtime": 1797617244.0127468,
+    "seen": 1797620585.8275945,
     "ast_hash": "dca4bd9e748349df58a54d8e7b61895c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-visor/agents/openai.yaml": {
-    "mtime": 1794741489.3613853,
-    "seen": 1795736622.2400272,
+    "mtime": 1797617244.0142462,
+    "seen": 1797620585.8275971,
     "ast_hash": "48ee50a45f385f6de12b406cbde69ba7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-writer/agents/openai.yaml": {
-    "mtime": 1794741489.364386,
-    "seen": 1795736622.2400298,
+    "mtime": 1797617244.0162632,
+    "seen": 1797620585.8275998,
     "ast_hash": "f76fe7bc64624331086334bf48d61774",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/agents/openai.yaml": {
-    "mtime": 1794741489.3942816,
-    "seen": 1795736622.2400324,
+    "mtime": 1797617244.0193388,
+    "seen": 1797620585.8276029,
     "ast_hash": "fefdc64769b82657aeedeb9123bb9684",
     "semantic_hash": ""
   },
@@ -5952,8 +5952,8 @@
     "semantic_hash": ""
   },
   ".reversa/reversa-config.json": {
-    "mtime": 1795913090.2519314,
-    "seen": 1795915809.943598,
+    "mtime": 1795920603.3648612,
+    "seen": 1795940523.150485,
     "ast_hash": "f2b977e7b9221bad419fac790818641e",
     "semantic_hash": ""
   },
@@ -7266,1262 +7266,1262 @@
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/NOTICE.md": {
-    "mtime": 1794741488.8849542,
-    "seen": 1795736622.2435749,
+    "mtime": 1797617243.7621944,
+    "seen": 1797620586.1107516,
     "ast_hash": "1bd0fa8df88bf2eacd1740d4b0b7a54f",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/SKILL.md": {
-    "mtime": 1794741488.8859634,
-    "seen": 1795736622.2435791,
+    "mtime": 1797617243.763415,
+    "seen": 1797620586.1107547,
     "ast_hash": "d3b6cef75b191d35cc2e2465f00b000a",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/adapt.md": {
-    "mtime": 1794741488.8916855,
-    "seen": 1795736622.2435834,
+    "mtime": 1797617243.7669241,
+    "seen": 1797620586.1107569,
     "ast_hash": "d534776a789d206e1ffb0a399a659e18",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/adapt.native.md": {
-    "mtime": 1794741488.8921967,
-    "seen": 1795736622.2435877,
+    "mtime": 1797617243.7669241,
+    "seen": 1797620586.1107595,
     "ast_hash": "e0dbfc9a2bc5f263154a07ad90586e09",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/android.md": {
-    "mtime": 1794741488.8935952,
-    "seen": 1795736622.2435923,
+    "mtime": 1797617243.7680583,
+    "seen": 1797620586.1107616,
     "ast_hash": "c24b60e4c799a798519995dd2701eb74",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/animate.md": {
-    "mtime": 1794741488.8935952,
-    "seen": 1795736622.243597,
+    "mtime": 1797617243.7680583,
+    "seen": 1797620586.1107643,
     "ast_hash": "ca551c65d0fea883f782ad3ce9f659d3",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/audit.md": {
-    "mtime": 1794741488.894647,
-    "seen": 1795736622.2436013,
+    "mtime": 1797617243.7690747,
+    "seen": 1797620586.110767,
     "ast_hash": "2279c6f34edffb397656c6edc4e00e95",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/audit.native.md": {
-    "mtime": 1794741488.8960688,
-    "seen": 1795736622.243606,
+    "mtime": 1797617243.7690747,
+    "seen": 1797620586.110769,
     "ast_hash": "cf8165c02568b62547be7139efe49e43",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/bolder.md": {
-    "mtime": 1794741488.8960688,
-    "seen": 1795736622.2436106,
+    "mtime": 1797617243.7700708,
+    "seen": 1797620586.1107721,
     "ast_hash": "a4d3aed5a5df7484378721e925d42f70",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/clarify.md": {
-    "mtime": 1794741488.8974056,
-    "seen": 1795736622.243616,
+    "mtime": 1797617243.770576,
+    "seen": 1797620586.1107752,
     "ast_hash": "3763b3dbb5e5d9f00b4d82f00664e3b4",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/colorize.md": {
-    "mtime": 1794741488.8974056,
-    "seen": 1795736622.2436209,
+    "mtime": 1797617243.770576,
+    "seen": 1797620586.1107776,
     "ast_hash": "8ce0379650affa0d86fcd85c5b10379a",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/component-review.md": {
-    "mtime": 1794741488.8984132,
-    "seen": 1795736622.2436264,
+    "mtime": 1797617243.770576,
+    "seen": 1797620586.1107805,
     "ast_hash": "8976259275a4ad618cf6ca0211f80c2b",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/craft-floor.md": {
-    "mtime": 1794741488.899423,
-    "seen": 1795736622.2436306,
+    "mtime": 1797617243.770576,
+    "seen": 1797620586.1107826,
     "ast_hash": "a1df4fd3d4fcedac456cc7c5da019700",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/craft.md": {
-    "mtime": 1794741488.9004235,
-    "seen": 1795736622.2436347,
+    "mtime": 1797617243.7720737,
+    "seen": 1797620586.1107848,
     "ast_hash": "d27896066a5b2752e31873c3772e2803",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/critique.md": {
-    "mtime": 1794741488.901422,
-    "seen": 1795736622.2436392,
+    "mtime": 1797617243.7720737,
+    "seen": 1797620586.1107876,
     "ast_hash": "933b7d71a1fa01f50c4a9c9c3ece1708",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/degraded/asset-producer.md": {
-    "mtime": 1794741488.9024253,
-    "seen": 1795736622.2436442,
+    "mtime": 1797617243.7732918,
+    "seen": 1797620586.1107903,
     "ast_hash": "721ddd02f9f5d6f9abed6a807f26545f",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/degraded/documenter.md": {
-    "mtime": 1794741488.903784,
-    "seen": 1795736622.2436485,
+    "mtime": 1797617243.7732918,
+    "seen": 1797620586.1107922,
     "ast_hash": "f6584090b949535f344e8c3a0d2e3653",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/degraded/finish-reviewer.md": {
-    "mtime": 1794741488.9047937,
-    "seen": 1795736622.243653,
+    "mtime": 1797617243.7743158,
+    "seen": 1797620586.1107945,
     "ast_hash": "64c4b013ff3da1289063af4c93e5959f",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/degraded/manual-edit-applier.md": {
-    "mtime": 1794741488.9057946,
-    "seen": 1795736622.243658,
+    "mtime": 1797617243.7753174,
+    "seen": 1797620586.1107976,
     "ast_hash": "b0c19aba2d1bc52d22f6758cef85fe49",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/delight.md": {
-    "mtime": 1794741488.9067943,
-    "seen": 1795736622.2436628,
+    "mtime": 1797617243.7753174,
+    "seen": 1797620586.1107998,
     "ast_hash": "a32b99a19de5c15fa3df42f6f01396d5",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/distill.md": {
-    "mtime": 1794741488.9067943,
-    "seen": 1795736622.2436671,
+    "mtime": 1797617243.7763186,
+    "seen": 1797620586.1108022,
     "ast_hash": "cd75037ab30b95832497a0a93d975664",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/doctor.md": {
-    "mtime": 1794741488.909157,
-    "seen": 1795736622.2436738,
+    "mtime": 1797617243.7763186,
+    "seen": 1797620586.1108043,
     "ast_hash": "ea63e2e70bb819e84ec3898d334a0a51",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/document.md": {
-    "mtime": 1794741488.9101572,
-    "seen": 1795736622.2436802,
+    "mtime": 1797617243.7773159,
+    "seen": 1797620586.1108065,
     "ast_hash": "1a66ab1edbc5cc7f6b09bdb24b0c5f9b",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/extract.md": {
-    "mtime": 1794741488.9111576,
-    "seen": 1795736622.243685,
+    "mtime": 1797617243.777822,
+    "seen": 1797620586.1108088,
     "ast_hash": "ada29fe12b5e8f56409c63993b2e47b0",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/generate.md": {
-    "mtime": 1794741488.9111576,
-    "seen": 1795736622.2436912,
+    "mtime": 1797617243.777822,
+    "seen": 1797620586.1108112,
     "ast_hash": "fd2e2fea001acd217760ec6b06cdf451",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/harden.md": {
-    "mtime": 1794741488.9121578,
-    "seen": 1795736622.2436972,
+    "mtime": 1797617243.7792537,
+    "seen": 1797620586.1108131,
     "ast_hash": "8626c9ea98fb2d9b8ae0144c95f0556c",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/hooks.md": {
-    "mtime": 1794741488.9131565,
-    "seen": 1795736622.2437034,
+    "mtime": 1797617243.7792537,
+    "seen": 1797620586.1108155,
     "ast_hash": "f4372986c97d1a66bcb414c26e63b828",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/init.md": {
-    "mtime": 1794741488.9145558,
-    "seen": 1795736622.2437084,
+    "mtime": 1797617243.7802618,
+    "seen": 1797620586.1108174,
     "ast_hash": "e5e3778b0398bb086b475a1dff107a47",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/ios.md": {
-    "mtime": 1794741488.9145558,
-    "seen": 1795736622.2437143,
+    "mtime": 1797617243.7802618,
+    "seen": 1797620586.1108198,
     "ast_hash": "91ad1ec9152100168db6ec1079c0ad6b",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/layout.md": {
-    "mtime": 1794741488.9157906,
-    "seen": 1795736622.2437189,
+    "mtime": 1797617243.7802618,
+    "seen": 1797620586.1108222,
     "ast_hash": "69b841300c38897eae3e89d1bf7b1caf",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/live-setup.md": {
-    "mtime": 1794741488.9168031,
-    "seen": 1795736622.2437236,
+    "mtime": 1797617243.7813506,
+    "seen": 1797620586.110824,
     "ast_hash": "0ac87cad8b2b446f6b95bb69b1cd3dde",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/live.md": {
-    "mtime": 1794741488.917809,
-    "seen": 1795736622.2437277,
+    "mtime": 1797617243.7813506,
+    "seen": 1797620586.1108265,
     "ast_hash": "c9a3c0144a0e903f177768133c4a228f",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/mode-operate.md": {
-    "mtime": 1794741488.919222,
-    "seen": 1795736622.2437322,
+    "mtime": 1797617243.7823617,
+    "seen": 1797620586.1108286,
     "ast_hash": "a45e62e783aba3f0e096975c87b90635",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/mode-persuade.md": {
-    "mtime": 1794741488.919222,
-    "seen": 1795736622.2437365,
+    "mtime": 1797617243.7829258,
+    "seen": 1797620586.1108305,
     "ast_hash": "7edde066e47e10064df70747ecd4a3d7",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/mode-read.md": {
-    "mtime": 1794741488.9202926,
-    "seen": 1795736622.2437434,
+    "mtime": 1797617243.7829258,
+    "seen": 1797620586.1108334,
     "ast_hash": "f79c4fea9de2c26da6d3bc7d78bc98dd",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/new-work.md": {
-    "mtime": 1794741488.923306,
-    "seen": 1795736622.2437508,
+    "mtime": 1797617243.7839346,
+    "seen": 1797620586.1108363,
     "ast_hash": "668ece4e3dd8867e4cdbee6127133819",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/onboard.md": {
-    "mtime": 1794741488.923306,
-    "seen": 1795736622.2437572,
+    "mtime": 1797617243.7839346,
+    "seen": 1797620586.1108384,
     "ast_hash": "fee12fc83d62c2fcaa3b300e0742fea9",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/operate.md": {
-    "mtime": 1794741488.924306,
-    "seen": 1795736622.2437649,
+    "mtime": 1797617243.7849374,
+    "seen": 1797620586.1108406,
     "ast_hash": "e1c02f0c6823fef3c2a7b0c50aa9da04",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/optimize.md": {
-    "mtime": 1794741488.9253044,
-    "seen": 1795736622.2437737,
+    "mtime": 1797617243.7849374,
+    "seen": 1797620586.1108427,
     "ast_hash": "9e27115f173ae551f49d1eb40455730b",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/overdrive.md": {
-    "mtime": 1794741488.9264572,
-    "seen": 1795736622.2437809,
+    "mtime": 1797617243.785937,
+    "seen": 1797620586.110845,
     "ast_hash": "768074f16079fc60a95c6d639b2d140d",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/polish.md": {
-    "mtime": 1794741488.9264572,
-    "seen": 1795736622.2437873,
+    "mtime": 1797617243.785937,
+    "seen": 1797620586.1108475,
     "ast_hash": "05e9ea1cc2809dfb19be29936b085fcf",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/quieter.md": {
-    "mtime": 1794741488.927954,
-    "seen": 1795736622.2437947,
+    "mtime": 1797617243.785937,
+    "seen": 1797620586.1108496,
     "ast_hash": "ac103f16f3b1f314b2db0c60bd74d60a",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/region-map.md": {
-    "mtime": 1794741488.927954,
-    "seen": 1795736622.2438004,
+    "mtime": 1797617243.7874475,
+    "seen": 1797620586.110852,
     "ast_hash": "b6b5ec48ee28838fb9464a907da57ab6",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/routing.md": {
-    "mtime": 1794741488.9293551,
-    "seen": 1795736622.2438068,
+    "mtime": 1797617243.7874475,
+    "seen": 1797620586.1108544,
     "ast_hash": "836a854dd88476c660bba27dd9c9b927",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/shape.md": {
-    "mtime": 1794741488.9293551,
-    "seen": 1795736622.2438126,
+    "mtime": 1797617243.7874475,
+    "seen": 1797620586.1108563,
     "ast_hash": "6fdc5a047039048759c1c40d21297f37",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/typeset.md": {
-    "mtime": 1794741488.9308727,
-    "seen": 1795736622.243819,
+    "mtime": 1797617243.7884593,
+    "seen": 1797620586.110859,
     "ast_hash": "008b1cfd937b58e52e3373712834a013",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/reference/visualize.md": {
-    "mtime": 1794741488.931885,
-    "seen": 1795736622.243825,
+    "mtime": 1797617243.7884593,
+    "seen": 1797620586.1108613,
     "ast_hash": "23915ec1bbd54498273060d34d69b7a7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-add/SKILL.md": {
-    "mtime": 1794741488.9672585,
-    "seen": 1795736622.2438295,
+    "mtime": 1797617243.808049,
+    "seen": 1797620586.1108637,
     "ast_hash": "655ef96f820860fa31fecbbeba32f32e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-agents-help/SKILL.md": {
-    "mtime": 1794741488.9709337,
-    "seen": 1795736622.2438364,
+    "mtime": 1797617243.8104606,
+    "seen": 1797620586.1108658,
     "ast_hash": "7f8bfd641db05a3b0fb2c9966e7fd2ee",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arbiter/SKILL.md": {
-    "mtime": 1794741488.974258,
-    "seen": 1795736622.2438447,
+    "mtime": 1797617243.8114767,
+    "seen": 1797620586.110869,
     "ast_hash": "7128d98ed26de1c3e1f7613fa7db397a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-archaeologist/SKILL.md": {
-    "mtime": 1794741488.9758873,
-    "seen": 1795736622.2438498,
+    "mtime": 1797617243.813485,
+    "seen": 1797620586.1108716,
     "ast_hash": "a839bac6adb310f5895adf51974b38a4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-archaeologist/references/modules-schema.md": {
-    "mtime": 1794741488.9780498,
-    "seen": 1795736622.2438548,
+    "mtime": 1797617243.8155105,
+    "seen": 1797620586.1108742,
     "ast_hash": "7ab4d5383fe4eb50f8956d597d438841",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-architect/SKILL.md": {
-    "mtime": 1794741488.979412,
-    "seen": 1795736622.2438598,
+    "mtime": 1797617243.8155105,
+    "seen": 1797620586.110877,
     "ast_hash": "64d7b314b4f840c9eba403d450ecb32e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/SKILL.md": {
-    "mtime": 1794741488.982126,
-    "seen": 1795736622.2438645,
+    "mtime": 1797617243.8182495,
+    "seen": 1797620586.1108794,
     "ast_hash": "a83b214d3718217290972a10073248c6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/ARCH_TOUR.md": {
-    "mtime": 1794741488.9853451,
-    "seen": 1795736622.24387,
+    "mtime": 1797617243.8198395,
+    "seen": 1797620586.1108828,
     "ast_hash": "7dd8a7a9c6ffa419b8f54ff18a756b72",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/CALL_GRAPH_3D.md": {
-    "mtime": 1794741488.9864733,
-    "seen": 1795736622.2438748,
+    "mtime": 1797617243.820837,
+    "seen": 1797620586.1108851,
     "ast_hash": "5582bb871082237e10b1646bb72e3fb3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/CODE_CITY.md": {
-    "mtime": 1794741488.9874861,
-    "seen": 1795736622.2438803,
+    "mtime": 1797617243.820837,
+    "seen": 1797620586.1108878,
     "ast_hash": "c1cea22d6b78d058403435659917951d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/DEPENDENCY_GRAPH_3D.md": {
-    "mtime": 1794741488.9885347,
-    "seen": 1795736622.2438853,
+    "mtime": 1797617243.8219843,
+    "seen": 1797620586.11089,
     "ast_hash": "ed25495d6b74444b7ae8a4182478df32",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/ERRORS.md": {
-    "mtime": 1794741488.989396,
-    "seen": 1795736622.2438903,
+    "mtime": 1797617243.8219843,
+    "seen": 1797620586.1108925,
     "ast_hash": "c6bf6cce87a8baf027e88976eb0e62e4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/LAYER_STACK.md": {
-    "mtime": 1794741488.9899135,
-    "seen": 1795736622.2438948,
+    "mtime": 1797617243.822998,
+    "seen": 1797620586.1108947,
     "ast_hash": "769948c098c75596de2d7dad95ccb16d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-arquitetura-3d/references/THREE_PATTERNS.md": {
-    "mtime": 1794741488.9913685,
-    "seen": 1795736622.2438993,
+    "mtime": 1797617243.822998,
+    "seen": 1797620586.1108968,
     "ast_hash": "e6dc0177afd61a3a0623c36b9f87d3a5",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-audit/SKILL.md": {
-    "mtime": 1794741488.9923804,
-    "seen": 1795736622.2439036,
+    "mtime": 1797617243.8239958,
+    "seen": 1797620586.1108992,
     "ast_hash": "1235812658c8d40908d0e91dbbfeee34",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-autonomous/SKILL.md": {
-    "mtime": 1794741488.995724,
-    "seen": 1795736622.2439094,
+    "mtime": 1797617243.826167,
+    "seen": 1797620586.1109028,
     "ast_hash": "319f4f4828a89d30a287fdb39d0d35cf",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-brainstorm/SKILL.md": {
-    "mtime": 1794741488.999009,
-    "seen": 1795736622.2439148,
+    "mtime": 1797617243.828519,
+    "seen": 1797620586.1109056,
     "ast_hash": "f8e606130697dadaf4204038788eba3c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-challenger/SKILL.md": {
-    "mtime": 1794741489.0010543,
-    "seen": 1795736622.2439208,
+    "mtime": 1797617243.8295772,
+    "seen": 1797620586.1109076,
     "ast_hash": "737851d6838e21d5abe37789451c2906",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-clarify/SKILL.md": {
-    "mtime": 1794741489.003056,
-    "seen": 1795736622.2439258,
+    "mtime": 1797617243.8315773,
+    "seen": 1797620586.11091,
     "ast_hash": "3d4f6f16e8e2d243579dc71471ab9eb1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-code-express/SKILL.md": {
-    "mtime": 1794741489.0060172,
-    "seen": 1795736622.24393,
+    "mtime": 1797617243.8325763,
+    "seen": 1797620586.1109123,
     "ast_hash": "d4fa478f6f932b5b39af1e4b2b19c794",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-coding/SKILL.md": {
-    "mtime": 1794741489.0083716,
-    "seen": 1795736622.2439363,
+    "mtime": 1797617243.8346083,
+    "seen": 1797620586.1109145,
     "ast_hash": "ef1104cdbfa198414d1badd2964223e0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-curator/SKILL.md": {
-    "mtime": 1794741489.0103922,
-    "seen": 1795736622.2439408,
+    "mtime": 1797617243.8356054,
+    "seen": 1797620586.110917,
     "ast_hash": "6e2dd41bac027fb6ce427806aea127a1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-curator/references/decision-rubric.md": {
-    "mtime": 1794741489.0133932,
-    "seen": 1795736622.2439458,
+    "mtime": 1797617243.837735,
+    "seen": 1797620586.1109197,
     "ast_hash": "fbdb26eaab5347e89c4c4c835d3f5690",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-curator/references/templates/discard_log.md": {
-    "mtime": 1794741489.0143943,
-    "seen": 1795736622.2439518,
+    "mtime": 1797617243.8387425,
+    "seen": 1797620586.110922,
     "ast_hash": "7081b30920e7dedcb406310910a804ce",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-curator/references/templates/target_business_rules.md": {
-    "mtime": 1794741489.0158741,
-    "seen": 1795736622.2439582,
+    "mtime": 1797617243.8397563,
+    "seen": 1797620586.1109242,
     "ast_hash": "c488506e4e0885ea49545e9e5719b300",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-data-master/SKILL.md": {
-    "mtime": 1794741489.0158741,
-    "seen": 1795736622.2439628,
+    "mtime": 1797617243.840757,
+    "seen": 1797620586.1109266,
     "ast_hash": "912c9573e60bda5ac1bc1ca1caaf7f90",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-debate/SKILL.md": {
-    "mtime": 1794741489.018548,
-    "seen": 1795736622.243968,
+    "mtime": 1797617243.8427594,
+    "seen": 1797620586.1109293,
     "ast_hash": "d6959b3c2e5d083a8a5e09a5ca6b5a02",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-debate/references/debate-protocol.md": {
-    "mtime": 1794741489.0212762,
-    "seen": 1795736622.2439728,
+    "mtime": 1797617243.8447585,
+    "seen": 1797620586.1109314,
     "ast_hash": "931b223b27ed980c891ce9207b853c34",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-fix/SKILL.md": {
-    "mtime": 1794741489.0232854,
-    "seen": 1795736622.2439778,
+    "mtime": 1797617243.8457577,
+    "seen": 1797620586.1109338,
     "ast_hash": "0c417dfbaa85b1984154f69041a91220",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger-graph/SKILL.md": {
-    "mtime": 1794741489.0252883,
-    "seen": 1795736622.2439823,
+    "mtime": 1797617243.8467555,
+    "seen": 1797620586.1109362,
     "ast_hash": "3524c27b013ce3adafebffae79091c76",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger/SKILL.md": {
-    "mtime": 1794741489.0285811,
-    "seen": 1795736622.243987,
+    "mtime": 1797617243.8493233,
+    "seen": 1797620586.1109385,
     "ast_hash": "a856a2b078e7550818bde1e93e78fbfa",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger/references/bug-schema.md": {
-    "mtime": 1794741489.0303695,
-    "seen": 1795736622.2439933,
+    "mtime": 1797617243.8513308,
+    "seen": 1797620586.1109412,
     "ast_hash": "bbacc67121e47f6733f96b5136bb4696",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-debugger/references/bugs-readme-template.md": {
-    "mtime": 1794741489.0313816,
-    "seen": 1795736622.2439988,
+    "mtime": 1797617243.8523304,
+    "seen": 1797620586.110944,
     "ast_hash": "324bd61a178df7e56e6ce6cd6b10e0c7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-decouple/SKILL.md": {
-    "mtime": 1794741489.03238,
-    "seen": 1795736622.244004,
+    "mtime": 1797617243.8533313,
+    "seen": 1797620586.110947,
     "ast_hash": "ee9fa805af4005fc1b39aa47ad324b2e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-depth-inspection/SKILL.md": {
-    "mtime": 1794741489.0343897,
-    "seen": 1795736622.2440095,
+    "mtime": 1797617243.855332,
+    "seen": 1797620586.1109493,
     "ast_hash": "cbe0acaee77307cec7a5aafbbeeea3d8",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-design-system/SKILL.md": {
-    "mtime": 1794741489.036787,
-    "seen": 1795736622.2440138,
+    "mtime": 1797617243.8563294,
+    "seen": 1797620586.1109514,
     "ast_hash": "20e1481a49bd0eea4c4e0882516e03c2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/SKILL.md": {
-    "mtime": 1794741489.0395043,
-    "seen": 1795736622.244018,
+    "mtime": 1797617243.8588917,
+    "seen": 1797620586.1109538,
     "ast_hash": "a5cd2e718fc544d2d06f6955407b5f16",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/paradigm-checklist.md": {
-    "mtime": 1794741489.0419488,
-    "seen": 1795736622.2440226,
+    "mtime": 1797617243.8606615,
+    "seen": 1797620586.110956,
     "ast_hash": "7c7be3354ed3c40a4635d28a0235ab68",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/templates/data_migration_plan.md": {
-    "mtime": 1794741489.0429566,
-    "seen": 1795736622.2440274,
+    "mtime": 1797617243.8618672,
+    "seen": 1797620586.1109588,
     "ast_hash": "1e12227467588044bffc01031f172013",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/templates/target_architecture.md": {
-    "mtime": 1794741489.043965,
-    "seen": 1795736622.244032,
+    "mtime": 1797617243.8628776,
+    "seen": 1797620586.1109614,
     "ast_hash": "2954c71a77f8a1ef87a4c46787dd520e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/templates/target_data_model.md": {
-    "mtime": 1794741489.044973,
-    "seen": 1795736622.244037,
+    "mtime": 1797617243.8628776,
+    "seen": 1797620586.1109638,
     "ast_hash": "266d1a7230a55dfe3a08030a93828eac",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/templates/target_domain_model.md": {
-    "mtime": 1794741489.044973,
-    "seen": 1795736622.244042,
+    "mtime": 1797617243.8638785,
+    "seen": 1797620586.110966,
     "ast_hash": "1e3add462cb82721336df2dec4ddbd6a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-designer/references/templates/topology_decision.md": {
-    "mtime": 1794741489.0459676,
-    "seen": 1795736622.24405,
+    "mtime": 1797617243.8638785,
+    "seen": 1797620586.1109686,
     "ast_hash": "40e41fc9999cfd8450e097436c987462",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-detective/SKILL.md": {
-    "mtime": 1794741489.046968,
-    "seen": 1795736622.2440562,
+    "mtime": 1797617243.864877,
+    "seen": 1797620586.1109827,
     "ast_hash": "5c71810984f9cff8fe6055ae384e64f3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-analyst/SKILL.md": {
-    "mtime": 1794741489.049978,
-    "seen": 1795736622.244063,
+    "mtime": 1797617243.866878,
+    "seen": 1797620586.1109858,
     "ast_hash": "b89ea98997b4ee6e70385b448ad202f6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-mapper/SKILL.md": {
-    "mtime": 1794741489.0534782,
-    "seen": 1795736622.244068,
+    "mtime": 1797617243.8693883,
+    "seen": 1797620586.1109884,
     "ast_hash": "2742daca4e668e23d29c86366938f2ec",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-mapper/references/extraction-policy.md": {
-    "mtime": 1794741489.0562043,
-    "seen": 1795736622.2440724,
+    "mtime": 1797617243.8714094,
+    "seen": 1797620586.1109908,
     "ast_hash": "46ee053c9345dc41bd985d379407f022",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-publisher/SKILL.md": {
-    "mtime": 1794741489.0614047,
-    "seen": 1795736622.2440777,
+    "mtime": 1797617243.8719172,
+    "seen": 1797620586.1109936,
     "ast_hash": "9ce8e147bde7bd4bc0518d4a4c032356",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs-storyteller/SKILL.md": {
-    "mtime": 1794741489.0668535,
-    "seen": 1795736622.2440822,
+    "mtime": 1797617243.8753307,
+    "seen": 1797620586.1109962,
     "ast_hash": "1c17fe8413dab2935ace047152ef09c8",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-docs/SKILL.md": {
-    "mtime": 1794741489.0698762,
-    "seen": 1795736622.244089,
+    "mtime": 1797617243.878348,
+    "seen": 1797620586.1109986,
     "ast_hash": "1e2c0da5db8ef65a607297759eaed39c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-drafter/SKILL.md": {
-    "mtime": 1794741489.0749755,
-    "seen": 1795736622.2440956,
+    "mtime": 1797617243.8818655,
+    "seen": 1797620586.1110008,
     "ast_hash": "ccbeaa71ed87fd139b883b6127f91c73",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-especialista-d3/SKILL.md": {
-    "mtime": 1794741489.0779927,
-    "seen": 1795736622.2441027,
+    "mtime": 1797617243.8833761,
+    "seen": 1797620586.1110034,
     "ast_hash": "4f72abcef5673514aefbed95333f4da0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-especialista-d3/references/api-core.md": {
-    "mtime": 1794741489.0809884,
-    "seen": 1795736622.2441092,
+    "mtime": 1797617243.8843787,
+    "seen": 1797620586.1110058,
     "ast_hash": "2ce08ef18e4faf6df732a3118be7d1f1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-especialista-d3/references/interatividade.md": {
-    "mtime": 1794741489.0819924,
-    "seen": 1795736622.244114,
+    "mtime": 1797617243.8854964,
+    "seen": 1797620586.1110082,
     "ast_hash": "0a48df1512d97e8527e05ef133939621",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-especialista-d3/references/layouts-complexos.md": {
-    "mtime": 1794741489.0844338,
-    "seen": 1795736622.2441187,
+    "mtime": 1797617243.8854964,
+    "seen": 1797620586.1110106,
     "ast_hash": "fbe2efa4942711f4034c9a6773e1f166",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-explorer/SKILL.md": {
-    "mtime": 1794741489.085433,
-    "seen": 1795736622.2441256,
+    "mtime": 1797617243.8864968,
+    "seen": 1797620586.1110134,
     "ast_hash": "755cee212565f476e90b533d35ce53f1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-extract-soul/SKILL.md": {
-    "mtime": 1794741489.0884335,
-    "seen": 1795736622.2441308,
+    "mtime": 1797617243.888496,
+    "seen": 1797620586.1110158,
     "ast_hash": "fd1a95e7b3cabcd090d462fe1bb33ef4",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-forward-autonomous/SKILL.md": {
-    "mtime": 1794741489.0908628,
-    "seen": 1795736622.2441356,
+    "mtime": 1797617243.8900027,
+    "seen": 1797620586.111018,
     "ast_hash": "4691e6d85ee91450b8d3e91ecc794f5c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-forward/SKILL.md": {
-    "mtime": 1794741489.095023,
-    "seen": 1795736622.2441404,
+    "mtime": 1797617243.8923612,
+    "seen": 1797620586.1110203,
     "ast_hash": "db54df76ea33f5ca4906e9b063dbe267",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-framer/SKILL.md": {
-    "mtime": 1794741489.0970228,
-    "seen": 1795736622.244145,
+    "mtime": 1797617243.8946087,
+    "seen": 1797620586.1110227,
     "ast_hash": "5c5406a0b9d772d18f1d1307e14d444c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/SKILL.md": {
-    "mtime": 1794741489.101504,
-    "seen": 1795736622.2441502,
+    "mtime": 1797617243.8966208,
+    "seen": 1797620586.1110253,
     "ast_hash": "ec5eafe95725ccf94f958d60447074b9",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/references/CHART_CATALOG.md": {
-    "mtime": 1794741489.1045036,
-    "seen": 1795736622.244155,
+    "mtime": 1797617243.8976226,
+    "seen": 1797620586.1110277,
     "ast_hash": "ebf324932adb91114c5b322e42496c46",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/references/ERRORS.md": {
-    "mtime": 1794741489.1055033,
-    "seen": 1795736622.2441595,
+    "mtime": 1797617243.8986197,
+    "seen": 1797620586.11103,
     "ast_hash": "f0d1b18008202e978db5aaf437c662cc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-highcharts-visualizer/references/HIGHCHARTS_PATTERNS.md": {
-    "mtime": 1794741489.106504,
-    "seen": 1795736622.2441645,
+    "mtime": 1797617243.8986197,
+    "seen": 1797620586.1110322,
     "ast_hash": "c8a2dcb8e3dd9696cec3f24f901fb47f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-ideator/SKILL.md": {
-    "mtime": 1794741489.1112554,
-    "seen": 1795736622.24417,
+    "mtime": 1797617243.9021368,
+    "seen": 1797620586.1110353,
     "ast_hash": "7228a37d9e2f4049e3d69791d1f047eb",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-image-prompt-json/SKILL.md": {
-    "mtime": 1794741489.114544,
-    "seen": 1795736622.2441752,
+    "mtime": 1797617243.9031346,
+    "seen": 1797620586.111038,
     "ast_hash": "918acea03a9b2a0295808cc399fa2303",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-image-prompt-json/references/Examples.md": {
-    "mtime": 1794741489.1184413,
-    "seen": 1795736622.2441797,
+    "mtime": 1797617243.9051373,
+    "seen": 1797620586.1110404,
     "ast_hash": "dbed6d18e25a4f85d2ca78b62d5137df",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-inspector/SKILL.md": {
-    "mtime": 1794741489.119454,
-    "seen": 1795736622.2441843,
+    "mtime": 1797617243.9061363,
+    "seen": 1797620586.1110425,
     "ast_hash": "93db695c342df4806b4760c5ae11d3cc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-inspector/references/parity-coverage-matrix.md": {
-    "mtime": 1794741489.1224523,
-    "seen": 1795736622.244189,
+    "mtime": 1797617243.9071398,
+    "seen": 1797620586.111045,
     "ast_hash": "f9e73b74502c6f990b84373e39b8fa4d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-inspector/references/templates/parity_specs.md": {
-    "mtime": 1794741489.123453,
-    "seen": 1795736622.2441938,
+    "mtime": 1797617243.9084177,
+    "seen": 1797620586.1110473,
     "ast_hash": "fd8de0a8f13c7d19f6935b38d3203e52",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/SKILL.md": {
-    "mtime": 1794741489.1254516,
-    "seen": 1795736622.2441986,
+    "mtime": 1797617243.910417,
+    "seen": 1797620586.11105,
     "ast_hash": "197f69930802ab448519620c1a72289d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/auto-defaults.md": {
-    "mtime": 1794741489.1284542,
-    "seen": 1795736622.2442036,
+    "mtime": 1797617243.9109213,
+    "seen": 1797620586.1110528,
     "ast_hash": "08f9ffb81ac0faa14eaa5873231c08ea",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/handoff-checklist.md": {
-    "mtime": 1794741489.1304524,
-    "seen": 1795736622.2442107,
+    "mtime": 1797617243.912879,
+    "seen": 1797620586.1110556,
     "ast_hash": "f8174b3cc8cecd55814b865002317805",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/templates/ambiguity_log.md": {
-    "mtime": 1794741489.132956,
-    "seen": 1795736622.2442153,
+    "mtime": 1797617243.9138865,
+    "seen": 1797620586.1110582,
     "ast_hash": "ee553cf4362ff92b6ad101422b46cd33",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/templates/handoff.md": {
-    "mtime": 1794741489.133957,
-    "seen": 1795736622.2442205,
+    "mtime": 1797617243.9138865,
+    "seen": 1797620586.1110616,
     "ast_hash": "2afb89e885242488f7276758451a1f78",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/templates/migration_brief.md": {
-    "mtime": 1794741489.133957,
-    "seen": 1795736622.2442245,
+    "mtime": 1797617243.9148862,
+    "seen": 1797620586.1110635,
     "ast_hash": "f2ff55d591df6364b6194cf264a47a58",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-migrate/references/templates/pending_decisions.md": {
-    "mtime": 1794741489.1353188,
-    "seen": 1795736622.2442296,
+    "mtime": 1797617243.9148862,
+    "seen": 1797620586.1110659,
     "ast_hash": "61f109bcc4d4aadaf734a1be30b157bc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-modularize/SKILL.md": {
-    "mtime": 1794741489.136331,
-    "seen": 1795736622.244234,
+    "mtime": 1797617243.9161658,
+    "seen": 1797620586.1110682,
     "ast_hash": "603344380d704d8e88afec3932ec8487",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-n8n/SKILL.md": {
-    "mtime": 1794741489.1398692,
-    "seen": 1795736622.2442386,
+    "mtime": 1797617243.9175065,
+    "seen": 1797620586.1110706,
     "ast_hash": "e52c50bdd09ebbd06db9a2253acf0117",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-n8n/references/node-catalog.md": {
-    "mtime": 1794741489.1428854,
-    "seen": 1795736622.244243,
+    "mtime": 1797617243.9185839,
+    "seen": 1797620586.111073,
     "ast_hash": "13c4db17bdbed658ec6d61fa6d4c2853",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-new/SKILL.md": {
-    "mtime": 1794741489.1458814,
-    "seen": 1795736622.2442474,
+    "mtime": 1797617243.9197648,
+    "seen": 1797620586.1110752,
     "ast_hash": "a48b5d4bdaca6a2314c740e5b9f4e36d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-optimize/SKILL.md": {
-    "mtime": 1794741489.1488855,
-    "seen": 1795736622.244252,
+    "mtime": 1797617243.9218059,
+    "seen": 1797620586.111077,
     "ast_hash": "aee934b5b86f041ad16b0c1b01086b8a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-paradigm-advisor/SKILL.md": {
-    "mtime": 1794741489.1519141,
-    "seen": 1795736622.244256,
+    "mtime": 1797617243.9233923,
+    "seen": 1797620586.1110795,
     "ast_hash": "3465cd8a82692e5005157840bc5d2cc5",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-paradigm-advisor/references/paradigm-catalog.md": {
-    "mtime": 1794741489.1617134,
-    "seen": 1795736622.2442605,
+    "mtime": 1797617243.9260912,
+    "seen": 1797620586.111082,
     "ast_hash": "660fe53a58720a67db2a5f8d63bcf899",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-paradigm-advisor/references/templates/paradigm_decision.md": {
-    "mtime": 1794741489.1631193,
-    "seen": 1795736622.2442653,
+    "mtime": 1797617243.9266272,
+    "seen": 1797620586.1110847,
     "ast_hash": "7a2f1ddec07956c700846b0211a1700d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-plan/SKILL.md": {
-    "mtime": 1794741489.1643157,
-    "seen": 1795736622.2442694,
+    "mtime": 1797617243.9277043,
+    "seen": 1797620586.1110873,
     "ast_hash": "b0d449ae088038d5c9079f26f4f09b4e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pre-spec/SKILL.md": {
-    "mtime": 1794741489.1678288,
-    "seen": 1795736622.244274,
+    "mtime": 1797617243.9299977,
+    "seen": 1797620586.1110902,
     "ast_hash": "ca8ba0f3a51a6394212658e69e6d7938",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-advisor/SKILL.md": {
-    "mtime": 1794741489.1713579,
-    "seen": 1795736622.2442782,
+    "mtime": 1797617243.9315903,
+    "seen": 1797620586.1110926,
     "ast_hash": "871b26bd6d88cb80936d3e5f269f1d39",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-advisor/references/advisor-template.md": {
-    "mtime": 1794741489.1755965,
-    "seen": 1795736622.2442827,
+    "mtime": 1797617243.9337006,
+    "seen": 1797620586.1110947,
     "ast_hash": "51d4e0c4129fb9142d6e15219628389b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-advisor/references/sale-models.md": {
-    "mtime": 1794741489.1767008,
-    "seen": 1795736622.2442875,
+    "mtime": 1797617243.934759,
+    "seen": 1797620586.1110976,
     "ast_hash": "cbab9a8540a0025041fc2c5b05b7379c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/SKILL.md": {
-    "mtime": 1794741489.1781726,
-    "seen": 1795736622.2442918,
+    "mtime": 1797617243.9359837,
+    "seen": 1797620586.1111002,
     "ast_hash": "5494d70708de45b6faa16f9e0ff1ed56",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/effort-formula.md": {
-    "mtime": 1794741489.1805367,
-    "seen": 1795736622.2442968,
+    "mtime": 1797617243.93814,
+    "seen": 1797620586.111103,
     "ast_hash": "6bc56851e2e79a8f91a5a3fb966fe73d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/estimate-template.md": {
-    "mtime": 1794741489.182951,
-    "seen": 1795736622.2443008,
+    "mtime": 1797617243.9391942,
+    "seen": 1797620586.1111054,
     "ast_hash": "68973892c817188f6284c078428c70fe",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/example-estimate.md": {
-    "mtime": 1794741489.184965,
-    "seen": 1795736622.244305,
+    "mtime": 1797617243.9403546,
+    "seen": 1797620586.111108,
     "ast_hash": "1ba9e29055f8033cb605024730ec8767",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/market-benchmarks.md": {
-    "mtime": 1794741489.1854713,
-    "seen": 1795736622.2443104,
+    "mtime": 1797617243.9409056,
+    "seen": 1797620586.1111104,
     "ast_hash": "748cbe3c887a6f65b5c16342fd85f61e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-estimate/references/value-formula.md": {
-    "mtime": 1794741489.186482,
-    "seen": 1795736622.2443151,
+    "mtime": 1797617243.9414313,
+    "seen": 1797620586.1111133,
     "ast_hash": "03dfbbb3536667eca014f12870a2a315",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/SKILL.md": {
-    "mtime": 1794741489.187603,
-    "seen": 1795736622.2443202,
+    "mtime": 1797617243.9424984,
+    "seen": 1797620586.1111155,
     "ast_hash": "26da12bf09137ea89891bc8c6aeae76a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/references/breakeven-formula.md": {
-    "mtime": 1794741489.1901238,
-    "seen": 1795736622.2443252,
+    "mtime": 1797617243.9448276,
+    "seen": 1797620586.1111178,
     "ast_hash": "62bfa477e2a541a3f02a6f4a2e4eff7a",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/references/product-template.md": {
-    "mtime": 1794741489.1921625,
-    "seen": 1795736622.2443304,
+    "mtime": 1797617243.9458804,
+    "seen": 1797620586.11112,
     "ast_hash": "d2a51d8e38a251b2015603b5fdb15de1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-product/references/store-commissions.md": {
-    "mtime": 1794741489.1931741,
-    "seen": 1795736622.2443354,
+    "mtime": 1797617243.9464111,
+    "seen": 1797620586.1111226,
     "ast_hash": "052126542e680615916ae665ad411f4b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/SKILL.md": {
-    "mtime": 1794741489.1946237,
-    "seen": 1795736622.2443407,
+    "mtime": 1797617243.9469404,
+    "seen": 1797620586.111125,
     "ast_hash": "37e2c0fae690be847139a8208b83779c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/references/example-profile.md": {
-    "mtime": 1794741489.1990385,
-    "seen": 1795736622.2443457,
+    "mtime": 1797617243.949119,
+    "seen": 1797620586.1111279,
     "ast_hash": "a0995395229fbe51d55e98d0d9bc5e18",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-profile/references/tax-regimes.md": {
-    "mtime": 1794741489.2010567,
-    "seen": 1795736622.2443497,
+    "mtime": 1797617243.9501786,
+    "seen": 1797620586.11113,
     "ast_hash": "0d9c9304f7278fe59a5354acc4d5ac3b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-research/SKILL.md": {
-    "mtime": 1794741489.202245,
-    "seen": 1795736622.244354,
+    "mtime": 1797617243.9516904,
+    "seen": 1797620586.1111324,
     "ast_hash": "0c946bb63bfd7d76ba0553757e70c09b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-research/references/research-policy.md": {
-    "mtime": 1794741489.2052798,
-    "seen": 1795736622.244359,
+    "mtime": 1797617243.9537027,
+    "seen": 1797620586.1111348,
     "ast_hash": "6998c21a791b2f8977623d380ae3bd86",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-size/SKILL.md": {
-    "mtime": 1794741489.2082796,
-    "seen": 1795736622.2443635,
+    "mtime": 1797617243.9547024,
+    "seen": 1797620586.111137,
     "ast_hash": "388201fb63b565acb9ebfd060c628a47",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing-size/references/sizing-formula.md": {
-    "mtime": 1794741489.2126825,
-    "seen": 1795736622.2443683,
+    "mtime": 1797617243.9582233,
+    "seen": 1797620586.1111395,
     "ast_hash": "01bde230ebc74606b7872b3997d69cf0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-pricing/SKILL.md": {
-    "mtime": 1794741489.2137072,
-    "seen": 1795736622.244373,
+    "mtime": 1797617243.9592233,
+    "seen": 1797620586.111142,
     "ast_hash": "3c287816099a045d1ba6182c9cb0545f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-principles/SKILL.md": {
-    "mtime": 1794741489.2224548,
-    "seen": 1795736622.2443779,
+    "mtime": 1797617243.9617257,
+    "seen": 1797620586.1111448,
     "ast_hash": "c15983536eac9838c1811786c2774a47",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-prune/SKILL.md": {
-    "mtime": 1794741489.237362,
-    "seen": 1795736622.2443826,
+    "mtime": 1797617243.963733,
+    "seen": 1797620586.1111474,
     "ast_hash": "5dc10f7388ceb7c36cd93cd09238da0f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-quality/SKILL.md": {
-    "mtime": 1794741489.2434175,
-    "seen": 1795736622.2443876,
+    "mtime": 1797617243.964734,
+    "seen": 1797620586.1111498,
     "ast_hash": "ced49feb14e130c1fcc45922bc19da1c",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reconstructor/SKILL.md": {
-    "mtime": 1794741489.247919,
-    "seen": 1795736622.2443917,
+    "mtime": 1797617243.9667327,
+    "seen": 1797620586.1111524,
     "ast_hash": "0e13bac943ccf9de61c2e67f51d414e7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reconstructor/references/reconstruction-plan-migration-template.md": {
-    "mtime": 1794741489.2505825,
-    "seen": 1795736622.2443964,
+    "mtime": 1797617243.9687328,
+    "seen": 1797620586.111155,
     "ast_hash": "82ac9805fe39af01aed598daa79d966b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reconstructor/references/reconstruction-plan-template.md": {
-    "mtime": 1794741489.2515981,
-    "seen": 1795736622.2444015,
+    "mtime": 1797617243.9687328,
+    "seen": 1797620586.1111574,
     "ast_hash": "6279816d1ade1372e4703cb73105f440",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-refactor/SKILL.md": {
-    "mtime": 1794741489.2536047,
-    "seen": 1795736622.2444062,
+    "mtime": 1797617243.9708104,
+    "seen": 1797620586.1111603,
     "ast_hash": "ab4b48170a6dd117479ad60b60684884",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-refactor/references/opportunity-schema.md": {
-    "mtime": 1794741489.2564745,
-    "seen": 1795736622.2444105,
+    "mtime": 1797617243.972625,
+    "seen": 1797620586.111163,
     "ast_hash": "9ba0951bac6df2bdfa76db07386a6630",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-refactor/references/refactor-readme-template.md": {
-    "mtime": 1794741489.257487,
-    "seen": 1795736622.2444153,
+    "mtime": 1797617243.972625,
+    "seen": 1797620586.1111653,
     "ast_hash": "2973fef991eacc3e6f405ed03de238b7",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-requirements/SKILL.md": {
-    "mtime": 1794741489.2584884,
-    "seen": 1795736622.24442,
+    "mtime": 1797617243.9736512,
+    "seen": 1797620586.111168,
     "ast_hash": "87f31d35c3af05476e54a2651b86a7dc",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-researcher/SKILL.md": {
-    "mtime": 1794741489.2604868,
-    "seen": 1795736622.2444258,
+    "mtime": 1797617243.975651,
+    "seen": 1797620586.1111703,
     "ast_hash": "2078981aa7f1ab875cdf3b71569fa573",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-restructure/SKILL.md": {
-    "mtime": 1794741489.2634876,
-    "seen": 1795736622.2444305,
+    "mtime": 1797617243.9766653,
+    "seen": 1797620586.111173,
     "ast_hash": "c8df238ad235bd79cd10c0cb4dd79a0b",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-resume/SKILL.md": {
-    "mtime": 1794741489.2667735,
-    "seen": 1795736622.2444358,
+    "mtime": 1797617243.9776661,
+    "seen": 1797620586.111175,
     "ast_hash": "86b79c4435f97261edfe09b6a3c993cb",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reviewer/SKILL.md": {
-    "mtime": 1794741489.2862582,
-    "seen": 1795736622.2444403,
+    "mtime": 1797617243.9800315,
+    "seen": 1797620586.1111774,
     "ast_hash": "f4a98b27f858ba90e760b94c3c4b06c2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reviewer/references/confidence-report-template.md": {
-    "mtime": 1794741489.288484,
-    "seen": 1795736622.2444448,
+    "mtime": 1797617243.9817863,
+    "seen": 1797620586.1111796,
     "ast_hash": "b2fc43f94ab89d52825c052552e33c79",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reviewer/references/confidence-rules.md": {
-    "mtime": 1794741489.288484,
-    "seen": 1795736622.2444503,
+    "mtime": 1797617243.9817863,
+    "seen": 1797620586.1111827,
     "ast_hash": "1f2d7e1d4b1a1f9da03aac6bce5bb2f3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-reviewer/references/questions-template.md": {
-    "mtime": 1794741489.2901978,
-    "seen": 1795736622.244455,
+    "mtime": 1797617243.9823296,
+    "seen": 1797620586.1111848,
     "ast_hash": "93ad4966ef2731c0a74c305bf920342d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-scout/SKILL.md": {
-    "mtime": 1794741489.291731,
-    "seen": 1795736622.2444603,
+    "mtime": 1797617243.9833415,
+    "seen": 1797620586.1111872,
     "ast_hash": "5777302c941d328c27efdb6dd9f2482d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-scout/references/surface-schema.md": {
-    "mtime": 1794741489.2937422,
-    "seen": 1795736622.2444654,
+    "mtime": 1797617243.9843419,
+    "seen": 1797620586.1111898,
     "ast_hash": "e9c84b191731666094331eeb6f03ede0",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/SKILL.md": {
-    "mtime": 1794741489.2947416,
-    "seen": 1795736622.2444708,
+    "mtime": 1797617243.9853427,
+    "seen": 1797620586.1111922,
     "ast_hash": "37b98d80a60076627fdb113a11135dea",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/adapter-pairs.md": {
-    "mtime": 1794741489.2972145,
-    "seen": 1795736622.2444754,
+    "mtime": 1797617243.988372,
+    "seen": 1797620586.1111946,
     "ast_hash": "2c5f9ba2f67f7d9b4590ea3e5d138c0f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/platform-detection.md": {
-    "mtime": 1794741489.2982266,
-    "seen": 1795736622.24448,
+    "mtime": 1797617243.9893715,
+    "seen": 1797620586.1111968,
     "ast_hash": "e232b52b26445f45fa352f5de530f1d2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/templates/screen_deviation_log.md": {
-    "mtime": 1794741489.316413,
-    "seen": 1795736622.244485,
+    "mtime": 1797617243.990372,
+    "seen": 1797620586.1111991,
     "ast_hash": "cbdde033151363250a4954e9ce341fdf",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/templates/screen_modernization_decision.md": {
-    "mtime": 1794741489.3169484,
-    "seen": 1795736622.2444897,
+    "mtime": 1797617243.9918828,
+    "seen": 1797620586.1112018,
     "ast_hash": "9f89259c360dfeb63236690076c2a009",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-screen-translator/references/templates/target_screens.md": {
-    "mtime": 1794741489.31796,
-    "seen": 1795736622.2444947,
+    "mtime": 1797617243.9928908,
+    "seen": 1797620586.1112044,
     "ast_hash": "d0e6c0a48245a00e5881bb9ab8b902a6",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-selo-generativo/SKILL.md": {
-    "mtime": 1794741489.3219624,
-    "seen": 1795736622.2445,
+    "mtime": 1797617243.9939394,
+    "seen": 1797620586.1112072,
     "ast_hash": "127531cc1551855436acad047d9b9a1f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-selo-generativo/references/ERRORS.md": {
-    "mtime": 1794741489.3239586,
-    "seen": 1795736622.2445052,
+    "mtime": 1797617243.9949527,
+    "seen": 1797620586.1112103,
     "ast_hash": "6cb7fb9201f4ff98bb68a5edecebcac2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-selo-generativo/references/GENERATIVE_PATTERNS.md": {
-    "mtime": 1794741489.3249583,
-    "seen": 1795736622.244512,
+    "mtime": 1797617243.995951,
+    "seen": 1797620586.1112125,
     "ast_hash": "229e86a212eeb8ccd9f897a62289c430",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-selo-generativo/references/PALETTE_BY_STYLE.md": {
-    "mtime": 1794741489.3259592,
-    "seen": 1795736622.244517,
+    "mtime": 1797617243.995951,
+    "seen": 1797620586.111215,
     "ast_hash": "16fecb88b37d994233653308560431a2",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-simplify/SKILL.md": {
-    "mtime": 1794741489.3279614,
-    "seen": 1795736622.2445235,
+    "mtime": 1797617243.9969645,
+    "seen": 1797620586.1112175,
     "ast_hash": "2d5c1ea130cbaa7306f787693735bc7e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/SKILL.md": {
-    "mtime": 1794741489.3319583,
-    "seen": 1795736622.24453,
+    "mtime": 1797617243.9989645,
+    "seen": 1797620586.1112201,
     "ast_hash": "386e894b6ee234cd8ba45111b3160d60",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/assets/spec_examples.md": {
-    "mtime": 1794741489.3339589,
-    "seen": 1795736622.2445366,
+    "mtime": 1797617243.9999647,
+    "seen": 1797620586.1112227,
     "ast_hash": "6ded3c866355b2d97e369748bc551367",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/references/evaluation_rubric.md": {
-    "mtime": 1794741489.3353434,
-    "seen": 1795736622.2445424,
+    "mtime": 1797617244.001335,
+    "seen": 1797620586.1112251,
     "ast_hash": "0136b293e727aced04663a22201e0411",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/references/sdd_guide.md": {
-    "mtime": 1794741489.3363593,
-    "seen": 1795736622.2445483,
+    "mtime": 1797617244.0023773,
+    "seen": 1797620586.1112273,
     "ast_hash": "2e73f1f4c89675b1677f524f85cc133e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-spec-sdd/references/spec_template.md": {
-    "mtime": 1794741489.3375382,
-    "seen": 1795736622.244555,
+    "mtime": 1797617244.0023773,
+    "seen": 1797620586.11123,
     "ast_hash": "2f0a862728aa6568c5492faaabadcf07",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-standardize/SKILL.md": {
-    "mtime": 1794741489.3405676,
-    "seen": 1795736622.2445614,
+    "mtime": 1797617244.0049057,
+    "seen": 1797620586.1112325,
     "ast_hash": "2423bea6f65e519c19b2ad6202eff792",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/SKILL.md": {
-    "mtime": 1794741489.3445504,
-    "seen": 1795736622.244566,
+    "mtime": 1797617244.0059125,
+    "seen": 1797620586.111235,
     "ast_hash": "55512ff1d33b7156b4ea81a62b3b428e",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/references/migration-strategies.md": {
-    "mtime": 1794741489.3505504,
-    "seen": 1795736622.2445726,
+    "mtime": 1797617244.0079145,
+    "seen": 1797620586.1112375,
     "ast_hash": "d5a617a0a7f85fd8c81b5a5485a823ad",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/references/templates/cutover_plan.md": {
-    "mtime": 1794741489.3515494,
-    "seen": 1795736622.2445788,
+    "mtime": 1797617244.0079145,
+    "seen": 1797620586.1112401,
     "ast_hash": "fd770facd76505ced4ce523c082401d3",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/references/templates/migration_strategy.md": {
-    "mtime": 1794741489.3525505,
-    "seen": 1795736622.244585,
+    "mtime": 1797617244.009223,
+    "seen": 1797620586.1112423,
     "ast_hash": "59798ff93eb01b31020e45afc8c79c40",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-strategist/references/templates/risk_register.md": {
-    "mtime": 1794741489.3537219,
-    "seen": 1795736622.2445915,
+    "mtime": 1797617244.009223,
+    "seen": 1797620586.111245,
     "ast_hash": "7552f4d2414a1b5f05ad7b6647b99fc8",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-sync/SKILL.md": {
-    "mtime": 1794741489.3547404,
-    "seen": 1795736622.244596,
+    "mtime": 1797617244.0102367,
+    "seen": 1797620586.1112473,
     "ast_hash": "8b0b19e49a382bc6461301b401e9e195",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-to-do/SKILL.md": {
-    "mtime": 1794741489.3578756,
-    "seen": 1795736622.244601,
+    "mtime": 1797617244.011237,
+    "seen": 1797620586.11125,
     "ast_hash": "5acc32ba9f8fa5b01bfb01161ec9d7cb",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-visor/SKILL.md": {
-    "mtime": 1794741489.3603747,
-    "seen": 1795736622.244608,
+    "mtime": 1797617244.0127468,
+    "seen": 1797620586.1112528,
     "ast_hash": "efb3532dca9a87e05f71b4df7507b391",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-writer/SKILL.md": {
-    "mtime": 1794741489.3623853,
-    "seen": 1795736622.2446132,
+    "mtime": 1797617244.0152638,
+    "seen": 1797620586.1112554,
     "ast_hash": "26cab7c8313e7be4e7b3c6a26d491382",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-writer/references/design-template.md": {
-    "mtime": 1794741489.365386,
-    "seen": 1795736622.2446213,
+    "mtime": 1797617244.0162632,
+    "seen": 1797620586.1112573,
     "ast_hash": "87592c354d5d51a9fd3bb399e52e718d",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-writer/references/requirements-template.md": {
-    "mtime": 1794741489.3663847,
-    "seen": 1795736622.2446258,
+    "mtime": 1797617244.01726,
+    "seen": 1797620586.1112595,
     "ast_hash": "6e94f7ec8d269a16b2d7292f4fcf9108",
     "semantic_hash": ""
   },
   ".claude/skills/reversa-writer/references/tasks-template.md": {
-    "mtime": 1794741489.382758,
-    "seen": 1795736622.2446313,
+    "mtime": 1797617244.0183394,
+    "seen": 1797620586.1112626,
     "ast_hash": "4cbaed6c23fa1a2652455bee01450782",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/SKILL.md": {
-    "mtime": 1794741489.3937714,
-    "seen": 1795736622.244636,
+    "mtime": 1797617244.0183394,
+    "seen": 1797620586.1112647,
     "ast_hash": "40ac519340258884d18fd37f283c6e0f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/checkpoint-guide.md": {
-    "mtime": 1794741489.3958201,
-    "seen": 1795736622.244641,
+    "mtime": 1797617244.0203397,
+    "seen": 1797620586.1112676,
     "ast_hash": "943e4d6e877c22c1942167abd132b6c1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/state-schema.md": {
-    "mtime": 1794741489.3973236,
-    "seen": 1795736622.2446465,
+    "mtime": 1797617244.02134,
+    "seen": 1797620586.1112702,
     "ast_hash": "3439f211fdba33b7d09869b37eaed665",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/step-01-first-run.md": {
-    "mtime": 1794741489.3983319,
-    "seen": 1795736622.2446513,
+    "mtime": 1797617244.02134,
+    "seen": 1797620586.1112728,
     "ast_hash": "4ddbaf028ba8dec9a9faad2c3e60cfd1",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/step-02-resume.md": {
-    "mtime": 1794741489.3983319,
-    "seen": 1795736622.2446556,
+    "mtime": 1797617244.02134,
+    "seen": 1797620586.1112752,
     "ast_hash": "1d486338aa87944e3151a5730da92458",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/step-03-specs-organization.md": {
-    "mtime": 1794741489.4001489,
-    "seen": 1795736622.2446604,
+    "mtime": 1797617244.02134,
+    "seen": 1797620586.1112773,
     "ast_hash": "3d18227ee976979329edbb99ae1f604f",
     "semantic_hash": ""
   },
   ".claude/skills/reversa/references/step-04-regression-check.md": {
-    "mtime": 1794741489.4006574,
-    "seen": 1795736622.2446651,
+    "mtime": 1797617244.0228453,
+    "seen": 1797620586.11128,
     "ast_hash": "bf04c7f0c7925f715e0c16d8c07d7043",
     "semantic_hash": ""
   },
@@ -9378,8 +9378,8 @@
     "semantic_hash": ""
   },
   "PROMPTS_ASSETS_MONSTROS.md": {
-    "mtime": 1795913641.1434186,
-    "seen": 1795915810.2440987,
+    "mtime": 1795920603.386624,
+    "seen": 1795940523.598016,
     "ast_hash": "080b10de2a1a41e9fa9b47d36a73a283",
     "semantic_hash": ""
   },
@@ -10452,9 +10452,9 @@
     "semantic_hash": ""
   },
   "game/e2e/minibossAdds.spec.js": {
-    "mtime": 1795843320.8478193,
-    "seen": 1795915810.0348394,
-    "ast_hash": "eaae104b3b112b92c2a5f81f12d28cb9",
+    "mtime": 1797623804.3146167,
+    "seen": 1797630117.0322783,
+    "ast_hash": "5a698f06227c22cacc8eb33a8fe0013c",
     "semantic_hash": ""
   },
   "game/e2e/minibossAddsSkills.spec.js": {
@@ -11178,8 +11178,8 @@
     "semantic_hash": ""
   },
   "game/e2e/blackAwarenessStaff.spec.js": {
-    "mtime": 1795843303.716392,
-    "seen": 1795915810.0347562,
+    "mtime": 1795919826.0737798,
+    "seen": 1795940523.2492342,
     "ast_hash": "8741045e0a25b12eb18468476bfc9230",
     "semantic_hash": ""
   },
@@ -12156,9 +12156,9 @@
     "semantic_hash": ""
   },
   ".specs/features/reset-legacy-drops/spec.md": {
-    "mtime": 1795676858.3595288,
-    "seen": 1795736622.2453303,
-    "ast_hash": "0ffedb9faa74be095bb25b7c2bbca15d",
+    "mtime": 1795919246.025007,
+    "seen": 1795940523.5673172,
+    "ast_hash": "c4ea6f40d2cc3eb09c8aedc67f3b9dd1",
     "semantic_hash": ""
   },
   ".specs/features/reset-legacy-drops/tasks.md": {
@@ -12996,8 +12996,8 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/ClickPowerTest.kt": {
-    "mtime": 1795887498.8204775,
-    "seen": 1795915810.0154471,
+    "mtime": 1795919826.071767,
+    "seen": 1795940523.2255406,
     "ast_hash": "3b177c0084994e22c9a00e04b861ac85",
     "semantic_hash": ""
   },
@@ -13038,26 +13038,26 @@
     "semantic_hash": ""
   },
   "game/e2e/storyChapterOne.spec.js": {
-    "mtime": 1795864848.357592,
-    "seen": 1795915810.035431,
+    "mtime": 1795939882.9104092,
+    "seen": 1795940523.2598512,
     "ast_hash": "70a18fb66eb2cf9e996501ebe2afe392",
     "semantic_hash": ""
   },
   "game/e2e/storyFixture.spec.js": {
-    "mtime": 1795859157.4670894,
-    "seen": 1795915810.035434,
+    "mtime": 1795939882.911408,
+    "seen": 1795940523.259857,
     "ast_hash": "f9bc401874cbe1bbb8f7343435a4cfde",
     "semantic_hash": ""
   },
   "game/e2e/storyReplay.spec.js": {
-    "mtime": 1795859157.4680889,
-    "seen": 1795915810.0354378,
+    "mtime": 1795939882.9124122,
+    "seen": 1795940523.2598631,
     "ast_hash": "f40b09db8caa1aa35b771b0f6f836717",
     "semantic_hash": ""
   },
   "game/e2e/storyScenes.spec.js": {
-    "mtime": 1795864848.357592,
-    "seen": 1795915810.0354407,
+    "mtime": 1795939882.913415,
+    "seen": 1795940523.259868,
     "ast_hash": "f012ce65ec04c6e4be9f3ccbedf2db1e",
     "semantic_hash": ""
   },
@@ -13068,8 +13068,8 @@
     "semantic_hash": ""
   },
   "game/e2e/support/story.js": {
-    "mtime": 1795859157.4700894,
-    "seen": 1795915810.0357258,
+    "mtime": 1795939882.9154196,
+    "seen": 1795940523.261292,
     "ast_hash": "1a864a2fcdd2705a3ec0cee537baa649",
     "semantic_hash": ""
   },
@@ -13122,14 +13122,14 @@
     "semantic_hash": ""
   },
   "game/src/adapters/storage/storySeen.js": {
-    "mtime": 1795859157.5195198,
-    "seen": 1795915810.0619009,
+    "mtime": 1795939882.9184418,
+    "seen": 1795940523.2942395,
     "ast_hash": "8feb07ca0bac19a14240ddb8767a7ecb",
     "semantic_hash": ""
   },
   "game/src/adapters/storage/storySeen.test.js": {
-    "mtime": 1795859157.5205176,
-    "seen": 1795915810.0619054,
+    "mtime": 1795939882.920304,
+    "seen": 1795940523.294243,
     "ast_hash": "a1ab72cc395759bf54e3fa63892c43d7",
     "semantic_hash": ""
   },
@@ -13200,14 +13200,14 @@
     "semantic_hash": ""
   },
   "game/src/domain/story/storyScenes.js": {
-    "mtime": 1795859157.524573,
-    "seen": 1795915810.0851963,
+    "mtime": 1795939882.9213188,
+    "seen": 1795940523.3258147,
     "ast_hash": "242a2b7a3a88719e79fea5e367cdf567",
     "semantic_hash": ""
   },
   "game/src/domain/story/storyScenes.test.js": {
-    "mtime": 1795859157.524573,
-    "seen": 1795915810.085199,
+    "mtime": 1795939882.9223232,
+    "seen": 1795940523.3258219,
     "ast_hash": "02c738870f7fea399390855591fa7f31",
     "semantic_hash": ""
   },
@@ -13248,20 +13248,20 @@
     "semantic_hash": ""
   },
   "game/ui-review/storyScenes.shots.js": {
-    "mtime": 1795859157.5267947,
-    "seen": 1795915810.0872955,
+    "mtime": 1795939882.9233625,
+    "seen": 1795940523.3340774,
     "ast_hash": "c7ab570c24d1a0fec8409145d4093928",
     "semantic_hash": ""
   },
   "game/ui-review/talentIconFit.shots.js": {
-    "mtime": 1795868163.835952,
-    "seen": 1795915810.0878148,
+    "mtime": 1795939882.9233625,
+    "seen": 1795940523.3347676,
     "ast_hash": "93c82b563f75381459570c1a99ad6e3c",
     "semantic_hash": ""
   },
   "game/ui-review/talentIconFitBag.shots.js": {
-    "mtime": 1795868163.8364615,
-    "seen": 1795915810.087819,
+    "mtime": 1795939882.924386,
+    "seen": 1795940523.334775,
     "ast_hash": "93dbb1866345abae47b22c8d78039e9a",
     "semantic_hash": ""
   },
@@ -14151,6 +14151,186 @@
     "mtime": 1795859157.5045118,
     "seen": 1795915810.42704,
     "ast_hash": "50296dfd136440faecd6bc1270e93446",
+    "semantic_hash": ""
+  },
+  "game/src/adapters/phaser/hitEffects.js": {
+    "mtime": 1797632158.1099367,
+    "seen": 1797632732.0775247,
+    "ast_hash": "78a4d0426491ed52d6ed084ac4ee1df8",
+    "semantic_hash": ""
+  },
+  "game/src/adapters/phaser/hitEffects.test.js": {
+    "mtime": 1797632158.1109009,
+    "seen": 1797632732.077533,
+    "ast_hash": "a4b9836eeb33bb871ebc661c5d84b0ed",
+    "semantic_hash": ""
+  },
+  "game/src/domain/combat/hitEffects.js": {
+    "mtime": 1797632158.112902,
+    "seen": 1797632732.1183176,
+    "ast_hash": "6b6050babbfd7d225f971927aee95691",
+    "semantic_hash": ""
+  },
+  "game/src/domain/combat/hitEffects.test.js": {
+    "mtime": 1797632158.1139307,
+    "seen": 1797632732.1183228,
+    "ast_hash": "5ff24c826fbf977d36d9293c5666e3bf",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/design.md": {
+    "mtime": 1797632158.0810196,
+    "seen": 1797632732.3781674,
+    "ast_hash": "6fe9a20b078470677df5495254f55d8b",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/spec.md": {
+    "mtime": 1797632650.344178,
+    "seen": 1797632732.378174,
+    "ast_hash": "928fad9721fb690f20fedefa8915cba4",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/tasks.md": {
+    "mtime": 1797632663.146204,
+    "seen": 1797632732.378179,
+    "ast_hash": "d3647ae342dabc31dd8b33f4c9cfac14",
+    "semantic_hash": ""
+  },
+  "game/e2e/hitEffects.spec.js": {
+    "mtime": 1797631108.8948698,
+    "seen": 1797632732.044544,
+    "ast_hash": "5dbf2a06b112f52ed3cb335da9f2dcf4",
+    "semantic_hash": ""
+  },
+  "game/ui-review/hitEffects.shots.js": {
+    "mtime": 1797630431.0822632,
+    "seen": 1797630623.921813,
+    "ast_hash": "0b2704274ad77197965a981b07831a7c",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review.html": {
+    "mtime": 1797632650.343178,
+    "seen": 1797632732.3781862,
+    "ast_hash": "b0ec08412150c68fb1fe9cfdf8ee7f3d",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/01-fire-slash-crop-desktop.png": {
+    "mtime": 1797632158.0879266,
+    "seen": 1797632732.5023801,
+    "ast_hash": "38c436b49e78e75d83aed437a450de2b",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/01-fire-slash-desktop.png": {
+    "mtime": 1797632158.0944407,
+    "seen": 1797632732.5023854,
+    "ast_hash": "dcd24078bf83f472fc048a2c13f8d381",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/01c-fire-slash-start-crop-desktop.png": {
+    "mtime": 1797630297.3195908,
+    "seen": 1797630624.2805598,
+    "ast_hash": "094ee8af9c7681c84215581ae0e468e0",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/02-water-bubbles-crop-desktop.png": {
+    "mtime": 1797630251.2592566,
+    "seen": 1797630624.2805703,
+    "ast_hash": "3e492b353b072bf0a0e59a03ba401fff",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/02-water-bubbles-desktop.png": {
+    "mtime": 1797630251.1324105,
+    "seen": 1797630624.2805767,
+    "ast_hash": "bae9ef8fa3294eb2bf069ea6747f8b07",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/03-nature-leaves-crop-desktop.png": {
+    "mtime": 1797630265.3034086,
+    "seen": 1797630624.2805824,
+    "ast_hash": "b3a6fa55a8520c96a053d1bd430b3b01",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/03-nature-leaves-desktop.png": {
+    "mtime": 1797630265.176608,
+    "seen": 1797630624.280587,
+    "ast_hash": "761bf93963331d731c0e7fb4a13b21c4",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/04-light-flashes-crop-desktop.png": {
+    "mtime": 1797630276.436736,
+    "seen": 1797630624.280591,
+    "ast_hash": "16f42238d08b034f155bfce71bb892c5",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/04-light-flashes-desktop.png": {
+    "mtime": 1797630276.3345296,
+    "seen": 1797630624.2805958,
+    "ast_hash": "2c7ae46b1c16e7589bd6b6216902b727",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/05-darkness-smoke-crop-desktop.png": {
+    "mtime": 1797632158.0954404,
+    "seen": 1797632732.5048413,
+    "ast_hash": "1ea2f6793d3186325ba7dd88ada4c685",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/05-darkness-smoke-desktop.png": {
+    "mtime": 1797632158.1028335,
+    "seen": 1797632732.5048454,
+    "ast_hash": "93ebe5eda0a26aadfa81692fc8733183",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/06-recoil-peak-desktop.png": {
+    "mtime": 1797630345.9148712,
+    "seen": 1797630624.2806094,
+    "ast_hash": "2eacebf68458d4c5d492dd8f36b05efe",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/07-rapid-clicks-desktop.png": {
+    "mtime": 1797630357.909191,
+    "seen": 1797630624.2806156,
+    "ast_hash": "7f8194e2f2265825f4eb26cd8c951a33",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/08-critical-over-slash-desktop.png": {
+    "mtime": 1797630369.6443844,
+    "seen": 1797630624.280619,
+    "ast_hash": "a51f1e23fcf52bbbc58176faed16a973",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/09-add-hit-desktop.png": {
+    "mtime": 1797630380.8362677,
+    "seen": 1797630624.2806215,
+    "ast_hash": "1417126fdd0466ebc24aeecc9e1edaa8",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/10-no-art-monster-desktop.png": {
+    "mtime": 1797632158.1079354,
+    "seen": 1797632732.5069625,
+    "ast_hash": "4dbb75be608720e53c44e573472f9815",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/01d-fire-slash-fade-crop-desktop.png": {
+    "mtime": 1797630309.1004944,
+    "seen": 1797630624.2805657,
+    "ast_hash": "5353eb47e9cecad7c016f70844e581f2",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/06b-recoil-tint-end-desktop.png": {
+    "mtime": 1797630319.804747,
+    "seen": 1797630624.2806132,
+    "ast_hash": "8ca3f5a9eaa04292f0196e0a5d3e8e94",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/11-click-beside-crop-desktop.png": {
+    "mtime": 1797630334.689579,
+    "seen": 1797630624.2806273,
+    "ast_hash": "b28a602725b9ffdf64f347a621077c92",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/ui-review/11-click-beside-desktop.png": {
+    "mtime": 1797630334.5612085,
+    "seen": 1797630624.2806304,
+    "ast_hash": "5014f057b288293a993e895e0661b6dd",
     "semantic_hash": ""
   },
   "game/package-lock.json": {
