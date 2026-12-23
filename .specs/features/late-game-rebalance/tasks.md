@@ -209,7 +209,7 @@ Re-pin:
 **Gate**: `cd backend && ./gradlew ktlintCheck compileTestKotlin`, then push and `node scripts/ci-wait.mjs ci/late-game-rebalance`
 **Done when**:
 
-- [ ] The CI run of the commit has the `backend` job green, with the 9 new cases in it.
+- [x] The CI run of the commit has the `backend` job green, with the 9 new cases in it.
 
 **Commit**: `feat(backend): migrate stored chapters to the late game health`
 
