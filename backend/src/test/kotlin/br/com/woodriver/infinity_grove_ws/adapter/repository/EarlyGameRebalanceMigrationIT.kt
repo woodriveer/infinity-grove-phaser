@@ -98,10 +98,11 @@ class EarlyGameRebalanceMigrationIT : IntegrationTestBase() {
             jdbc.queryForList("select id, hit_points, defense_buff from stage_adds order by id"),
         )
 
-    // the test database is shared: every test leaves the new seed back
+    // the test database is shared: every test leaves the new seed back (V16, then the later health of V22)
     @AfterTest
     fun restore() {
         oldSeedThenMigrate()
+        jdbc.execute(ClassPathResource("db/migration/V22__late_game_rebalance.sql").getContentAsString(Charsets.UTF_8))
     }
 
     @Test

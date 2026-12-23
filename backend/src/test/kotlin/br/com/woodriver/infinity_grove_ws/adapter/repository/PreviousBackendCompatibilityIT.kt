@@ -121,8 +121,8 @@ class PreviousBackendCompatibilityIT : IntegrationTestBase() {
         assertEquals((1..15).toList(), bossHealth.keys.toList())
         assertEquals(6_000L, bossHealth[1])
         assertEquals(80_000L, bossHealth[5])
-        assertEquals(900_000L, bossHealth[10])
-        assertEquals(4_265_000L, bossHealth[15])
+        assertEquals(3_100_000L, bossHealth[10])
+        assertEquals(50_000_000L, bossHealth[15])
         assertEquals(
             0,
             jdbc.queryForObject(
@@ -131,8 +131,8 @@ class PreviousBackendCompatibilityIT : IntegrationTestBase() {
             ),
         )
         assertEquals(10_319L to 30_957L, stageHealth[5])
-        assertEquals(101_055L to 303_165L, stageHealth[10])
-        assertEquals(229_153L to 687_459L, stageHealth[15])
+        assertEquals(101_055L to 1_616_880L, stageHealth[10])
+        assertEquals(479_656L to 23_023_488L, stageHealth[15])
     }
 
     @Test

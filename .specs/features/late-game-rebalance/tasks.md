@@ -157,7 +157,7 @@ Re-pin:
 
 ---
 
-#### T2: Migrate the stored chapters [ ]
+#### T2: Migrate the stored chapters [x]
 
 **Owner**: kotlin-backend-dev
 **Goal**: A stored database gets the new numbers on every row that still holds today's seed (LGR-05).
@@ -201,8 +201,8 @@ Re-pin:
 | `PreviousBackendCompatibilityIT` | boss 10 `3_100_000L`, boss 15 `50_000_000L`; stage 10 of chapter 10 `101_055L to 1_616_880L`, of 15 `479_656L to 23_023_488L` |
 | `ChapterRepositoryIT` | `114_000` -> `414_000`; `483_000` -> `1_011_000` |
 | `ChapterSeederIT` | `4_265_000L` -> `50_000_000L`; `303_165L` -> `1_616_880L` |
-| `FarmControllerIT` | `795` -> `780`; `114_000` -> `414_000` |
-| `ProgressControllerIT` | `69` -> `40`; `207` -> `120`; `898` -> `521`; both `130_000` -> `150_000`; both `114_000` -> `414_000`; `162_258` -> `589_251`; `483_000` -> `1_011_000` |
+| `FarmControllerIT` | `795` -> `780`; `114_000` -> `414_000`; chapter 2 `bossHealth` `12500` -> `7500` |
+| `ProgressControllerIT` | `69` -> `40`; `207` -> `120`; `898` -> `521`; both `130_000` -> `150_000`; both `114_000` -> `414_000`; `162_258` -> `589_251`; `483_000` -> `1_011_000`; chapter 2 `bossHealth` `12500` -> `7500`; `stages[9].minibossHealth` `2694` -> `1563`; the same new values in the three test names that quote the old ones |
 
 **Gate**: `cd backend && ./gradlew ktlintCheck compileTestKotlin`, then push and `node scripts/ci-wait.mjs ci/late-game-rebalance`
 **Done when**:

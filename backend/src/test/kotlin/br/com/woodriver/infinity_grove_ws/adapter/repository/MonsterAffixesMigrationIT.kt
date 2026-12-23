@@ -21,7 +21,11 @@ class MonsterAffixesMigrationIT : IntegrationTestBase() {
     @Autowired
     private lateinit var jdbc: JdbcTemplate
 
-    private fun migrate() = jdbc.execute(ClassPathResource("db/migration/V17__monster_affixes.sql").getContentAsString(Charsets.UTF_8))
+    /** V17, then V22, which raises the chapter 12 Carapaça to the health of today. */
+    private fun migrate() =
+        listOf("V17__monster_affixes.sql", "V22__late_game_rebalance.sql").forEach {
+            jdbc.execute(ClassPathResource("db/migration/$it").getContentAsString(Charsets.UTF_8))
+        }
 
     private fun clear() {
         jdbc.update("delete from stage_affixes")
@@ -68,7 +72,7 @@ class MonsterAffixesMigrationIT : IntegrationTestBase() {
         assertEquals(mapOf("affix" to "HIT_SHIELD", "amount" to 15L, "period_ms" to 6000L), stageRow("3/6"))
         assertEquals(mapOf("affix" to "SHELL", "amount" to 346L, "period_ms" to null), stageRow("10/6"))
         assertEquals(mapOf("affix" to "REGENERATION", "amount" to 25L, "period_ms" to null), chapterRow(4))
-        assertEquals(mapOf("affix" to "SHELL", "amount" to 365L, "period_ms" to null), chapterRow(12))
+        assertEquals(mapOf("affix" to "SHELL", "amount" to 940L, "period_ms" to null), chapterRow(12))
         assertEquals(0, jdbc.queryForObject("select count(*) from stage_affixes where stage_id ~ '^1[1-5]/'", Int::class.java))
     }
 

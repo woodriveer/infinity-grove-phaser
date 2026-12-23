@@ -314,8 +314,8 @@ class FarmControllerIT : IntegrationTestBase() {
             .body("bosses", hasSize<Any>(11))
             .body("bosses[10].kind", equalTo("CHAPTER_BOSS"))
             .body("bosses[10].stage", nullValue())
-            .body("definition.bossHealth", equalTo(12500))
-            .body("definition.stages[0].minibossHealth", equalTo(795))
+            .body("definition.bossHealth", equalTo(7500))
+            .body("definition.stages[0].minibossHealth", equalTo(780))
             .body("definition.boss.element", equalTo("FIRE"))
             .body("definition.boss.defense", equalTo(35))
             .body("definition.boss", not(hasKey("physicalDefense")))
@@ -489,7 +489,7 @@ class FarmControllerIT : IntegrationTestBase() {
             .then()
             .statusCode(200)
             .body("definition.stages[0].adds", hasSize<Any>(2))
-            .body("definition.stages[0].adds[0].health", equalTo(114_000))
+            .body("definition.stages[0].adds[0].health", equalTo(414_000))
             .body("definition.stages[0].adds[0].defenseBuff", equalTo(30))
     }
 

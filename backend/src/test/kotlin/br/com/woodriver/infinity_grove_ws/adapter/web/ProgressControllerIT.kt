@@ -88,12 +88,12 @@ class ProgressControllerIT : IntegrationTestBase() {
             .body("definition.stages", hasSize<Int>(10))
             .body("definition.stages[0].number", equalTo(1))
             .body("definition.stages[0].phasesPerStage", equalTo(8))
-            .body("definition.stages[0].monsterHealth", equalTo(69))
-            .body("definition.stages[0].minibossHealth", equalTo(207))
+            .body("definition.stages[0].monsterHealth", equalTo(40))
+            .body("definition.stages[0].minibossHealth", equalTo(120))
             .body("definition.stages[0].minibossTimeLimitMs", equalTo(45_000))
             .body("definition.stages[9].number", equalTo(10))
-            .body("definition.stages[9].monsterHealth", equalTo(898))
-            .body("definition.stages[9].minibossHealth", equalTo(2694))
+            .body("definition.stages[9].monsterHealth", equalTo(521))
+            .body("definition.stages[9].minibossHealth", equalTo(1563))
     }
 
     @Test
@@ -221,7 +221,7 @@ class ProgressControllerIT : IntegrationTestBase() {
         assertEquals(91, clears)
         assertEquals(2, current.path<Int>("chapter"))
         assertEquals(listOf(1, "PHASE", 1, false), position(current))
-        assertEquals(12500, current.path<Int>("definition.bossHealth"))
+        assertEquals(7500, current.path<Int>("definition.bossHealth"))
     }
 
     @Test
@@ -251,7 +251,7 @@ class ProgressControllerIT : IntegrationTestBase() {
             .body("stage", equalTo(1))
             .body("encounter", equalTo("PHASE"))
             .body("completed", equalTo(false))
-            .body("definition.bossHealth", equalTo(130_000))
+            .body("definition.bossHealth", equalTo(150_000))
             .body("definition.bossTimeLimitMs", equalTo(90_000))
             .body("definition.bossDropRuleId", equalTo(18))
             .body("definition.boss.defense", equalTo(53))
@@ -263,7 +263,7 @@ class ProgressControllerIT : IntegrationTestBase() {
     }
 
     @Test
-    fun `clearing the chapter 5 boss answers chapter 6 with boss health 130000`() {
+    fun `clearing the chapter 5 boss answers chapter 6 with boss health 150000`() {
         user()
         jpaProgressRepository.save(ProgressEntity("yan", 5, 10, "CHAPTER_BOSS", 1, false))
 
@@ -275,7 +275,7 @@ class ProgressControllerIT : IntegrationTestBase() {
             .body("encounter", equalTo("PHASE"))
             .body("phase", equalTo(1))
             .body("completed", equalTo(false))
-            .body("definition.bossHealth", equalTo(130_000))
+            .body("definition.bossHealth", equalTo(150_000))
     }
 
     @Test
@@ -588,7 +588,7 @@ class ProgressControllerIT : IntegrationTestBase() {
     }
 
     @Test
-    fun `GET progress at chapter 11 answers two adds of 30 with 114000 health on stage 1`() {
+    fun `GET progress at chapter 11 answers two adds of 30 with 414000 health on stage 1`() {
         user()
         jpaProgressRepository.save(ProgressEntity("yan", 11, 1, "PHASE", 1, false))
 
@@ -596,22 +596,22 @@ class ProgressControllerIT : IntegrationTestBase() {
             .then()
             .statusCode(200)
             .body("definition.stages[0].adds", hasSize<Any>(2))
-            .body("definition.stages[0].adds[0].health", equalTo(114_000))
+            .body("definition.stages[0].adds[0].health", equalTo(414_000))
             .body("definition.stages[0].adds[0].defenseBuff", equalTo(30))
-            .body("definition.stages[0].adds[1].health", equalTo(114_000))
+            .body("definition.stages[0].adds[1].health", equalTo(414_000))
             .body("definition.stages[0].adds[1].defenseBuff", equalTo(30))
-            .body("definition.stages[9].adds[0].health", equalTo(162_258))
+            .body("definition.stages[9].adds[0].health", equalTo(589_251))
     }
 
     @Test
-    fun `GET progress at chapter 15 answers adds of 483000 health and 50 defense`() {
+    fun `GET progress at chapter 15 answers adds of 1011000 health and 50 defense`() {
         user()
         jpaProgressRepository.save(ProgressEntity("yan", 15, 1, "PHASE", 1, false))
 
         getProgress()
             .then()
             .statusCode(200)
-            .body("definition.stages[0].adds[1].health", equalTo(483_000))
+            .body("definition.stages[0].adds[1].health", equalTo(1_011_000))
             .body("definition.stages[0].adds[1].defenseBuff", equalTo(50))
     }
 

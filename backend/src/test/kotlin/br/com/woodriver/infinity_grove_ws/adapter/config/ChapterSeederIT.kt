@@ -69,8 +69,8 @@ class ChapterSeederIT : IntegrationTestBase() {
     @Test
     fun `application start seeds chapters 1 to 15`() {
         (1..15).forEach { assertEquals(ChapterDefinition.of(it), repository.findByNumber(it)) }
-        assertEquals(4_265_000L, repository.findByNumber(15)!!.bossHealth)
-        assertEquals(303_165L, repository.findByNumber(10)!!.stage(10).minibossHealth)
+        assertEquals(50_000_000L, repository.findByNumber(15)!!.bossHealth)
+        assertEquals(1_616_880L, repository.findByNumber(10)!!.stage(10).minibossHealth)
         val rules = dropRules.findAll()
         assertTrue((1..45).all { rules.ruleFor(it) != null })
         assertEquals(DropRule(45, 10_560, 24_640, 1500), rules.ruleFor(45))
