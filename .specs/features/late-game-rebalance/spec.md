@@ -210,7 +210,7 @@ The tasks are written on the defaults. A row marked "no" waits for the owner.
 | LGR-01 | The wrong element hurts | T3, T9 | Pending |
 | LGR-02 | The enemy says what it is weak to | T3, T4, T10, T11 | Pending |
 | LGR-03 | The hit shield counts clicks | T5, T9, T11 | Pending |
-| LGR-04 | Health follows strength (seed) | T1, T9 | Pending |
+| LGR-04 | Health follows strength (seed) | T1, T9 | Implementing |
 | LGR-05 | Health follows strength (stored rows) | T2 | Pending |
 | LGR-06 | One way to farm (switch removed) | T6, T10, T11 | Pending |
 | LGR-07 | One way to farm (back to the campaign) | T7, T11 | Pending |

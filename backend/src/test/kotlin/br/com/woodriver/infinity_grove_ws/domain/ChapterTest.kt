@@ -6,6 +6,9 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class ChapterTest {
+    /** Miniboss health in phase monsters of its stage, chapters 1 to 15 (spec late-game-rebalance, Chapter Table). */
+    private val minibossFactors = listOf(3, 3, 3, 3, 3, 5, 5, 8, 10, 16, 11, 18, 28, 42, 48)
+
     private fun stage(
         number: Int = 1,
         phases: Int = 5,
@@ -92,21 +95,45 @@ class ChapterTest {
     }
 
     @Test
-    fun `the seeded phase monster health of chapter 1 grows from 69 to 898`() {
+    fun `the seeded phase monster health of chapter 1 grows from 40 to 521`() {
         assertEquals(
-            listOf(69L, 92L, 122L, 162L, 216L, 287L, 382L, 508L, 676L, 898L),
+            listOf(40L, 53L, 71L, 94L, 125L, 166L, 221L, 294L, 392L, 521L),
             ChapterDefinition.first().stages.map { it.monsterHealth },
         )
     }
 
     @Test
-    fun `the seeded miniboss has 3 times the phase monster health and a 45 second limit`() {
+    fun `the minibosses have the factor of their chapter times the phase monster health`() {
         (1..15).forEach { c ->
             val stages = ChapterDefinition.of(c).stages
 
-            assertEquals(stages.map { it.monsterHealth * 3 }, stages.map { it.minibossHealth }, "chapter $c")
+            assertEquals(stages.map { it.monsterHealth * minibossFactors[c - 1] }, stages.map { it.minibossHealth }, "chapter $c")
             assertEquals(List(10) { 45_000L }, stages.map { it.minibossTimeLimitMs }, "chapter $c")
         }
+    }
+
+    @Test
+    fun `the chapter bosses have the health of the table`() {
+        assertEquals(
+            listOf(
+                6000L,
+                7_500L,
+                13_000L,
+                34_000L,
+                80_000L,
+                150_000L,
+                600_000L,
+                1_400_000L,
+                2_400_000L,
+                3_100_000L,
+                4_000_000L,
+                18_000_000L,
+                32_000_000L,
+                48_000_000L,
+                50_000_000L,
+            ),
+            (1..15).map { ChapterDefinition.of(it).bossHealth },
+        )
     }
 
     @Test
@@ -141,7 +168,7 @@ class ChapterTest {
     fun `chapter 6 starts where chapter 5 ends`() {
         assertEquals(10_319L, ChapterDefinition.of(5).stage(10).monsterHealth)
         assertEquals(10_000L, ChapterDefinition.of(6).stage(1).monsterHealth)
-        assertEquals(130_000L, ChapterDefinition.of(6).bossHealth)
+        assertEquals(150_000L, ChapterDefinition.of(6).bossHealth)
     }
 
     @Test
@@ -149,9 +176,9 @@ class ChapterTest {
         val chapter = ChapterDefinition.of(10)
         val miniboss = chapter.stage(10).miniboss
 
-        assertEquals(900_000L, chapter.bossHealth)
+        assertEquals(3_100_000L, chapter.bossHealth)
         assertEquals(71_000L, chapter.stage(1).monsterHealth)
-        assertEquals(303_165L, chapter.stage(10).minibossHealth)
+        assertEquals(1_616_880L, chapter.stage(10).minibossHealth)
         assertEquals(65, chapter.boss.defense)
         assertEquals(65, chapter.boss.critResistance)
         assertEquals(55, miniboss.defense)
@@ -171,12 +198,12 @@ class ChapterTest {
         val chapter = ChapterDefinition.of(15)
         val miniboss = chapter.stage(10).miniboss
 
-        assertEquals(4_265_000L, chapter.bossHealth)
+        assertEquals(50_000_000L, chapter.bossHealth)
         assertEquals(80, chapter.boss.defense)
         assertEquals(70, chapter.boss.critResistance)
-        assertEquals(161_000L, chapter.stage(1).monsterHealth)
-        assertEquals(229_153L, chapter.stage(10).monsterHealth)
-        assertEquals(687_459L, chapter.stage(10).minibossHealth)
+        assertEquals(337_000L, chapter.stage(1).monsterHealth)
+        assertEquals(479_656L, chapter.stage(10).monsterHealth)
+        assertEquals(23_023_488L, chapter.stage(10).minibossHealth)
         assertEquals(70, miniboss.defense)
         assertEquals(70, miniboss.critResistance)
     }
@@ -201,7 +228,7 @@ class ChapterTest {
         val fifth = ChapterDefinition.of(5)
 
         assertEquals(6000L, first.bossHealth)
-        assertEquals(69L, first.stage(1).monsterHealth)
+        assertEquals(40L, first.stage(1).monsterHealth)
         assertEquals(80_000L, fifth.bossHealth)
         assertEquals(50, fifth.boss.defense)
         assertEquals(45, fifth.boss.critResistance)
@@ -311,23 +338,23 @@ class ChapterTest {
 
     private val chapterTable =
         listOf(
-            ChapterTableRow(6, 512, 130_000, 10_000, 14_233, 42_699, 23, 53, 53, 43, 53),
-            ChapterTableRow(7, 1_024, 139_000, 28_000, 39_853, 119_559, 26, 56, 56, 46, 56),
-            ChapterTableRow(8, 2_048, 313_000, 36_000, 51_239, 153_717, 29, 59, 59, 49, 59),
-            ChapterTableRow(9, 4_096, 475_000, 58_000, 82_552, 247_656, 32, 62, 62, 52, 62),
-            ChapterTableRow(10, 8_192, 900_000, 71_000, 101_055, 303_165, 35, 65, 65, 55, 65),
-            ChapterTableRow(11, 16_384, 956_000, 38_000, 54_086, 162_258, 38, 68, 68, 58, 68),
-            ChapterTableRow(12, 32_768, 1_850_000, 64_000, 91_092, 273_276, 41, 71, 70, 61, 70),
-            ChapterTableRow(13, 65_536, 1_940_000, 90_000, 128_098, 384_294, 44, 74, 70, 64, 70),
-            ChapterTableRow(14, 131_072, 2_837_000, 133_000, 189_300, 567_900, 47, 77, 70, 67, 70),
-            ChapterTableRow(15, 262_144, 4_265_000, 161_000, 229_153, 687_459, 50, 80, 70, 70, 70),
+            ChapterTableRow(6, 512, 150_000, 10_000, 14_233, 71_165, 23, 53, 53, 43, 53),
+            ChapterTableRow(7, 1_024, 600_000, 28_000, 39_853, 199_265, 26, 56, 56, 46, 56),
+            ChapterTableRow(8, 2_048, 1_400_000, 36_000, 51_239, 409_912, 29, 59, 59, 49, 59),
+            ChapterTableRow(9, 4_096, 2_400_000, 58_000, 82_552, 825_520, 32, 62, 62, 52, 62),
+            ChapterTableRow(10, 8_192, 3_100_000, 71_000, 101_055, 1_616_880, 35, 65, 65, 55, 65),
+            ChapterTableRow(11, 16_384, 4_000_000, 138_000, 196_417, 2_160_587, 38, 68, 68, 58, 68),
+            ChapterTableRow(12, 32_768, 18_000_000, 165_000, 234_846, 4_227_228, 41, 71, 70, 61, 70),
+            ChapterTableRow(13, 65_536, 32_000_000, 198_000, 281_816, 7_890_848, 44, 74, 70, 64, 70),
+            ChapterTableRow(14, 131_072, 48_000_000, 257_000, 365_791, 15_363_222, 47, 77, 70, 67, 70),
+            ChapterTableRow(15, 262_144, 50_000_000, 337_000, 479_656, 23_023_488, 50, 80, 70, 70, 70),
         )
 
     /** Chapters 1 to 5 as the spec Chapter Table seeds them: health, defenses and the early critical resistances. */
     private val firstFiveChapters =
         listOf(
-            ChapterTableRow(1, 1, 6_000, 69, 898, 2_694, 0, 30, 5, 20, 9),
-            ChapterTableRow(2, 4, 12_500, 265, 2_622, 7_866, 5, 35, 15, 25, 17),
+            ChapterTableRow(1, 1, 6_000, 40, 521, 1_563, 0, 30, 5, 20, 9),
+            ChapterTableRow(2, 4, 7_500, 260, 1_068, 3_204, 5, 35, 15, 25, 17),
             ChapterTableRow(3, 16, 13_000, 1_000, 3_803, 11_409, 10, 40, 25, 30, 25),
             ChapterTableRow(4, 64, 34_000, 4_750, 6_761, 20_283, 15, 45, 35, 35, 33),
             ChapterTableRow(5, 256, 80_000, 7_250, 10_319, 30_957, 20, 50, 45, 40, 41),
@@ -336,8 +363,8 @@ class ChapterTest {
     /** The phase monster health of every stage by chapter, written out from the spec Chapter Table. */
     private val tablePhaseHealth: Map<Int, List<Long>> =
         mapOf(
-            1 to listOf(69L, 92L, 122L, 162L, 216L, 287L, 382L, 508L, 676L, 898L),
-            2 to listOf(265L, 342L, 441L, 569L, 734L, 947L, 1221L, 1575L, 2032L, 2622L),
+            1 to listOf(40L, 53L, 71L, 94L, 125L, 166L, 221L, 294L, 392L, 521L),
+            2 to listOf(260L, 304L, 356L, 416L, 487L, 570L, 667L, 780L, 913L, 1068L),
             3 to listOf(1000L, 1160L, 1346L, 1561L, 1811L, 2100L, 2436L, 2826L, 3278L, 3803L),
             4 to listOf(4750L, 4940L, 5138L, 5343L, 5557L, 5779L, 6010L, 6251L, 6501L, 6761L),
             5 to listOf(7250L, 7540L, 7842L, 8155L, 8481L, 8821L, 9174L, 9541L, 9922L, 10319L),
@@ -346,11 +373,11 @@ class ChapterTest {
             8 to listOf(36000L, 37440L, 38938L, 40495L, 42115L, 43800L, 45551L, 47374L, 49268L, 51239L),
             9 to listOf(58000L, 60320L, 62733L, 65242L, 67852L, 70566L, 73389L, 76324L, 79377L, 82552L),
             10 to listOf(71000L, 73840L, 76794L, 79865L, 83060L, 86382L, 89838L, 93431L, 97168L, 101055L),
-            11 to listOf(38000L, 39520L, 41101L, 42745L, 44455L, 46233L, 48082L, 50005L, 52006L, 54086L),
-            12 to listOf(64000L, 66560L, 69222L, 71991L, 74871L, 77866L, 80980L, 84220L, 87588L, 91092L),
-            13 to listOf(90000L, 93600L, 97344L, 101238L, 105287L, 109499L, 113879L, 118434L, 123171L, 128098L),
-            14 to listOf(133000L, 138320L, 143853L, 149607L, 155591L, 161815L, 168287L, 175019L, 182020L, 189300L),
-            15 to listOf(161000L, 167440L, 174138L, 181103L, 188347L, 195881L, 203716L, 211865L, 220340L, 229153L),
+            11 to listOf(138000L, 143520L, 149261L, 155231L, 161440L, 167898L, 174614L, 181599L, 188863L, 196417L),
+            12 to listOf(165000L, 171600L, 178464L, 185603L, 193027L, 200748L, 208778L, 217129L, 225814L, 234846L),
+            13 to listOf(198000L, 205920L, 214157L, 222723L, 231632L, 240897L, 250533L, 260554L, 270977L, 281816L),
+            14 to listOf(257000L, 267280L, 277971L, 289090L, 300654L, 312680L, 325187L, 338194L, 351722L, 365791L),
+            15 to listOf(337000L, 350480L, 364499L, 379079L, 394242L, 410012L, 426413L, 443469L, 461208L, 479656L),
         )
 
     private fun assertChapterTableRow(row: ChapterTableRow) {
@@ -406,7 +433,7 @@ class ChapterTest {
             val label = "chapter $c stage $n"
             val phaseHealth = tablePhaseHealth.getValue(c)[n - 1]
             assertEquals(phaseHealth, stage.monsterHealth, "$label phase monster health")
-            assertEquals(3L * phaseHealth, stage.minibossHealth, "$label miniboss health")
+            assertEquals(minibossFactors[c - 1] * phaseHealth, stage.minibossHealth, "$label miniboss health")
             // miniboss defense min(10 + n + bonus, 80)
             assertEquals(minOf(10 + n + bonus, 80), stage.miniboss.defense, "$label miniboss defense")
             assertEquals(critResistance(n, bonus), stage.miniboss.critResistance, "$label miniboss crit resistance")
@@ -502,8 +529,8 @@ class ChapterTest {
     fun `chapter 11 seeds two adds of 30 with 3 times the phase monster health on every stage`() {
         val chapter = ChapterDefinition.of(11)
 
-        assertEquals(listOf(StageAdd(114_000, 30), StageAdd(114_000, 30)), chapter.stage(1).adds)
-        assertEquals(listOf(StageAdd(162_258, 30), StageAdd(162_258, 30)), chapter.stage(10).adds)
+        assertEquals(listOf(StageAdd(414_000, 30), StageAdd(414_000, 30)), chapter.stage(1).adds)
+        assertEquals(listOf(StageAdd(589_251, 30), StageAdd(589_251, 30)), chapter.stage(10).adds)
         chapter.stages.forEach { stage ->
             assertEquals(List(2) { StageAdd(3 * stage.monsterHealth, 30) }, stage.adds, "stage ${stage.number}")
         }
@@ -519,8 +546,8 @@ class ChapterTest {
     }
 
     @Test
-    fun `chapter 15 stage 1 seeds adds of 483000 health`() {
-        assertEquals(listOf(StageAdd(483_000, 50), StageAdd(483_000, 50)), ChapterDefinition.of(15).stage(1).adds)
+    fun `chapter 15 stage 1 seeds adds of 1011000 health`() {
+        assertEquals(listOf(StageAdd(1_011_000, 50), StageAdd(1_011_000, 50)), ChapterDefinition.of(15).stage(1).adds)
     }
 
     @Test
@@ -542,10 +569,10 @@ class ChapterTest {
     }
 
     @Test
-    fun `miniboss 1-1 asks 207 health in 45 seconds with critical resistance 0`() {
+    fun `miniboss 1-1 asks 120 health in 45 seconds with critical resistance 0`() {
         val miniboss = ChapterDefinition.of(1).stage(1)
 
-        assertEquals(207L, miniboss.minibossHealth)
+        assertEquals(120L, miniboss.minibossHealth)
         assertEquals(45_000L, miniboss.minibossTimeLimitMs)
         assertEquals(0, miniboss.miniboss.critResistance)
         assertEquals(11, miniboss.miniboss.defense)
@@ -641,7 +668,7 @@ class ChapterTest {
             assertEquals(List(10) { null }, ChapterDefinition.of(c).stages.map { it.minibossAffix }, "chapter $c")
         }
         assertEquals(
-            listOf(shield30, shell(365), boss25, armored20, shield30),
+            listOf(shield30, shell(940), boss25, armored20, shield30),
             (11..15).map { ChapterDefinition.of(it).bossAffix },
         )
     }

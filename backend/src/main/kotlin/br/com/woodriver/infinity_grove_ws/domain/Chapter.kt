@@ -127,7 +127,6 @@ data class ChapterDefinition(
         private const val FIRST_CHAPTER_STAGES = 10
         private const val PHASES_PER_STAGE = 8
         private const val HEALTH_GROWTH_PER_CHAPTER = 4
-        private const val MINIBOSS_HEALTH_FACTOR = 3
         private const val MINIBOSS_TIME_LIMIT_MS = 45_000L
         private const val BOSS_TIME_LIMIT_MS = 90_000L
 
@@ -137,11 +136,14 @@ data class ChapterDefinition(
         private const val EARLY_BOSS_CRIT_RESISTANCE_PER_CHAPTER = 10
         private const val EARLY_BOSS_CRIT_RESISTANCE_OFFSET = 5
 
-        /** Phase monster health of chapters 1 to 15, stage 1 first: round(B x g^(n-1)) of the spec Chapter Table, written out. */
+        /** Miniboss health in phase monsters of its stage, chapters 1 to 15 (spec late-game-rebalance, Chapter Table). */
+        private val MINIBOSS_HEALTH_FACTORS: List<Int> = listOf(3, 3, 3, 3, 3, 5, 5, 8, 10, 16, 11, 18, 28, 42, 48)
+
+        /** Phase monster health of chapters 1 to 15, stage 1 first: round(B x g^(n-1)) of the spec late-game-rebalance Chapter Table, written out. */
         private val PHASE_HEALTH: List<List<Long>> =
             listOf(
-                listOf(69L, 92L, 122L, 162L, 216L, 287L, 382L, 508L, 676L, 898L),
-                listOf(265L, 342L, 441L, 569L, 734L, 947L, 1221L, 1575L, 2032L, 2622L),
+                listOf(40L, 53L, 71L, 94L, 125L, 166L, 221L, 294L, 392L, 521L),
+                listOf(260L, 304L, 356L, 416L, 487L, 570L, 667L, 780L, 913L, 1068L),
                 listOf(1000L, 1160L, 1346L, 1561L, 1811L, 2100L, 2436L, 2826L, 3278L, 3803L),
                 listOf(4750L, 4940L, 5138L, 5343L, 5557L, 5779L, 6010L, 6251L, 6501L, 6761L),
                 listOf(7250L, 7540L, 7842L, 8155L, 8481L, 8821L, 9174L, 9541L, 9922L, 10319L),
@@ -150,31 +152,31 @@ data class ChapterDefinition(
                 listOf(36000L, 37440L, 38938L, 40495L, 42115L, 43800L, 45551L, 47374L, 49268L, 51239L),
                 listOf(58000L, 60320L, 62733L, 65242L, 67852L, 70566L, 73389L, 76324L, 79377L, 82552L),
                 listOf(71000L, 73840L, 76794L, 79865L, 83060L, 86382L, 89838L, 93431L, 97168L, 101055L),
-                listOf(38000L, 39520L, 41101L, 42745L, 44455L, 46233L, 48082L, 50005L, 52006L, 54086L),
-                listOf(64000L, 66560L, 69222L, 71991L, 74871L, 77866L, 80980L, 84220L, 87588L, 91092L),
-                listOf(90000L, 93600L, 97344L, 101238L, 105287L, 109499L, 113879L, 118434L, 123171L, 128098L),
-                listOf(133000L, 138320L, 143853L, 149607L, 155591L, 161815L, 168287L, 175019L, 182020L, 189300L),
-                listOf(161000L, 167440L, 174138L, 181103L, 188347L, 195881L, 203716L, 211865L, 220340L, 229153L),
+                listOf(138000L, 143520L, 149261L, 155231L, 161440L, 167898L, 174614L, 181599L, 188863L, 196417L),
+                listOf(165000L, 171600L, 178464L, 185603L, 193027L, 200748L, 208778L, 217129L, 225814L, 234846L),
+                listOf(198000L, 205920L, 214157L, 222723L, 231632L, 240897L, 250533L, 260554L, 270977L, 281816L),
+                listOf(257000L, 267280L, 277971L, 289090L, 300654L, 312680L, 325187L, 338194L, 351722L, 365791L),
+                listOf(337000L, 350480L, 364499L, 379079L, 394242L, 410012L, 426413L, 443469L, 461208L, 479656L),
             )
 
-        /** Chapter boss health of chapters 1 to 15 (spec Chapter Table). */
+        /** Chapter boss health of chapters 1 to 15 (spec late-game-rebalance, Chapter Table). */
         private val BOSS_HEALTH_TABLE: List<Long> =
             listOf(
                 6000L,
-                12_500L,
+                7_500L,
                 13_000L,
                 34_000L,
                 80_000L,
-                130_000L,
-                139_000L,
-                313_000L,
-                475_000L,
-                900_000L,
-                956_000L,
-                1_850_000L,
-                1_940_000L,
-                2_837_000L,
-                4_265_000L,
+                150_000L,
+                600_000L,
+                1_400_000L,
+                2_400_000L,
+                3_100_000L,
+                4_000_000L,
+                18_000_000L,
+                32_000_000L,
+                48_000_000L,
+                50_000_000L,
             )
 
         private const val MINIBOSS_BASE_DEFENSE = 10
@@ -323,14 +325,14 @@ data class ChapterDefinition(
                 defenseBonus(LAST_QUADRUPLED_CHAPTER) + DEFENSE_PER_CHAPTER_FROM_6 * (number - LAST_QUADRUPLED_CHAPTER)
             }
 
-        /** Chapter 1 as seeded (the spec Chapter Table: 69 health a phase monster, 6000 for the boss), tunable in the database afterwards. */
+        /** Chapter 1 as seeded (the spec Chapter Table: 40 health a phase monster, 6000 for the boss), tunable in the database afterwards. */
         fun first() = of(1)
 
         /**
-         * Chapter [number] as seeded: the health of the spec Chapter Table ([PHASE_HEALTH] for the phase monsters, 3 times that for the
-         * minibosses, [BOSS_HEALTH_TABLE] for the boss), 8 phases a stage, the defenses growing each chapter, the critical resistances of
-         * the spec for chapters 1 to 5 and the release formula after them, and the stage elements shifted by one per chapter. Which
-         * enemies belong to which chapter is still open (AD-006).
+         * Chapter [number] as seeded: the health of the spec Chapter Table ([PHASE_HEALTH] for the phase monsters,
+         * [MINIBOSS_HEALTH_FACTORS] times that for the minibosses, [BOSS_HEALTH_TABLE] for the boss), 8 phases a stage, the defenses
+         * growing each chapter, the critical resistances of the spec for chapters 1 to 5 and the release formula after them, and the
+         * stage elements shifted by one per chapter. Which enemies belong to which chapter is still open (AD-006).
          */
         fun of(number: Int): ChapterDefinition {
             require(number in 1..ChapterOrder.MAX_CHAPTER) { "Chapter $number must be between 1 and ${ChapterOrder.MAX_CHAPTER}" }
@@ -359,7 +361,7 @@ data class ChapterDefinition(
                             number = n,
                             phasesPerStage = PHASES_PER_STAGE,
                             monsterHealth = monsterHealth,
-                            minibossHealth = monsterHealth * MINIBOSS_HEALTH_FACTOR,
+                            minibossHealth = monsterHealth * MINIBOSS_HEALTH_FACTORS[number - 1],
                             minibossTimeLimitMs = MINIBOSS_TIME_LIMIT_MS,
                             monster = EnemyStats(element, 0, 0),
                             miniboss = EnemyStats(element, defense, critResistance),

@@ -89,7 +89,7 @@ T13
 
 ### Phase 1: Backend
 
-#### T1: Seed the new chapter table [ ]
+#### T1: Seed the new chapter table [x]
 
 **Owner**: kotlin-backend-dev
 **Goal**: `ChapterDefinition.of` seeds the health of the spec Chapter Table (LGR-04 AC 1 to 3).
@@ -145,12 +145,13 @@ Re-pin:
 | `chapter 15 stage 1 seeds adds of 483000 health` | name `... of 1011000 health`; `483_000` -> `1_011_000` |
 | `miniboss 1-1 asks 207 health in 45 seconds with critical resistance 0` | name `... asks 120 health ...`; `207L` -> `120L` |
 | `chapters 11 to 15 seed an affix on the boss only` | `shell(365)` -> `shell(940)` |
+| `every stage of chapters 6 to 15 follows the table` (helper `assertStageFormulas`) | miniboss health `3L * phaseHealth` -> the factor of the chapter times `phaseHealth` |
 
 **Gate**: `cd backend && ./gradlew ktlintCheck test --tests "*ChapterTest"`
 **Done when**:
 
-- [ ] The 2 new cases and every re-pinned case pass.
-- [ ] `node .specs/features/late-game-rebalance/sim/balance.mjs check` prints `= tabela nova: true`.
+- [x] The 2 new cases and every re-pinned case pass.
+- [x] `node .specs/features/late-game-rebalance/sim/balance.mjs check` prints `= tabela nova: true`.
 
 **Commit**: `feat(backend): seed the late game rebalance chapter table`
 
