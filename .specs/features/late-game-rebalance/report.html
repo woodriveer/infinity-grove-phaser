@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebalanceamento do fim de jogo</title>
+<style>
+:root { --bg:#faf7f2; --surface:#fff; --text:#2b2622; --muted:#6f655c; --line:#e4dcd1; --ok:#2f7a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1a17; --surface:#27231f; --text:#efe8df; --muted:#a99d90; --line:#3a342e; --ok:#6cc28c; } }
+* { box-sizing: border-box; }
+body { margin:0; padding:32px 16px 64px; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:920px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 12px; }
+.sub { color:var(--muted); margin:8px 0 0; }
+.verdict { display:inline-block; padding:4px 12px; border-radius:999px; background:var(--ok); color:var(--bg); font-weight:700; }
+table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:13px; color:var(--muted); font-weight:600; }
+td.n { font-variant-numeric:tabular-nums; }
+code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Rebalanceamento do meio e do fim da campanha (late-game-rebalance)</h1>
+<p class="sub">Versão v0.20.0 · 23/12/2026 · <span class="verdict">CONCLUÍDO</span></p>
+
+<h2>Veredito</h2>
+<p>Tarefas T1 a T12 marcadas e T13 (esta publicação) executada; a verificação de autoria do <code>test-engineer</code> não tem lacunas; a revisão do <code>ui-artist</code> está APROVADO. Vida dos capítulos 1, 2 e 6 a 15 conforme a tabela aprovada, desvantagem de elemento a x0,3, escudo com uma carga por clique, avisos de fraqueza e resistência, fim do "Farmar chefe" e botão "Voltar à campanha".</p>
+<table>
+<tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Faixa de commits</td><td><code>98a486af..3d712fa2</code> (17 commits)</td></tr>
+<tr><td>Execução do CI citada</td><td>run <b>51427845155</b>, commit <code>3d712fa2</code> em <code>main</code>: todos os jobs com sucesso, <code>mutants</code> ignorado. O commit de release acrescenta só este relatório, o changelog, o estado e a versão.</td></tr>
+<tr><td>Deploy do backend</td><td>slot <code>green</code>, commit <code>3d712fa2</code>, 23/12/2026 por volta de 20:15, após a suíte de regressão; Flyway V22 aplicada com sucesso</td></tr>
+</table>
+<h2>Verificação de autoria dos testes (test-engineer)</h2>
+<p>Todos os critérios LGR-01 a LGR-07 têm linha na tabela de T12, sem lacunas. Dois limites registrados: LGR-02 AC5 é regra de layout sem teste unitário, e LGR-04 AC 2 e 3 e LGR-05 não têm teste de navegador (a suíte simula o backend; são cobertos por testes de backend). <code>sim/balance.mjs check</code> imprimiu <code>= tabela nova: true</code>; o <code>git grep</code> do "Farmar chefe" só encontra asserções de ausência. Mutantes: desligados pelo dono.</p>
+
+<h2>Código de produção (<code>git diff --numstat 98a486af..3d712fa2</code>)</h2>
+<table>
+<tr><th>Área</th><th>Arquivos</th><th>Adicionadas</th><th>Removidas</th></tr>
+<tr><td>Backend (<code>backend/src/main</code>)</td><td class="n">2</td><td class="n">82</td><td class="n">27</td></tr>
+<tr><td>Jogo (<code>game/src</code> sem testes + <code>game/public/*.css</code>)</td><td class="n">9</td><td class="n">149</td><td class="n">110</td></tr>
+</table>
+<h2>Código de teste</h2>
+<table>
+<tr><th>Suíte</th><th>Arquivos</th><th>Adicionadas</th><th>Removidas</th><th>Blocos de teste no diff</th><th>Total após a execução</th></tr>
+<tr><td>Backend</td><td class="n">11</td><td class="n">345</td><td class="n">79</td><td class="n">+11 / -0</td><td class="n">1508 (todos passaram)</td></tr>
+<tr><td>Unitário do jogo</td><td class="n">10</td><td class="n">324</td><td class="n">128</td><td class="n">+38 / -19</td><td class="n">2912 (todos passaram)</td></tr>
+<tr><td>E2E</td><td class="n">10</td><td class="n">523</td><td class="n">127</td><td class="n">+32 / -11</td><td class="n">979 (todos passaram)</td></tr>
+<tr><td>Scripts de deploy</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">306 (todos passaram)</td></tr>
+</table>
+<p class="sub">Blocos contados por linhas <code>it(</code>, <code>test(</code> e <code>@Test</code> acrescentadas e removidas no diff; testes gerados em laço contam uma vez.</p>
+<h2>Cobertura de testes unitários (run 51427845155)</h2>
+<table>
+<tr><th>Escopo</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td>Backend (JaCoCo), projeto inteiro</td><td class="n">98,61% (3751/3804)</td><td class="n">93,91% (1280/1363)</td></tr>
+<tr><td><code>domain/Chapter.kt</code></td><td class="n">100% (199/199)</td><td class="n">96,48% (137/142)</td></tr>
+<tr><td><code>V22__late_game_rebalance.sql</code></td><td class="n">não medido (SQL)</td><td class="n">não medido (SQL)</td></tr>
+<tr><td>Jogo (Vitest v8), projeto inteiro</td><td class="n">98,75% (4907/4969)</td><td class="n">94,87% (2609/2750)</td></tr>
+<tr><td><code>adapters/phaser/ClickerGame.js</code></td><td class="n">98,06% (812/828)</td><td class="n">91,19% (383/420)</td></tr>
+<tr><td><code>adapters/phaser/HeroUi.js</code></td><td class="n">98,53% (537/545)</td><td class="n">88,54% (232/262)</td></tr>
+<tr><td><code>views/elementWheel.js</code></td><td class="n">100% (38/38)</td><td class="n">100% (1/1)</td></tr>
+<tr><td><code>views/farmView.js</code></td><td class="n">100% (78/78)</td><td class="n">95,65% (44/46)</td></tr>
+<tr><td><code>domain/combat/elements.js</code></td><td class="n">100% (36/36)</td><td class="n">100% (18/18)</td></tr>
+<tr><td><code>domain/combat/monster.js</code></td><td class="n">100% (24/24)</td><td class="n">100% (12/12)</td></tr>
+<tr><td><code>domain/combat/monsterAffix.js</code></td><td class="n">100% (54/54)</td><td class="n">100% (46/46)</td></tr>
+<tr><td><code>domain/skills/skillCombat.js</code></td><td class="n">98,64% (146/148)</td><td class="n">97,32% (109/112)</td></tr>
+<tr><td><code>game/public/style.css</code></td><td class="n">não medido (CSS)</td><td class="n">não medido (CSS)</td></tr>
+</table>
+<h2>Cobertura do e2e (run 51427845155)</h2>
+<p>Linhas do jogo exercidas pelo Playwright (istanbul; limite inferior): projeto inteiro <b>93,77%</b> de linhas (4666/4976) e <b>77,77%</b> de ramos (1743/2241).</p>
+<table>
+<tr><th>Arquivo da feature</th><th>Linhas</th><th>Ramos</th></tr>
+<tr><td><code>ClickerGame.js</code></td><td class="n">93,96% (779/829)</td><td class="n">83,38% (271/325)</td></tr>
+<tr><td><code>HeroUi.js</code></td><td class="n">95,77% (522/545)</td><td class="n">83,5% (162/194)</td></tr>
+<tr><td><code>elementWheel.js</code></td><td class="n">100% (38/38)</td><td class="n">100% (1/1)</td></tr>
+<tr><td><code>farmView.js</code></td><td class="n">97,46% (77/79)</td><td class="n">72,97% (27/37)</td></tr>
+<tr><td><code>elements.js</code></td><td class="n">97,22% (35/36)</td><td class="n">92,3% (12/13)</td></tr>
+<tr><td><code>monster.js</code></td><td class="n">87,5% (21/24)</td><td class="n">40% (4/10)</td></tr>
+<tr><td><code>monsterAffix.js</code></td><td class="n">98,14% (53/54)</td><td class="n">96,87% (31/32)</td></tr>
+<tr><td><code>skillCombat.js</code></td><td class="n">94,59% (140/148)</td><td class="n">73,95% (71/96)</td></tr>
+</table>
+<h2>Cenários e2e da feature (<code>game/e2e/lateGameRebalance.spec.js</code>, 29 de 29 passaram)</h2>
+<table>
+<tr><th>Cenário</th><th>Resultado</th></tr>
+<tr><td>The wrong element hurts (LGR-01) › a Fire leader deals 0.3 to a Water miniboss</td><td>passou</td></tr>
+<tr><td>The wrong element hurts (LGR-01) › a Water leader&#x27;s ally deals 0.6 to a Nature miniboss</td><td>passou</td></tr>
+<tr><td>The wrong element hurts (LGR-01) › a Fire leader&#x27;s skill deals 0.3 of its damage to a Water miniboss</td><td>passou</td></tr>
+<tr><td>The wrong element hurts (LGR-01) › a Water leader&#x27;s damage over time deals 0.3 of each tick to a Nature miniboss</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › the FIRE enemy shows what it is weak to and what it resists</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › the WATER enemy shows what it is weak to and what it resists</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › the NATURE enemy shows what it is weak to and what it resists</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › the element dots have the colours of the elements they name</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › both chips leave with the monster</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › both chips are hidden when the boss runs out of time</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › both chips are hidden when the player is back on a completed campaign</td><td>passou</td></tr>
+<tr><td>The enemy says what it is weak to and what it resists (LGR-02) › the element wheel tells both multipliers</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › one click with four allies takes one charge</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › Lyra&#x27;s double click takes one charge</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › the click that breaks the shield lets the rest of the click land</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › a skill on a shield deals 0 and takes no charge</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › damage over time on a shield deals 0 and takes no charge</td><td>passou</td></tr>
+<tr><td>The hit shield counts clicks (LGR-03) › an auto click takes one charge</td><td>passou</td></tr>
+<tr><td>One way to farm: the battle bar (LGR-06) › the battle bar has no farm switch at stage 1 phase 1</td><td>passou</td></tr>
+<tr><td>One way to farm: the battle bar (LGR-06) › the battle bar has no farm switch at a miniboss</td><td>passou</td></tr>
+<tr><td>One way to farm: the battle bar (LGR-06) › the battle bar has no farm switch with the campaign completed</td><td>passou</td></tr>
+<tr><td>One way to farm: the battle bar (LGR-06) › beating a miniboss moves the campaign on</td><td>passou</td></tr>
+<tr><td>One way to farm: the battle bar (LGR-06) › the auto click button is centred on x 887 and its window ends at x 903</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › the Mapa brings the player back to the campaign</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › leaving between a farm win and the next boss cancels the respawn</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › leaving while a timed out farm boss waits to come back reports nothing and lands on the campaign</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › the Mapa has no Voltar à campanha while no farm runs</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › Voltar à campanha keeps clear of the História chips and the title</td><td>passou</td></tr>
+<tr><td>One way to farm: back to the campaign (LGR-07) › Voltar à campanha looks like a primary button and answers the pointer</td><td>passou</td></tr>
+</table>
+<h2>Verificação em produção</h2>
+<table>
+<tr><th>Verificação</th><th>Resultado</th></tr>
+<tr><td>Flyway V22</td><td>sucesso</td></tr>
+<tr><td>Dados dos capítulos (somente leitura)</td><td>chefes dos capítulos 1, 7, 12 e 15: 6.000, 600.000, 18.000.000 e 50.000.000; Carapaça 940; 120 fases, 100 lacaios, 11 chefes e 1 afixo alterados; nenhuma linha ajustada à mão foi pulada</td></tr>
+<tr><td>Capítulo 1 pela API, no jogo</td><td>minichefe da fase 1 revisto com 120 de vida (3 x 40)</td></tr>
+<tr><td><code>GET /progress</code> com <code>monsterHealth</code> 40</td><td>não verificado: a conta de teste com sessão aberta está no capítulo 9 e nenhuma conta nova foi criada</td></tr>
+<tr><td>Dados dos jogadores</td><td>mesmas contagens nas 11 tabelas conferidas; talentos, cartas, cópias, equipamentos, time, tempos, auto clique, cristais e usuários idênticos. Diferença de linhas contra o backup: uma carteira com mais cobre, por jogo em andamento. A tabela de progresso tem as mesmas linhas do backup, embora uma soma tirada logo depois dele tenha saído diferente (jogo em andamento)</td></tr>
+<tr><td>Jogo no navegador</td><td>avisos de fraqueza e resistência visíveis, regra x0,3 na roda, sem "Farmar chefe", "Voltar à campanha" devolve à campanha; sem erros no console, chamadas <code>/api</code> observadas com 200</td></tr>
+<tr><td>Backend</td><td>sem linhas ERROR no log do slot green</td></tr>
+</table>
+<p class="sub">A verificação usou a conta de teste já conectada no navegador, que ganhou moedas e ao menos um equipamento ao lutar. Nenhuma conta foi criada. Um backup do banco foi feito antes da migração e fica fora do repositório.</p>
+
+<h2>Falhas não causadas pela feature</h2>
+<p>Nenhuma no run 51427845155. Registro de T12: o cenário de <code>hitEffects.spec.js</code> "an add recoils from 480 and the main art stays at 670" falhou uma vez localmente com 3 workers e passou duas vezes sozinho; passou no CI.</p>
+</main>
+</body>
+</html>

@@ -3,6 +3,28 @@
 Todas as mudanças notáveis do Infinity Grove ficam neste arquivo.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.20.0] - 2026-12-23
+
+Rebalanceamento do meio e do fim da campanha (`late-game-rebalance`): o elemento do líder passa a pesar, o escudo conta cliques e os chefes pedem um time forte.
+
+### Adicionado
+
+- Acima da linha do inimigo, dois avisos dizem contra qual elemento ele é fraco (por exemplo, "Fraco contra Água x2") e a qual resiste (por exemplo, "Resiste a Natureza x0,3").
+- Botão "Voltar à campanha" no Mapa, enquanto você enfrenta de novo um chefe já vencido: ele encerra a luta e devolve você ao ponto da campanha em que estava, sem contar como derrota.
+
+### Alterado
+
+- Um golpe com o elemento em desvantagem agora causa 30% do dano (antes, 50%), também para os aliados e as habilidades.
+- O Escudo de golpes perde uma carga por clique, e não uma por golpe da equipe. Enquanto o escudo está de pé, aliados e habilidades não causam dano nem gastam cargas.
+- Os chefes e minichefes dos capítulos 6 a 15 têm muito mais vida, e os monstros das fases dos capítulos 11 a 15 também. Nesses capítulos, vale voltar a chefes vencidos para se fortalecer.
+- Os capítulos 1 e 2 ficaram mais rápidos: os monstros têm menos vida e o chefe do capítulo 2 caiu de 12.500 para 7.500.
+- Quem quiser redistribuir os talentos para as lutas mais duras pode usar "Reiniciar pontos", que é gratuito.
+- Os tempos de chefe já registrados no ranking continuam valendo.
+
+### Removido
+
+- A opção "Farmar chefe" da barra de batalha. Para enfrentar de novo um chefe, use o Mapa.
+
 ## [0.19.0] - 2026-12-18
 
 Efeitos de golpe (`hit-effects`): cada clique no monstro agora parece um golpe.
