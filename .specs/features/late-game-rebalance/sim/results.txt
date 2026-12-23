@@ -1,0 +1,318 @@
+
+== check ==
+Chapter.kt = tabela de hoje: true; = tabela nova: false
+capítulo | vida do monstro de fase 1 ... 10 | fator do miniboss | chefe (hoje)
+1 | 40 53 71 94 125 166 221 294 392 521 | 3 | 6000 (6000)
+2 | 260 304 356 416 487 570 667 780 913 1068 | 3 | 7500 (12500)
+3 | 1000 1160 1346 1561 1811 2100 2436 2826 3278 3803 | 3 | 13000 (13000)
+4 | 4750 4940 5138 5343 5557 5779 6010 6251 6501 6761 | 3 | 34000 (34000)
+5 | 7250 7540 7842 8155 8481 8821 9174 9541 9922 10319 | 3 | 80000 (80000)
+6 | 10000 10400 10816 11249 11699 12167 12653 13159 13686 14233 | 5 | 150000 (130000)
+7 | 28000 29120 30285 31496 32756 34066 35429 36846 38320 39853 | 5 | 600000 (139000)
+8 | 36000 37440 38938 40495 42115 43800 45551 47374 49268 51239 | 8 | 1400000 (313000)
+9 | 58000 60320 62733 65242 67852 70566 73389 76324 79377 82552 | 10 | 2400000 (475000)
+10 | 71000 73840 76794 79865 83060 86382 89838 93431 97168 101055 | 16 | 3100000 (900000)
+11 | 138000 143520 149261 155231 161440 167898 174614 181599 188863 196417 | 11 | 4000000 (956000)
+12 | 165000 171600 178464 185603 193027 200748 208778 217129 225814 234846 | 18 | 18000000 (1850000)
+13 | 198000 205920 214157 222723 231632 240897 250533 260554 270977 281816 | 28 | 32000000 (1940000)
+14 | 257000 267280 277971 289090 300654 312680 325187 338194 351722 365791 | 42 | 48000000 (2837000)
+15 | 337000 350480 364499 379079 394242 410012 426413 443469 461208 479656 | 48 | 50000000 (4265000)
+Carapaça que muda: chefe 12: 365 -> 940
+
+== validate ==
+Poder de clique do jogador de referência: modelo 498.885, gravado 498.885; pontos de talento 245
+Chefe do capítulo 11, regras de hoje; relato: 190 cliques; tempo gravado 32.2 s com 1.5 s de entrada
+  6 cliques/s: 165 cliques (-12.9 %), p10 a p90 143 a 188, 27.6 s; dano do clique 100.8 %, da equipe 0.3 %, das habilidades 0.0 %
+  6 cliques/s com habilidades: 140 cliques (-26.2 %), p10 a p90 120 a 162, 23.4 s; dano do clique 97.5 %, da equipe 0.3 %, das habilidades 3.7 %
+  só auto clique 500 ms: 213 cliques (12.3 %), p10 a p90 184 a 245, 106.7 s; dano do clique 100.9 %, da equipe 0.3 %, das habilidades 0.0 %
+Chefe do capítulo 10 (gravado 90.4 s): ativo 172 cl 29 s, só auto clique 172 cl 86 s
+
+== parts ==
+O que sustenta o dano do jogador de referência no chefe 11 (regras de hoje, clique esperado com o combo no limite)
+  completo: 7938 por clique (1.00x); 171 cl 29 s
+  aliados sem estrelas e sem peças (passivas ficam): 7938 por clique (1.00x); 172 cl 29 s
+  sem aliados (nem passivas): 2088 por clique (0.26x); 884 cl 147 s X
+  peças sem refino: 1767 por clique (0.22x); 660 cl 110 s X
+  só a arma, sem refino: 1013 por clique (0.13x); 1109 cl 185 s X
+  sem peças: 730 por clique (0.09x); 1507 cl 251 s X
+  sem os talentos de combo: 1985 por clique (0.25x); 565 cl 94 s X
+  kit do ajuste antigo (4 estrelas, arma 7, sem equipe; early-game-rebalance): 4988 por clique
+Escudo de golpes no chefe 11 (vida de hoje), jogador de referência, 6 cliques/s
+  hoje: todo golpe gasta: 165 cl 27 s, 27 cliques no escudo
+  só o clique gasta, o resto dá 0: 249 cl 41 s, 123 cliques no escudo
+  só o clique gasta, o resto passa: 248 cl 41 s, 122 cliques no escudo
+
+== early ==
+Capítulos 1 a 5, conta nova: 0 estrelas, sem peças, sem equipe, 6 cliques/s. Pior tempo / limite dos 10 minibosses e do chefe; X = parede
+  hoje (0,5)            kael  sozinho   chefe 80%     2-6 89%       chefe 116% X  4-9 141% X    5-3 136% X    
+  hoje (0,5)            kael  ou lyra   -             chefe 80%     3-9 61%       4-8 55%       chefe 61%     
+  hoje (0,5)            orina sozinho   1-8 89%       2-9 88%       3-6 99%       chefe 134% X  5-9 164% X    
+  hoje (0,5)            orina ou kael   -             2-9 88%       3-10 57%      4-6 77%       chefe 135% X  
+  hoje (0,5)            lyra  sozinho   1-1 89%       chefe 81%     3-9 61%       4-3 58%       chefe 61%     
+  hoje (0,5)            lyra  ou orina  -             2-9 44%       3-9 33%       4-6 38%       chefe 61%     
+  vida de hoje com 0,3  kael  sozinho   1-7 126% X    2-6 143% X    chefe 365% X  4-9 284% X    5-3 218% X    
+  vida de hoje com 0,3  kael  ou lyra   -             chefe 80%     3-9 64%       4-8 61%       5-7 66%       
+  vida de hoje com 0,3  orina sozinho   1-8 149% X    2-7 134% X    3-6 161% X    chefe 269% X  5-9 262% X    
+  vida de hoje com 0,3  orina ou kael   -             2-9 88%       3-10 57%      4-6 77%       chefe 135% X  
+  vida de hoje com 0,3  lyra  sozinho   1-1 152% X    chefe 137% X  3-9 126% X    4-3 104% X    5-7 81%       
+  vida de hoje com 0,3  lyra  ou orina  -             2-9 46%       3-9 33%       4-6 38%       chefe 61%     
+  novo (0,3)            kael  sozinho   chefe 80%     2-6 89%       chefe 365% X  4-9 284% X    5-3 218% X    
+  novo (0,3)            kael  ou lyra   -             chefe 48%     3-9 64%       4-8 61%       5-7 66%       
+  novo (0,3)            orina sozinho   1-8 87%       2-7 74%       3-6 161% X    chefe 269% X  5-9 262% X    
+  novo (0,3)            orina ou kael   -             2-9 42%       3-10 57%      4-6 77%       chefe 135% X  
+  novo (0,3)            lyra  sozinho   1-1 86%       chefe 85%     3-9 126% X    4-3 104% X    5-7 81%       
+  novo (0,3)            lyra  ou orina  -             chefe 24%     3-9 33%       4-6 38%       chefe 61%     
+  chefe 5 com o kit que a campanha deixa: 296 cl 49 s
+
+== profiles ==
+
+referência, kit atual (Kael) | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+  10 hoje | 17 cl 2.8 s | 35 cl 6 s | 10-8 61 cl 10 s | nenhum | 178 cl 30 s
+  10 novo | 19 cl 3.2 s | 111 cl 18 s | 10-3 430 cl 72 s X | 10-3 10-8 | 541 cl 90 s X
+  11 hoje | 10 cl 1.7 s | 34 cl 6 s | 11-7 57 cl 10 s | nenhum | 171 cl 29 s
+  11 novo | 30 cl 5.0 s | 179 cl 30 s | 11-7 592 cl 99 s X | 11-2 11-7 11-10 | 970 cl 162 s X
+  12 hoje | 15 cl 2.6 s | 49 cl 8 s | 12-6 82 cl 14 s | nenhum | 284 cl 47 s
+  12 novo | 35 cl 5.8 s | 312 cl 52 s X | 12-6 1074 cl 179 s X | 12-1 12-3 12-4 12-5 12-6 12-8 12-9 12-10 | >2399 cl 400 s X
+  13 hoje | 20 cl 3.4 s | 61 cl 10 s | 13-10 147 cl 25 s | nenhum | 721 cl 120 s X
+  13 novo | 40 cl 6.7 s | 556 cl 93 s X | 13-10 >2399 cl 400 s X | 13-2 13-3 13-4 13-5 13-6 13-7 13-8 13-9 13-10 | >2399 cl 400 s X
+  14 hoje | 26 cl 4.4 s | 79 cl 13 s | 14-9 205 cl 34 s | nenhum | 406 cl 68 s
+  14 novo | 46 cl 7.7 s | 1047 cl 174 s X | 14-9 >2399 cl 400 s X | 14-1 14-2 14-3 14-4 14-5 14-6 14-7 14-8 14-9 14-10 | >2399 cl 400 s X
+  15 hoje | 30 cl 5.1 s | 128 cl 21 s | 15-8 238 cl 40 s | nenhum | 898 cl 150 s X
+  15 novo | 56 cl 9.4 s | >2399 cl 400 s X | 15-10 >2399 cl 400 s X | 15-1 15-2 15-3 15-4 15-5 15-6 15-7 15-8 15-9 15-10 | >2399 cl 400 s X
+
+referência, melhor líder por luta | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+  10 hoje | 12 cl 1.9 s | 22 cl 4 s | 10-10 31 cl 5 s | nenhum | 94 cl 16 s
+  10 novo | 12 cl 1.9 s | 65 cl 11 s | 10-10 92 cl 15 s | nenhum | 263 cl 44 s
+  11 hoje | 7 cl 1.2 s | 24 cl 4 s | 11-10 34 cl 6 s | nenhum | 83 cl 14 s
+  11 novo | 19 cl 3.2 s | 111 cl 19 s | 11-10 147 cl 25 s | nenhum | 427 cl 71 s
+  12 hoje | 10 cl 1.7 s | 39 cl 7 s | 12-10 46 cl 8 s | nenhum | 168 cl 28 s
+  12 novo | 22 cl 3.7 s | 183 cl 30 s | 12-10 295 cl 49 s | nenhum | 1412 cl 235 s X
+  13 hoje | 14 cl 2.3 s | 46 cl 8 s | 13-8 57 cl 9 s | nenhum | 77 cl 13 s
+  13 novo | 25 cl 4.2 s | 313 cl 52 s | 13-9 517 cl 86 s X | 13-3 13-6 13-7 13-8 13-9 | 1340 cl 223 s X
+  14 hoje | 18 cl 3.1 s | 61 cl 10 s | 14-10 73 cl 12 s | nenhum | 315 cl 53 s
+  14 novo | 30 cl 5.0 s | 596 cl 99 s X | 14-8 967 cl 161 s X | 14-1 14-2 14-3 14-5 14-6 14-7 14-8 14-9 14-10 | >2399 cl 400 s X
+  15 hoje | 22 cl 3.6 s | 71 cl 12 s | 15-10 92 cl 15 s | nenhum | 362 cl 60 s
+  15 novo | 36 cl 6.0 s | 890 cl 148 s X | 15-7 1415 cl 236 s X | 15-1 15-2 15-3 15-4 15-5 15-6 15-7 15-8 15-9 15-10 | >2399 cl 400 s X
+
+referência, talentos refeitos, melhor líder | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+  10 hoje | 11 cl 1.8 s | 14 cl 2 s | 10-10 26 cl 4 s | nenhum | 96 cl 16 s
+  10 novo | 11 cl 1.8 s | 60 cl 10 s | 10-10 104 cl 17 s | nenhum | 228 cl 38 s
+  11 hoje | 5 cl 0.8 s | 15 cl 3 s | 11-10 31 cl 5 s | nenhum | 81 cl 13 s
+  11 novo | 15 cl 2.5 s | 77 cl 13 s | 11-10 150 cl 25 s | nenhum | 306 cl 51 s
+  12 hoje | 7 cl 1.2 s | 19 cl 3 s | 12-9 37 cl 6 s | nenhum | 58 cl 10 s
+  12 novo | 16 cl 2.6 s | 98 cl 16 s | 12-9 175 cl 29 s | nenhum | 294 cl 49 s
+  13 hoje | 9 cl 1.5 s | 24 cl 4 s | 13-8 44 cl 7 s | nenhum | 45 cl 7 s
+  13 novo | 18 cl 3.1 s | 135 cl 23 s | 13-8 219 cl 37 s | nenhum | 370 cl 62 s
+  14 hoje | 13 cl 2.1 s | 31 cl 5 s | 14-7 53 cl 9 s | nenhum | 63 cl 11 s
+  14 novo | 23 cl 3.8 s | 195 cl 33 s | 14-7 304 cl 51 s X | 14-7 | 460 cl 77 s
+  15 hoje | 15 cl 2.5 s | 32 cl 5 s | 15-10 61 cl 10 s | nenhum | 132 cl 22 s
+  15 novo | 29 cl 4.9 s | 225 cl 38 s | 15-10 360 cl 60 s X | 15-5 15-6 15-10 | 1084 cl 181 s X
+
+quem farma (linha de farm) | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+   6 hoje | 10 cl 1.8 s | 31 cl 5 s | 6-10 64 cl 11 s | nenhum | 266 cl 44 s
+   6 novo | 10 cl 1.8 s | 48 cl 8 s | 6-10 95 cl 16 s | nenhum | 301 cl 50 s
+   7 hoje | 17 cl 2.8 s | 38 cl 6 s | 7-9 97 cl 16 s | nenhum | 74 cl 12 s
+   7 novo | 17 cl 2.8 s | 58 cl 10 s | 7-9 140 cl 23 s | nenhum | 293 cl 49 s
+   8 hoje | 15 cl 2.5 s | 43 cl 7 s | 8-8 63 cl 11 s | nenhum | 83 cl 14 s
+   8 novo | 15 cl 2.5 s | 93 cl 16 s | 8-8 133 cl 22 s | nenhum | 236 cl 39 s
+   9 hoje | 16 cl 2.7 s | 32 cl 5 s | 9-6 54 cl 9 s | nenhum | 65 cl 11 s
+   9 novo | 16 cl 2.7 s | 85 cl 14 s | 9-6 179 cl 30 s | nenhum | 221 cl 37 s
+  10 hoje | 16 cl 2.7 s | 25 cl 4 s | 10-10 45 cl 8 s | nenhum | 157 cl 26 s
+  10 novo | 16 cl 2.7 s | 109 cl 18 s | 10-10 162 cl 27 s | nenhum | 355 cl 59 s
+  11 hoje | 6 cl 1.0 s | 20 cl 3 s | 11-10 41 cl 7 s | nenhum | 109 cl 18 s
+  11 novo | 20 cl 3.3 s | 105 cl 18 s | 11-10 190 cl 32 s | nenhum | 383 cl 64 s
+  12 hoje | 8 cl 1.4 s | 23 cl 4 s | 12-9 43 cl 7 s | nenhum | 62 cl 10 s
+  12 novo | 19 cl 3.2 s | 113 cl 19 s | 12-9 196 cl 33 s | nenhum | 310 cl 52 s
+  13 hoje | 10 cl 1.6 s | 22 cl 4 s | 13-8 39 cl 7 s | nenhum | 42 cl 7 s
+  13 novo | 19 cl 3.2 s | 126 cl 21 s | 13-8 197 cl 33 s | nenhum | 343 cl 57 s
+  14 hoje | 11 cl 1.8 s | 19 cl 3 s | 14-7 33 cl 6 s | nenhum | 31 cl 5 s
+  14 novo | 19 cl 3.2 s | 127 cl 21 s | 14-7 193 cl 32 s | nenhum | 257 cl 43 s
+  15 hoje | 10 cl 1.7 s | 15 cl 3 s | 15-10 28 cl 5 s | nenhum | 60 cl 10 s
+  15 novo | 19 cl 3.2 s | 122 cl 20 s | 15-10 193 cl 32 s | nenhum | 447 cl 75 s
+
+só campanha, ativo | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+   2 hoje | 10 cl 1.6 s | 46 cl 8 s | 2-9 225 cl 37 s | nenhum | 476 cl 79 s
+   2 novo | 9 cl 1.5 s | 37 cl 6 s | 2-6 178 cl 30 s | nenhum | 289 cl 48 s
+   3 hoje | 10 cl 1.7 s | 35 cl 6 s | 3-10 149 cl 25 s | nenhum | 250 cl 42 s
+   3 novo | 13 cl 2.2 s | 35 cl 6 s | 3-10 241 cl 40 s | nenhum | 497 cl 83 s
+   4 hoje | 20 cl 3.3 s | 56 cl 9 s | 4-9 143 cl 24 s | nenhum | 79 cl 13 s
+   4 novo | 23 cl 3.9 s | 56 cl 9 s | 4-9 243 cl 40 s | nenhum | 79 cl 13 s
+   5 hoje | 18 cl 3.0 s | 59 cl 10 s | 5-3 110 cl 18 s | nenhum | 296 cl 49 s
+   5 novo | 21 cl 3.5 s | 59 cl 10 s | 5-3 167 cl 28 s | nenhum | 296 cl 49 s
+   6 hoje | 11 cl 1.8 s | 35 cl 6 s | 6-10 71 cl 12 s | nenhum | 296 cl 49 s
+   6 novo | 11 cl 1.8 s | 53 cl 9 s | 6-10 103 cl 17 s | nenhum | 336 cl 56 s
+   7 hoje | 19 cl 3.1 s | 50 cl 8 s | 7-9 123 cl 20 s | nenhum | 91 cl 15 s
+   7 novo | 19 cl 3.1 s | 75 cl 12 s | 7-9 176 cl 29 s | nenhum | 376 cl 63 s
+   8 hoje | 16 cl 2.7 s | 43 cl 7 s | 8-8 63 cl 11 s | nenhum | 85 cl 14 s
+   8 novo | 16 cl 2.7 s | 93 cl 16 s | 8-8 132 cl 22 s | nenhum | 240 cl 40 s
+   9 hoje | 17 cl 2.9 s | 37 cl 6 s | 9-6 60 cl 10 s | nenhum | 75 cl 13 s
+   9 novo | 17 cl 2.9 s | 96 cl 16 s | 9-6 190 cl 32 s | nenhum | 248 cl 41 s
+  10 hoje | 16 cl 2.7 s | 25 cl 4 s | 10-10 45 cl 8 s | nenhum | 157 cl 26 s
+  10 novo | 16 cl 2.7 s | 109 cl 18 s | 10-10 162 cl 27 s | nenhum | 355 cl 59 s
+  11 hoje | 7 cl 1.2 s | 23 cl 4 s | 11-10 45 cl 8 s | nenhum | 118 cl 20 s
+  11 novo | 22 cl 3.7 s | 115 cl 19 s | 11-10 207 cl 34 s | nenhum | 433 cl 72 s
+  12 hoje | 9 cl 1.5 s | 27 cl 5 s | 12-9 51 cl 9 s | nenhum | 77 cl 13 s
+  12 novo | 22 cl 3.6 s | 134 cl 22 s | 12-9 228 cl 38 s | nenhum | 371 cl 62 s
+  13 hoje | 12 cl 2.0 s | 31 cl 5 s | 13-8 55 cl 9 s | nenhum | 59 cl 10 s
+  13 novo | 24 cl 4.0 s | 167 cl 28 s | 13-8 256 cl 43 s | nenhum | 473 cl 79 s
+  14 hoje | 17 cl 2.8 s | 42 cl 7 s | 14-7 69 cl 12 s | nenhum | 80 cl 13 s
+  14 novo | 30 cl 5.0 s | 237 cl 40 s | 14-7 350 cl 58 s X | 14-2 14-6 14-7 | 580 cl 97 s X
+  15 hoje | 20 cl 3.3 s | 42 cl 7 s | 15-10 71 cl 12 s | nenhum | 147 cl 25 s
+  15 novo | 37 cl 6.3 s | 265 cl 44 s | 15-10 412 cl 69 s X | 15-1 15-5 15-6 15-10 | 1284 cl 214 s X
+
+parado, 500 ms, só campanha | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+   2 hoje | 10 cl 4.9 s | 52 cl 26 s | 2-9 335 cl 167 s X | 2-6 2-8 2-9 2-10 | 708 cl 354 s X
+   2 novo | 9 cl 4.5 s | 58 cl 29 s | 2-6 268 cl 134 s X | 2-6 2-9 | 425 cl 212 s X
+   3 hoje | 10 cl 5.2 s | 53 cl 26 s | 3-10 149 cl 74 s X | 3-10 | 250 cl 125 s X
+   3 novo | 13 cl 6.4 s | 53 cl 26 s | 3-10 241 cl 121 s X | 3-5 3-10 | 497 cl 249 s X
+   4 hoje | 20 cl 9.9 s | 60 cl 30 s | 4-9 182 cl 91 s X | 4-4 4-9 | 83 cl 41 s
+   4 novo | 23 cl 11.7 s | 60 cl 30 s | 4-9 389 cl 195 s X | 4-4 4-9 | 83 cl 41 s
+   5 hoje | 18 cl 8.9 s | 59 cl 30 s | 5-3 110 cl 55 s X | 5-3 5-8 | 296 cl 148 s X
+   5 novo | 21 cl 10.5 s | 59 cl 30 s | 5-3 167 cl 83 s X | 5-3 5-8 | 296 cl 148 s X
+   6 hoje | 11 cl 5.4 s | 35 cl 17 s | 6-10 71 cl 35 s | nenhum | 296 cl 148 s X
+   6 novo | 11 cl 5.4 s | 53 cl 27 s | 6-3 120 cl 60 s X | 6-3 6-9 6-10 | 336 cl 168 s X
+   7 hoje | 19 cl 9.3 s | 51 cl 26 s | 7-9 123 cl 61 s X | 7-9 | 123 cl 62 s
+   7 novo | 19 cl 9.3 s | 81 cl 40 s | 7-9 176 cl 88 s X | 7-3 7-4 7-8 7-9 | 707 cl 354 s X
+   8 hoje | 16 cl 8.0 s | 43 cl 22 s | 8-8 63 cl 32 s | nenhum | 85 cl 42 s
+   8 novo | 16 cl 8.0 s | 93 cl 46 s X | 8-9 208 cl 104 s X | 8-2 8-3 8-6 8-7 8-8 8-9 | 240 cl 120 s X
+   9 hoje | 17 cl 8.6 s | 37 cl 19 s | 9-6 75 cl 38 s | nenhum | 79 cl 40 s
+   9 novo | 17 cl 8.6 s | 96 cl 48 s | 9-6 320 cl 160 s X | 9-1 9-2 9-6 9-7 | 284 cl 142 s X
+  10 hoje | 16 cl 8.0 s | 28 cl 14 s | 10-10 45 cl 23 s | nenhum | 157 cl 78 s
+  10 novo | 16 cl 8.0 s | 124 cl 62 s X | 10-3 203 cl 102 s X | 10-1 10-3 10-5 10-6 10-9 10-10 | 355 cl 177 s X
+  11 hoje | 7 cl 3.4 s | 23 cl 11 s | 11-10 45 cl 23 s | nenhum | 147 cl 73 s
+  11 novo | 22 cl 10.9 s | 115 cl 57 s X | 11-10 207 cl 103 s X | 11-4 11-5 11-6 11-7 11-8 11-9 11-10 | 736 cl 368 s X
+  12 hoje | 9 cl 4.5 s | 27 cl 13 s | 12-9 51 cl 26 s | nenhum | 77 cl 39 s
+  12 novo | 22 cl 10.8 s | 134 cl 67 s X | 12-9 228 cl 114 s X | 12-1 12-2 12-3 12-4 12-5 12-6 12-7 12-8 12-9 12-10 | 371 cl 186 s X
+  13 hoje | 12 cl 5.9 s | 31 cl 15 s | 13-8 55 cl 28 s | nenhum | 61 cl 31 s
+  13 novo | 24 cl 12.0 s | 167 cl 84 s X | 13-8 256 cl 128 s X | 13-1 13-2 13-3 13-4 13-5 13-6 13-7 13-8 13-9 13-10 | 657 cl 329 s X
+  14 hoje | 17 cl 8.3 s | 42 cl 21 s | 14-7 69 cl 35 s | nenhum | 80 cl 40 s
+  14 novo | 30 cl 14.9 s | 237 cl 119 s X | 14-7 350 cl 175 s X | 14-1 14-2 14-3 14-4 14-5 14-6 14-7 14-8 14-9 14-10 | 580 cl 290 s X
+  15 hoje | 20 cl 9.9 s | 42 cl 21 s | 15-10 71 cl 36 s | nenhum | 180 cl 90 s
+  15 novo | 37 cl 18.7 s | 265 cl 133 s X | 15-10 412 cl 206 s X | 15-1 15-2 15-3 15-4 15-5 15-6 15-7 15-8 15-9 15-10 | >800 cl 400 s X
+
+parado, 500 ms, linha de farm | fase (média) | miniboss mediano | miniboss mais lento | minibosses perdidos | chefe
+   6 hoje | 10 cl 5.2 s | 31 cl 15 s | 6-10 64 cl 32 s | nenhum | 266 cl 133 s X
+   6 novo | 10 cl 5.2 s | 48 cl 24 s | 6-3 117 cl 58 s X | 6-3 6-9 6-10 | 301 cl 151 s X
+   7 hoje | 17 cl 8.5 s | 39 cl 19 s | 7-9 97 cl 48 s X | 7-9 | 100 cl 50 s
+   7 novo | 17 cl 8.5 s | 62 cl 31 s | 7-9 140 cl 70 s X | 7-8 7-9 | 509 cl 255 s X
+   8 hoje | 15 cl 7.6 s | 43 cl 22 s | 8-8 63 cl 32 s | nenhum | 83 cl 41 s
+   8 novo | 15 cl 7.6 s | 93 cl 46 s X | 8-9 204 cl 102 s X | 8-2 8-3 8-6 8-7 8-8 8-9 | 236 cl 118 s X
+   9 hoje | 16 cl 8.0 s | 32 cl 16 s | 9-6 64 cl 32 s | nenhum | 68 cl 34 s
+   9 novo | 16 cl 8.0 s | 85 cl 42 s | 9-6 282 cl 141 s X | 9-2 9-6 9-7 | 248 cl 124 s X
+  10 hoje | 16 cl 8.0 s | 28 cl 14 s | 10-10 45 cl 23 s | nenhum | 157 cl 78 s
+  10 novo | 16 cl 8.0 s | 124 cl 62 s X | 10-3 203 cl 102 s X | 10-1 10-3 10-5 10-6 10-9 10-10 | 355 cl 177 s X
+  11 hoje | 6 cl 3.0 s | 20 cl 10 s | 11-10 41 cl 21 s | nenhum | 133 cl 66 s
+  11 novo | 20 cl 9.8 s | 105 cl 52 s X | 11-10 190 cl 95 s X | 11-4 11-5 11-6 11-7 11-8 11-9 11-10 | 665 cl 333 s X
+  12 hoje | 8 cl 4.2 s | 23 cl 11 s | 12-9 43 cl 22 s | nenhum | 62 cl 31 s
+  12 novo | 19 cl 9.7 s | 113 cl 56 s X | 12-9 196 cl 98 s X | 12-3 12-4 12-5 12-6 12-7 12-8 12-9 12-10 | 310 cl 155 s X
+  13 hoje | 10 cl 4.8 s | 22 cl 11 s | 13-8 39 cl 19 s | nenhum | 43 cl 22 s
+  13 novo | 19 cl 9.6 s | 126 cl 63 s X | 13-8 197 cl 99 s X | 13-2 13-3 13-4 13-5 13-6 13-7 13-8 13-9 13-10 | 419 cl 209 s X
+  14 hoje | 11 cl 5.3 s | 19 cl 10 s | 14-7 33 cl 16 s | nenhum | 31 cl 15 s
+  14 novo | 19 cl 9.5 s | 127 cl 63 s X | 14-7 193 cl 97 s X | 14-1 14-2 14-3 14-4 14-5 14-6 14-7 14-8 14-9 14-10 | 257 cl 129 s X
+  15 hoje | 10 cl 5.0 s | 15 cl 8 s | 15-10 28 cl 14 s | nenhum | 76 cl 38 s
+  15 novo | 19 cl 9.6 s | 122 cl 61 s X | 15-10 193 cl 97 s X | 15-1 15-2 15-3 15-4 15-5 15-6 15-7 15-8 15-9 15-10 | >800 cl 400 s X
+
+== auto ==
+Auto clique, sem clicar, regras novas: capítulos em que todo miniboss e o chefe caem no tempo
+  nível 0, 500 ms, 0 cristais, só campanha: passa nenhum; perde 6 (4) 7 (5) 8 (7) 9 (5) 10 (7) 11 (8) 12 (11) 13 (11) 14 (11) 15 (11)
+  nível 0, 500 ms, 0 cristais, linha de farm: passa nenhum; perde 6 (4) 7 (3) 8 (7) 9 (4) 10 (7) 11 (8) 12 (9) 13 (10) 14 (11) 15 (11)
+  nível 0, 500 ms, 0 cristais, kit máximo (9 estrelas, lendário +10): passa 6 7 8 9 10 11 12 13 14; perde 15 (5)
+  nível 1, 250 ms, 10 cristais, só campanha: passa 6 8 10; perde 7 (1) 9 (1) 11 (2) 12 (2) 13 (5) 14 (11) 15 (11)
+  nível 1, 250 ms, 10 cristais, linha de farm: passa 6 7 8 10 12 13 14; perde 9 (1) 11 (1) 15 (1)
+  nível 1, 250 ms, 10 cristais, kit máximo (9 estrelas, lendário +10): passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 2, 150 ms, 35 cristais, só campanha: passa 6 7 8 9 10 11 12 13; perde 14 (1) 15 (5)
+  nível 2, 150 ms, 35 cristais, linha de farm: passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 2, 150 ms, 35 cristais, kit máximo (9 estrelas, lendário +10): passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 3, 100 ms, 85 cristais, só campanha: passa 6 7 8 9 10 11 12 13 14; perde 15 (1)
+  nível 3, 100 ms, 85 cristais, linha de farm: passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 3, 100 ms, 85 cristais, kit máximo (9 estrelas, lendário +10): passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 4, 50 ms, 185 cristais, só campanha: passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 4, 50 ms, 185 cristais, linha de farm: passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  nível 4, 50 ms, 185 cristais, kit máximo (9 estrelas, lendário +10): passa 6 7 8 9 10 11 12 13 14 15; perde nenhum
+  chefe 15 com o kit máximo a 500 ms: 486 cl 243 s X; chefe 12 com a linha: 310 cl 155 s X
+  chefe 15 com o kit máximo a 250 ms: 352 cl 88 s; chefe 12 com a linha: 310 cl 78 s
+  chefe 15 com o kit máximo a 50 ms: 234 cl 12 s; chefe 12 com a linha: 310 cl 15 s
+
+== ladder ==
+Jogador de referência, regras novas, 6 cliques/s, melhor líder por luta: lutas perdidas de 11 em cada capítulo, por passo de farm
+  clique esperado no chefe 11, Kael, elementos de hoje: 7938; com os talentos refeitos 39358 (5.0x)
+  clique esperado no chefe 12, Kael, elementos de hoje: 7742; com os talentos refeitos 56110 (7.2x)
+  clique esperado no chefe 15, Kael, elementos de hoje: 5738; com os talentos refeitos 86721 (15.1x)
+  talentos de hoje  kit atual                 11: passa | 12: 1 (chefe) | 13: 7 (3 4 6 7 8 9 chefe) | 14: 10 (1 2 3 5 6 7 8 9 10 chefe) | 15: 11 (1 2 3 4 5 6 7 8 9 10 chefe)
+  talentos de hoje  anel +10                  11: passa | 12: 1 (chefe) | 13: 4 (7 8 9 chefe) | 14: 10 (1 2 3 5 6 7 8 9 10 chefe) | 15: 11 (1 2 3 4 5 6 7 8 9 10 chefe)
+  talentos de hoje  4 estrelas, raro +10      11: passa | 12: 1 (chefe) | 13: 1 (chefe) | 14: 9 (1 2 3 5 6 7 8 10 chefe) | 15: 10 (1 2 4 5 6 7 8 9 10 chefe)
+  talentos de hoje  5 estrelas, épico +10     11: passa | 12: passa | 13: passa | 14: passa | 15: 1 (chefe)
+  talentos de hoje  6 estrelas, lendário +10  11: passa | 12: passa | 13: passa | 14: passa | 15: passa
+  talentos de hoje  9 estrelas, lendário +10  11: passa | 12: passa | 13: passa | 14: passa | 15: passa
+  talentos refeitos kit atual                 11: passa | 12: passa | 13: passa | 14: 1 (7) | 15: 4 (5 6 10 chefe)
+  talentos refeitos anel +10                  11: passa | 12: passa | 13: passa | 14: passa | 15: 4 (5 6 10 chefe)
+  talentos refeitos 4 estrelas, raro +10      11: passa | 12: passa | 13: passa | 14: passa | 15: 1 (chefe)
+  talentos refeitos 5 estrelas, épico +10     11: passa | 12: passa | 13: passa | 14: passa | 15: passa
+  talentos refeitos 6 estrelas, lendário +10  11: passa | 12: passa | 13: passa | 14: passa | 15: passa
+  talentos refeitos 9 estrelas, lendário +10  11: passa | 12: passa | 13: passa | 14: passa | 15: passa
+
+== loot ==
+O que a campanha sozinha deixa ao entrar no capítulo c (mediana de 1001 contas): cartas do herói inicial, raridade por espaço, refino das 4 peças
+  2: 5 cartas, vazio / comum / incomum / incomum, +0
+  3: 5 cartas, comum / incomum / incomum / incomum, +0
+  4: 5 cartas, incomum / incomum / incomum / incomum, +0
+  5: 5 cartas, incomum / incomum / incomum / raro, +1
+  6: 6 cartas, incomum / incomum / raro / raro, +1
+  7: 10 cartas, incomum / incomum / raro / raro, +0
+  8: 10 cartas, incomum / raro / raro / raro, +0
+  9: 10 cartas, incomum / raro / raro / épico, +2
+  10: 10 cartas, incomum / raro / raro / épico, +4
+  11: 11 cartas, raro / raro / raro / épico, +5
+  12: 15 cartas, raro / raro / raro / épico, +6
+  13: 15 cartas, raro / raro / raro / épico, +7
+  14: 15 cartas, raro / raro / raro / épico, +7
+  15: 15 cartas, raro / raro / épico / épico, +7
+Vitórias médias até ter os 4 espaços da raridade ou melhor:
+  miniboss (capítulo 4+), incomum: 41
+  miniboss (capítulo 4+), raro: 167
+  chefe (capítulo 5+, 10 por dia), raro: 14
+  chefe (capítulo 5+, 10 por dia), épico: 42
+  chefe (capítulo 5+, 10 por dia), lendário: 169
+Trocas de atributo médias (5000 cobre cada, a partir de +5) para 4 peças com os atributos do kit: incomum 16.8, raro 13.2, épico 7.8, lendário 7.8
+Linha de farm: cartas do líder, vitórias no miniboss 10 (70 %), cobre do refino das 4 peças, vitórias que pagam esse cobre (miniboss 14 x fator)
+  6: 1 estrelas = 3 cartas, 5 vitórias; incomum +2 = 10800 cobre, 49 vitórias no capítulo 5
+  7: 1 estrelas = 3 cartas, 5 vitórias; incomum +4 = 42000 cobre, 94 vitórias no capítulo 6
+  8: 2 estrelas = 9 cartas, 13 vitórias; incomum +5 = 75408 cobre, 85 vitórias no capítulo 7
+  9: 2 estrelas = 9 cartas, 13 vitórias; raro +3 = 33528 cobre, 19 vitórias no capítulo 8
+  10: 2 estrelas = 9 cartas, 13 vitórias; raro +4 = 63000 cobre, 29 vitórias no capítulo 9
+  11: 3 estrelas = 27 cartas, 39 vitórias; raro +5 = 113112 cobre, 43 vitórias no capítulo 10
+  12: 3 estrelas = 27 cartas, 39 vitórias; raro +7 = 343116 cobre, 110 vitórias no capítulo 11
+  13: 4 estrelas = 81 cartas, 116 vitórias; raro +9 = 1007844 cobre, 282 vitórias no capítulo 12
+  14: 4 estrelas = 81 cartas, 116 vitórias; épico +8 = 982180 cobre, 244 vitórias no capítulo 13
+  15: 5 estrelas = 243 cartas, 348 vitórias; épico +10 = 2865600 cobre, 640 vitórias no capítulo 14
+  4 estrelas: 81 cartas, 116 vitórias, 0.2 h a uma vitória paga a cada 6 s
+  5 estrelas: 243 cartas, 348 vitórias, 0.6 h a uma vitória paga a cada 6 s
+  6 estrelas: 729 cartas, 1042 vitórias, 1.7 h a uma vitória paga a cada 6 s
+  7 estrelas: 2187 cartas, 3125 vitórias, 5.2 h a uma vitória paga a cada 6 s
+  8 estrelas: 6561 cartas, 9373 vitórias, 15.6 h a uma vitória paga a cada 6 s
+  9 estrelas: 19683 cartas, 28119 vitórias, 46.9 h a uma vitória paga a cada 6 s
+  4 peças raro +10: 1719360 cobre
+  4 peças épico +10: 2865600 cobre
+  4 peças lendário +10: 4584960 cobre
+
+== time ==
+Minutos de luta por capítulo (8 fases por estágio, 1.5 s entre monstros), 6 cliques/s ou auto 500 ms; sem contar derrotas nem farm
+  só campanha, ativo, hoje: 1: 17.8  2: 10.9  3: 7.9  4: 9.3  5: 9.2  6: 6.9  7: 8.8  8: 7.6  9: 7.8  10: 7.5  11: 5.1  12: 5.7  13: 6.4  14: 7.9  15: 8.9
+  só campanha, ativo, novo: 1: 13.8  2: 7.9  3: 9.7  4: 10.6  5: 10.3  6: 7.7  7: 10.5  8: 9.6  9: 10.2  10: 10.4  11: 12.6  12: 12.9  13: 14.5  14: 18.3  15: 23.3
+  linha de farm, ativo, hoje: 6: 6.6  7: 8.0  8: 7.4  9: 7.3  10: 7.5  11: 4.8  12: 5.3  13: 5.5  14: 5.6  15: 5.4
+  linha de farm, ativo, novo: 6: 7.3  7: 9.3  8: 9.3  9: 9.5  10: 10.4  11: 11.6  12: 11.6  13: 11.8  14: 11.6  15: 12.1
+  linha de farm, parado 500 ms, hoje: 6: 15.4  7: 19.5  8: 17.8  9: 17.5  10: 17.9  11: 9.9  12: 11.2  13: 11.7  14: 12.0  15: 11.7
+  linha de farm, parado 500 ms, novo: 6: 17.8  7: 25.1  8: 24.2  9: 25.0  10: 27.5  11: 32.5  12: 30.1  13: 31.3  14: 30.0  15: 34.6
+
+== fit ==
+Teto do ajuste, linha de farm a 6 cliques/s: maior fator inteiro com o miniboss mais lento no alvo, maior chefe no alvo
+  6: alvo 18 s, fator até 5 (usado 5); alvo 50 s, chefe até 149324 (usado 150000)
+  7: alvo 24 s, fator até 5 (usado 5); alvo 50 s, chefe até 633568 (usado 600000)
+  8: alvo 24 s, fator até 8 (usado 8); alvo 50 s, chefe até 1952391 (usado 1400000)
+  9: alvo 30 s, fator até 10 (usado 10); alvo 50 s, chefe até 3711965 (usado 2400000)
+  10: alvo 30 s, fator até 18 (usado 16); alvo 60 s, chefe até 3154366 (usado 3100000)
+  11: alvo 32 s, fator até 11 (usado 11); alvo 65 s, chefe até 4145031 (usado 4000000)
+  12: alvo 35 s, fator até 20 (usado 18); alvo 65 s, chefe até 25341256 (usado 18000000)
+  13: alvo 35 s, fator até 31 (usado 28); alvo 70 s, chefe até 41524473 (usado 32000000)
+  14: alvo 35 s, fator até 48 (usado 42); alvo 70 s, chefe até 100484697 (usado 48000000)
+  15: alvo 35 s, fator até 54 (usado 48); alvo 75 s, chefe até 50612513 (usado 50000000)
