@@ -68,7 +68,7 @@ T3 → T4 → T5 → T6 → T7
 ### Phase 3: UI review (ui-artist)
 
 ```
-T8
+T8 → T8a
 ```
 
 ### Phase 4: Browser tests and author check (test-engineer)
@@ -475,6 +475,30 @@ Re-pin:
 - [ ] It answers these points: do two chips read as "weak to" and "resists" without the colour; does the row keep clear of `Lacaio 2`, the monster's feet and the rail; does the wheel rule fit in two lines; does the auto click button look centred and does the tail of its window point at it; does `Voltar à campanha` keep clear of the História chips.
 
 **Commit**: `docs(ui): review the late game rebalance screens`
+
+---
+
+#### T8a: Give Voltar à campanha hover and pressed states [x]
+
+**Owner**: game-dev
+**Goal**: The Mapa button answers the pointer like the other buttons (finding 1 of the T8 review, LGR-07).
+**Where**: `game/public/style.css`
+**Files**:
+- Creates: `game/src/farmLeaveStates.test.js` (pattern: `game/src/rarityFrames.test.js`)
+**After**: T8 (finding 1 of its review)
+**Requirement**: LGR-07
+
+**Contract**: next to `.farm-leave`, `.farm-leave:hover:not(:disabled)` has `filter: brightness(1.15)` and `.farm-leave:active:not(:disabled)` has `filter: brightness(0.9)`.
+
+**Tests**: unit
+**Test cases** (`game/src/farmLeaveStates.test.js`): `brightens while hovered`; `darkens while pressed`.
+
+**Gate**: `cd game && npm test && npm run build`
+**Done when**:
+
+- [x] The 2 cases pass.
+
+**Commit**: `fix(game): give Voltar à campanha hover and pressed states`
 
 ---
 

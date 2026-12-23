@@ -3196,6 +3196,14 @@ body.piece-dragging .piece-tooltip {
     cursor: pointer;
 }
 
+.farm-leave:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.farm-leave:active:not(:disabled) {
+    filter: brightness(0.9);
+}
+
 .farm-map-title {
     margin: 0;
     font-family: var(--font-heading);
