@@ -2,10 +2,10 @@ import { expect, test } from './support/coverage';
 import { mockBackend } from './support/fakeBackend';
 import { activeSceneKeys, fillCredentials, openMainMenu } from './support/game';
 
-//  Chapter 1 of the early game rebalance (spec early-game-rebalance, Chapter Table): 8 phases a stage, the phase monster health 69 to 898, a miniboss of 3 times that
+//  Chapter 1 of the early game rebalance (spec early-game-rebalance, Chapter Table): 8 phases a stage, the phase monster health 40 to 521 (spec late-game-rebalance), a miniboss of 3 times that
 //  health with 45 seconds, the chapter boss of 6000 health with 90 seconds, and the critical resistances 0 to 9 of the minibosses and 5 of the boss. The numbers are
 //  written out here, not read from the game.
-const PHASE_HEALTH = [ 69, 92, 122, 162, 216, 287, 382, 508, 676, 898 ];
+const PHASE_HEALTH = [ 40, 53, 71, 94, 125, 166, 221, 294, 392, 521 ];
 const ELEMENTS = [ 'FIRE', 'WATER', 'NATURE', 'LIGHT', 'DARKNESS' ];
 
 const monsterOf = (element, defense, critResistance) => ({ element, defense, critResistance });
@@ -62,10 +62,10 @@ const restartCountdown = (page) => page.evaluate(() => {
 });
 
 test.describe('Chapter 1 of the fitted curve', () => {
-    test('miniboss 1-1 starts at HP 207/207 with Tempo: 45s', async ({ page }) => {
+    test('miniboss 1-1 starts at HP 120/120 with Tempo: 45s', async ({ page }) => {
         await startGame(page, { stage: 1, encounter: 'MINIBOSS' });
 
-        await expect(page.getByTestId('monster-hp')).toHaveText('HP 207/207');
+        await expect(page.getByTestId('monster-hp')).toHaveText('HP 120/120');
         await expect(page.locator('.stage-hud')).toHaveText('Estágio 1/10  Miniboss');
 
         expect(await restartCountdown(page)).toBe(45_000);
@@ -90,15 +90,15 @@ test.describe('Chapter 1 of the fitted curve', () => {
     test('the same leader reads Seu crítico: 1% against miniboss 1-10', async ({ page }) => {
         await startGame(page, { stage: 10, encounter: 'MINIBOSS' });
 
-        await expect(page.getByTestId('monster-hp')).toHaveText('HP 2.7K/2.7K');
-        expect(await page.evaluate(() => window.__PHASER_GAME__.scene.getScene('ClickerGame').monster.maxHealth)).toBe(2694);
+        await expect(page.getByTestId('monster-hp')).toHaveText('HP 1.6K/1.6K');
+        expect(await page.evaluate(() => window.__PHASER_GAME__.scene.getScene('ClickerGame').monster.maxHealth)).toBe(1563);
         await expect(page.locator('.enemy-stats [data-stat="crit"]')).toHaveText('Seu crítico: 1%');
     });
 
-    test('a phase monster of stage 1 starts at HP 69/69 and the label reads Estágio 1/10  Fase 1/8', async ({ page }) => {
+    test('a phase monster of stage 1 starts at HP 40/40 and the label reads Estágio 1/10  Fase 1/8', async ({ page }) => {
         await startGame(page, { stage: 1, encounter: 'PHASE' });
 
-        await expect(page.getByTestId('monster-hp')).toHaveText('HP 69/69');
+        await expect(page.getByTestId('monster-hp')).toHaveText('HP 40/40');
         await expect(page.locator('.stage-hud')).toHaveText('Estágio 1/10  Fase 1/8');
     });
 
@@ -106,7 +106,7 @@ test.describe('Chapter 1 of the fitted curve', () => {
         await startGame(page, { stage: 1, encounter: 'PHASE', phase: 8 });
 
         await expect(page.locator('.stage-hud')).toHaveText('Estágio 1/10  Fase 8/8');
-        await expect(page.getByTestId('monster-hp')).toHaveText('HP 69/69');
+        await expect(page.getByTestId('monster-hp')).toHaveText('HP 40/40');
 
         //  The clicks are calls of the scene with the loop asleep, so no frame adds a tick; the monster fades out on the loop, which wakes once it is dead
         await page.evaluate(() => {
@@ -124,6 +124,6 @@ test.describe('Chapter 1 of the fitted curve', () => {
         });
 
         await expect(page.locator('.stage-hud')).toHaveText('Estágio 1/10  Miniboss');
-        await expect(page.getByTestId('monster-hp')).toHaveText('HP 207/207');
+        await expect(page.getByTestId('monster-hp')).toHaveText('HP 120/120');
     });
 });

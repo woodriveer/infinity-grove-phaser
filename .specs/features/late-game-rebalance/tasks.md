@@ -504,7 +504,7 @@ Re-pin:
 
 ### Phase 4: Browser tests and author check
 
-#### T9: Re-pin the combat e2e [ ]
+#### T9: Re-pin the combat e2e [x]
 
 **Owner**: test-engineer
 **Goal**: The existing combat scenarios hold the new multiplier, shield rule and chapter 1 health (LGR-01, LGR-03, LGR-04).
@@ -534,7 +534,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npx playwright test e2e/<one file>`, each of the five files in turn
 **Done when**:
 
-- [ ] The five files pass.
+- [x] The five files pass.
 
 **Commit**: `test(game): re-pin the combat scenarios to the new rules`
 

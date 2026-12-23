@@ -282,7 +282,7 @@ test.describe('A click brings the team (TCD-01)', () => {
         expect(await texts(page, ALLY)).toEqual([]);
     });
 
-    test('a click on a shielded miniboss takes a charge for the click and one for Lyra', async ({ page }) => {
+    test('a click on a shielded miniboss takes one charge, whatever the team', async ({ page }) => {
         await startFight(page, {
             definition: affixChapter({ affix: SHIELD(3) }), progress: { chapter: 5, stage: 1, encounter: 'MINIBOSS', phase: 1 }, team: LYRA_IN_SLOT_1
         });
@@ -290,7 +290,8 @@ test.describe('A click brings the team (TCD-01)', () => {
 
         await strike(page);
 
-        await expect(chip(page)).toHaveText('Escudo de golpes: 1/3');
+        await expect(chip(page)).toHaveText('Escudo de golpes: 2/3');
+        expect(await textsOf(page, ALLY)).toEqual([ '0' ]);
         expect(await health(page)).toBe(100);
     });
 

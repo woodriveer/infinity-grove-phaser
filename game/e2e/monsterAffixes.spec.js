@@ -161,7 +161,7 @@ test.describe('Blindado', () => {
 });
 
 test.describe('Every strike goes through the affix', () => {
-    test('an ally hit on a shielded miniboss takes a charge', async ({ page }) => {
+    test('an ally hit on a shielded miniboss takes no charge and deals 0', async ({ page }) => {
         await startFight(page, {
             definition: affixChapter({ affix: SHIELD(3) }), progress: { chapter: 5, stage: 1, encounter: 'MINIBOSS', phase: 1 }, team: LYRA_IN_SLOT_1
         });
@@ -170,7 +170,9 @@ test.describe('Every strike goes through the affix', () => {
 
         await team(page);
 
-        await expect(chip(page)).toHaveText('Escudo de golpes: 2/3');
+        //  The light-blue 0 is the proof that the ally hit landed on the shield
+        expect(await scene(page, '(s) => s.children.list.filter((o) => o.type === "Text" && o.style.color === "#7fd4ff").map((o) => o.text)')).toEqual([ '0' ]);
+        await expect(chip(page)).toHaveText('Escudo de golpes: 3/3');
         expect(await health(page)).toBe(100);
     });
 

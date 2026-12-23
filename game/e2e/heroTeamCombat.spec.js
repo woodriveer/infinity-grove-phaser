@@ -313,8 +313,8 @@ test.describe('Hero team: ally hits', () => {
 
         await team(page);
 
-        expect(await dealt(page)).toBeCloseTo(5, 5);
-        expect(await lastAllyText(page)).toBe('1');
+        expect(await dealt(page)).toBeCloseTo(4.6, 5);
+        expect(await lastAllyText(page)).toBe('0.6');
     });
 
     test('an ally that equips a piece hits with it on the next team strike', async ({ page }) => {

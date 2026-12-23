@@ -415,9 +415,9 @@ test.describe('The effect of the leader element (HFX-01)', () => {
 
         await hitAt(page, 670, 440);
 
-        //  Two critical hits: NATURE against the FIRE monster deals x0.5, so 1 x 0.5 x 2 = 1 each
-        expect(await textsOf(page, ORANGE)).toEqual([ '1', '1' ]);
-        expect(await health(page)).toBe(998);
+        //  Two critical hits: NATURE against the FIRE monster deals x0.3, so 1 x 0.3 x 2 = 0.6 each
+        expect(await textsOf(page, ORANGE)).toEqual([ '0.6', '0.6' ]);
+        expect(await health(page)).toBeCloseTo(998.8, 5);
 
         const all = await pieces(page);
 
