@@ -187,11 +187,6 @@ test('battle', async ({ page }, testInfo) => {
     await shot(page, testInfo, '12-reset-dialog');
     await page.getByRole('button', { name: 'Cancelar' }).click();
 
-    await page.locator('.farm-toggle input').evaluate((node) => { node.checked = true; });
-    await page.mouse.move(0, 0);
-    await settleImages(page);
-    await shot(page, testInfo, '13-farm-on');
-
     await page.keyboard.press('a');
     await expect(page.getByTestId('auto-click-popover')).toBeVisible();
     await page.getByTestId('auto-click-toggle').uncheck();

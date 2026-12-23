@@ -32,7 +32,7 @@ const begin = async (page, menu) => {
     await expect(page.getByTestId('monster-hp')).toBeVisible();
 };
 
-//  Prints the boxes the review reads: the plate, the timer, the farm label, the enemy line and the start prompt
+//  Prints the boxes the review reads: the plate, the timer, the enemy line and the start prompt
 const report = async (page, label) => {
     const info = await page.evaluate(() => {
         const box = (selector) => {
@@ -44,7 +44,7 @@ const report = async (page, label) => {
             return { x: Math.round(r.x), right: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), scrollW: node.scrollWidth, clientW: node.clientWidth, text: node.textContent.trim() };
         };
 
-        return { plate: box('.stage-hud'), timer: box('.boss-timer'), farm: box('.farm-toggle'), enemy: box('.enemy-stats'), welcome: box('.welcome-start') };
+        return { plate: box('.stage-hud'), timer: box('.boss-timer'), enemy: box('.enemy-stats'), welcome: box('.welcome-start') };
     });
 
     console.log('MEASURE', label, JSON.stringify(info));
@@ -118,13 +118,10 @@ test('08 enemy line darkness', async ({ page }, testInfo) => {
     await shot(page, testInfo, '08-enemy-line-darkness');
 });
 
-test('09-11 pause menu, confirmation and farm switch', async ({ page }, testInfo) => {
+test('09-10 pause menu and confirmation', async ({ page }, testInfo) => {
     const menu = await enterWelcome(page, { def: definition(), progress: { stage: 3, encounter: 'MINIBOSS', phase: 1 } });
 
     await begin(page, menu);
-    await expect(page.locator('.farm-toggle')).toBeVisible();
-    await report(page, 'farm');
-    await shot(page, testInfo, '11-farm-switch');
     await page.keyboard.press('Escape');
     await expect(page.locator('.pause-menu')).toBeVisible();
     await shot(page, testInfo, '09-pause-menu');

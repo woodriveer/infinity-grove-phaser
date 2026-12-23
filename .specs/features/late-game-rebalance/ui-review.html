@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão de UI · Late Game Rebalance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* The Organic look of game/public/style.css: cream rounded panels over the forest, Caprasimo for titles,
+   terracotta for actions and alerts, sage for what passes. */
+:root {
+    --forest: #272e1b;
+    --forest-2: #3d472b;
+    --bg: #f5ead8;
+    --surface: #ebddc5;
+    --panel: #f9f4ed;
+    --text: #201e1d;
+    --muted: #645c50;
+    --line: color-mix(in srgb, #201e1d 16%, transparent);
+    --accent: #c67139;
+    --accent-dark: #8c491a;
+    --accent-soft: #ffe1d0;
+    --sage: #728157;
+    --sage-dark: #3d472b;
+    --sage-soft: #e1eecc;
+    --amber: #a3621b;
+    --amber-soft: #fff2eb;
+    --font-heading: "Caprasimo", system-ui, sans-serif;
+    --font-body: "Figtree", system-ui, sans-serif;
+    --radius-md: 16px;
+    --radius-lg: 28px;
+    --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+    --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 30%, transparent);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 50% -10%, var(--forest-2), var(--forest)) fixed;
+    font: 15px/1.55 var(--font-body);
+}
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+.panel { background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px 28px; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; margin: 0; line-height: 1.2; }
+h1 { font-size: 34px; }
+h2 { font-size: 22px; margin-bottom: 14px; }
+h3 { font-size: 17px; }
+p { margin: 0 0 10px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; }
+.brand { color: var(--sage-soft); font-family: var(--font-heading); font-size: 15px; letter-spacing: .04em; text-align: center; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.meta { color: var(--muted); margin-top: 6px; }
+.chip { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.verdict { font-family: var(--font-heading); font-weight: 400; font-size: 18px; padding: 8px 20px; }
+.ok { background: var(--sage); color: var(--panel); }
+.changes { background: var(--accent); color: var(--panel); }
+.sev-alta { background: var(--accent-dark); color: var(--panel); }
+.sev-media { background: var(--accent-soft); color: var(--accent-dark); }
+.sev-baixa { background: var(--sage-soft); color: var(--sage-dark); }
+.vp { background: var(--surface); color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 14px 16px; }
+.stat .n { font-family: var(--font-heading); font-size: 30px; font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: 13px; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+ul.checks li { background: var(--panel); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; }
+ul.checks li .mark { font-weight: 700; }
+ul.checks li.yes .mark { color: var(--sage); }
+ul.checks li.no .mark { color: var(--accent-dark); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.shots.phone { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+figure { margin: 0; background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; }
+figure a { display: block; background: var(--forest); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 10px 14px 12px; display: grid; gap: 6px; }
+figcaption .t { font-weight: 700; }
+figcaption .d { color: var(--muted); font-size: 13px; }
+figcaption .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.screen + .screen { margin-top: 22px; }
+.screen h3 { margin-bottom: 10px; }
+.finding { background: var(--panel); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 16px 18px; display: grid; grid-template-columns: 1fr 200px; gap: 16px; }
+.finding + .finding { margin-top: 14px; }
+.finding .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.finding dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; }
+.finding dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.finding dd { margin: 0; }
+.finding img { width: 100%; border-radius: 10px; display: block; }
+.empty { color: var(--muted); font-style: italic; }
+footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: .8; }
+@media (max-width: 640px) {
+    .panel { padding: 20px 18px; border-radius: 22px; }
+    h1 { font-size: 27px; }
+    .finding { grid-template-columns: 1fr; }
+    .finding dl { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="brand">Infinity Grove · Revisão de UI</div>
+
+    <section class="panel">
+        <div class="head">
+            <div>
+                <h1>Late Game Rebalance</h1>
+                <div class="meta">
+                    <code>.specs/features/late-game-rebalance</code> · commits <code>996b65da..d09b34f1</code> · 2026-12-23 · local, Chromium do Playwright com backend falso
+                </div>
+            </div>
+            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
+        </div>
+        <p style="margin-top:16px">Os chips, a roda, a barra de batalha e a posição do novo botão do Mapa estão corretos e legíveis. A única pendência é o botão <strong>Voltar à campanha</strong>, que não reage ao mouse nem ao clique, ao contrário dos outros botões do Mapa. É um ajuste de CSS de poucas linhas.</p>
+        <div class="stats">
+            <div class="stat"><div class="n">23</div><div class="l">telas e estados verificados</div></div>
+            <div class="stat"><div class="n">23</div><div class="l">capturas (desktop)</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">achados de severidade alta</div></div>
+            <div class="stat"><div class="n">1</div><div class="l">achados médios e baixos</div></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Fidelidade à spec</h2>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span>Textos dos dois chips exatamente como na spec, o de fraqueza à esquerda <code>spec.md § Player-Facing Texts, LGR-02 AC 1</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Cada chip tem o ponto na cor do elemento que cita <code>LGR-02 AC 2</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Luz e Escuridão não mostram chips e a linha do inimigo fica no lugar <code>LGR-02 AC 3</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Com lacaios, os chips ficam entre x 535 e x 907 de cena (536 a 864) <code>LGR-02 AC 5</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>A roda mostra x2 e x0,3 no texto da regra, em duas linhas <code>LGR-02 AC 6</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Um clique com quatro aliados tira uma carga do escudo <code>LGR-03 AC 1</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Não há Farmar chefe; botão de auto clique em x 887 e janela com a borda direita em x 903 <code>LGR-06 AC 1 e 3</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Voltar à campanha aparece só durante o farm, à direita do título, fecha o Mapa e retoma a campanha <code>LGR-07 AC 4 a 6</code></span></li>
+            <li class="yes"><span class="mark">✓</span><span>Todos os textos novos em português <code>AD-007</code></span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Perguntas da tarefa T8</h2>
+        <ul class="checks">
+            <li class="yes"><span class="mark">✓</span><span><strong>Os dois chips se leem como “fraco contra” e “resiste”, sem a cor?</strong> Sim. “Fraco contra Natureza x2” usa a construção comum em jogos em português: o inimigo leva mais dano de Natureza, e o x2 confirma. O “contra” desfaz a ambiguidade do antigo “Fraco: Natureza”. “Resiste a Fogo x0,3” diz que o Fogo rende menos. Em tons de cinza (captura 02b) as frases continuam claras; a cor só reforça. O sujeito (o inimigo) é implícito, mas os chips ficam sob o monstro e sobre o chip do elemento dele. Julgamento de leitura, sem teste com jogador novo.</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>A linha fica livre do Lacaio 2, dos pés do monstro e da barra lateral?</strong> Sim. Começa em x 536 de cena (Lacaio 2 termina em 535) e termina em 864 (barra em 907). Sem lacaios, ocupa de 506 a 834, cerca de 9 px de tela abaixo dos pés do monstro. A folga para o Lacaio 2 é de apenas 1 px, como o design previu.</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>A regra da roda cabe em duas linhas?</strong> Sim, duas linhas.</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>O botão de auto clique parece centrado e a ponta da janela aponta para ele?</strong> Sim. O centro fica cerca de 8 px de tela à esquerda do meio do espaço livre, o que não se nota como erro. A ponta da janela fica a 4 px do centro do botão.</span></li>
+            <li class="yes"><span class="mark">✓</span><span><strong>Voltar à campanha fica livre dos chips de História?</strong> Sim, 120 px de folga, mesmo com os 15 capítulos.</span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Capturas</h2>
+        <div class="screen">
+            <h3>Chips de fraqueza e resistência</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/01-chips-fire-desktop.png" target="_blank"><img src="ui-review/01-chips-fire-desktop.png" alt="Inimigo de Fogo" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Inimigo de Fogo</span>
+                        <span class="d">Fraco contra Água x2 e Resiste a Natureza x0,3, lado a lado, centrados sobre a linha do inimigo e abaixo dos pés do monstro.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/02-chips-water-desktop.png" target="_blank"><img src="ui-review/02-chips-water-desktop.png" alt="Inimigo de Água" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Inimigo de Água</span>
+                        <span class="d">Fraco contra Natureza x2 e Resiste a Fogo x0,3 (176,7 px de cena no chip mais largo).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/02b-chips-water-grayscale-desktop.png" target="_blank"><img src="ui-review/02b-chips-water-grayscale-desktop.png" alt="Inimigo de Água sem cores" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Inimigo de Água sem cores</span>
+                        <span class="d">A mesma tela em tons de cinza: os pontos e as bordas ficam iguais e as palavras sozinhas distinguem os dois chips.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/03-chips-nature-desktop.png" target="_blank"><img src="ui-review/03-chips-nature-desktop.png" alt="Inimigo de Natureza" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Inimigo de Natureza</span>
+                        <span class="d">Fraco contra Fogo x2 e Resiste a Água x0,3.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/04-no-chips-darkness-desktop.png" target="_blank"><img src="ui-review/04-no-chips-darkness-desktop.png" alt="Inimigo de Escuridão" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Inimigo de Escuridão</span>
+                        <span class="d">Sem chips; a linha do inimigo volta à posição de sempre.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Miniboss com lacaios, escudo e chefe com afixo</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/05-chips-with-adds-desktop.png" target="_blank"><img src="ui-review/05-chips-with-adds-desktop.png" alt="Lacaios, inimigo de Água, alvo Lacaio 2" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Lacaios, inimigo de Água, alvo Lacaio 2</span>
+                        <span class="d">A linha começa 1 px de cena à direita do Lacaio 2 e termina antes da barra lateral. Lacaios e monstros dos capítulos 6 em diante ainda usam o retângulo provisório (comportamento anterior, sem arte).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/05b-chips-with-adds-fire-desktop.png" target="_blank"><img src="ui-review/05b-chips-with-adds-fire-desktop.png" alt="Lacaios, inimigo de Fogo" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Lacaios, inimigo de Fogo</span>
+                        <span class="d">A linha mais larga com lacaios: termina em x 864 de cena, a barra lateral começa em x 907.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/06-shield-chip-desktop.png" target="_blank"><img src="ui-review/06-shield-chip-desktop.png" alt="Escudo depois de um clique com quatro aliados" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Escudo depois de um clique com quatro aliados</span>
+                        <span class="d">Escudo de golpes: 29/30, com os dois chips e sem sobreposição.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/12-boss-affix-shell-desktop.png" target="_blank"><img src="ui-review/12-boss-affix-shell-desktop.png" alt="Chefe com Carapaça" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Chefe com Carapaça</span>
+                        <span class="d">Chip de afixo no alto do chefe, chips de elemento embaixo: não competem nem se confundem.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/12b-boss-affix-shield-desktop.png" target="_blank"><img src="ui-review/12b-boss-affix-shield-desktop.png" alt="Chefe com Escudo de golpes" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Chefe com Escudo de golpes</span>
+                        <span class="d">30/30 junto dos chips.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/12c-boss-affix-regeneration-desktop.png" target="_blank"><img src="ui-review/12c-boss-affix-regeneration-desktop.png" alt="Chefe com Regeneração" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Chefe com Regeneração</span>
+                        <span class="d">O chip de afixo mais longo (191 px) continua longe dos chips de elemento.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/12d-boss-affix-armored-desktop.png" target="_blank"><img src="ui-review/12d-boss-affix-armored-desktop.png" alt="Chefe Couraçado" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Chefe Couraçado</span>
+                        <span class="d">Chefe de Natureza com afixo e os dois chips.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Barra de batalha, auto clique e roda de elementos</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/07-battle-bar-desktop.png" target="_blank"><img src="ui-review/07-battle-bar-desktop.png" alt="Barra sem Farmar chefe" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Barra sem Farmar chefe</span>
+                        <span class="d">O botão de auto clique ocupa a ponta livre da barra (centro em x 887 de cena).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/08-auto-click-window-desktop.png" target="_blank"><img src="ui-review/08-auto-click-window-desktop.png" alt="Janela do auto clique" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Janela do auto clique</span>
+                        <span class="d">Fica à esquerda da barra lateral e a ponta aponta para o botão (desvio de 4 px).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/09-wheel-desktop.png" target="_blank"><img src="ui-review/09-wheel-desktop.png" alt="Roda de elementos" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Roda de elementos</span>
+                        <span class="d">A regra cabe em duas linhas (168 e 150 px em uma caixa de 176 px).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="screen">
+            <h3>Mapa</h3>
+            <div class="shots">
+                <figure>
+                    <a href="ui-review/11-map-no-farm-desktop.png" target="_blank"><img src="ui-review/11-map-no-farm-desktop.png" alt="Mapa sem farm" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Mapa sem farm</span>
+                        <span class="d">Sem o botão Voltar à campanha.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10-map-farm-running-desktop.png" target="_blank"><img src="ui-review/10-map-farm-running-desktop.png" alt="Mapa com farm, campanha concluída" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Mapa com farm, campanha concluída</span>
+                        <span class="d">O botão fica ao lado do título, alinhado na vertical, a 120 px do grupo História.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10b-map-leave-hover-desktop.png" target="_blank"><img src="ui-review/10b-map-leave-hover-desktop.png" alt="Mouse sobre Voltar à campanha" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Mouse sobre Voltar à campanha</span>
+                        <span class="d">O ponteiro muda, mas o botão fica idêntico ao estado normal (filter: none).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10c-map-leave-pressed-desktop.png" target="_blank"><img src="ui-review/10c-map-leave-pressed-desktop.png" alt="Voltar à campanha pressionado" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Voltar à campanha pressionado</span>
+                        <span class="d">Nenhuma resposta visual ao pressionar.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #1</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10d-map-leave-focus-desktop.png" target="_blank"><img src="ui-review/10d-map-leave-focus-desktop.png" alt="Foco pelo teclado" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Foco pelo teclado</span>
+                        <span class="d">Contorno de foco visível.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10e-after-leaving-desktop.png" target="_blank"><img src="ui-review/10e-after-leaving-desktop.png" alt="Depois de voltar, campanha concluída" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Depois de voltar, campanha concluída</span>
+                        <span class="d">O Mapa fecha e a tela de capítulo concluído volta.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10f-map-chapter-3-farm-desktop.png" target="_blank"><img src="ui-review/10f-map-chapter-3-farm-desktop.png" alt="Mapa com farm no meio da campanha" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">Mapa com farm no meio da campanha</span>
+                        <span class="d">Três capítulos na linha; título, botão e História sem aperto.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="ui-review/10g-back-to-campaign-desktop.png" target="_blank"><img src="ui-review/10g-back-to-campaign-desktop.png" alt="De volta à campanha" loading="lazy"></a>
+                    <figcaption>
+                        <span class="t">De volta à campanha</span>
+                        <span class="d">O chefe do capítulo que o jogador tinha deixado recomeça com vida cheia.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Achados</h2>
+        <article class="finding">
+            <div>
+                <div class="top"><span class="chip sev-media">#1 · Média</span><strong>Voltar à campanha sem resposta ao mouse</strong></div>
+                <dl>
+                    <dt>Tela</dt><dd>Mapa durante um farm (1280×720)</dd>
+                    <dt>O que está errado</dt><dd>Com o mouse sobre o botão e com ele pressionado, o <code>filter</code> calculado é <code>none</code>: a imagem não muda. Os chips de capítulo e de História clareiam (<code>brightness(1.15)</code>) e escurecem (<code>brightness(0.9)</code>).</dd>
+                    <dt>Como deveria ficar</dt><dd>Acrescentar <code>.farm-leave:hover:not(:disabled) { filter: brightness(1.15); }</code> e <code>.farm-leave:active:not(:disabled) { filter: brightness(0.9); }</code>, ou incluir <code>.farm-leave</code> nas listas compartilhadas de hover e active, junto de <code>.auto-click-upgrade</code>.</dd>
+                    <dt>Arquivo</dt><dd><code>game/public/style.css</code> (regra <code>.farm-leave</code>)</dd>
+                </dl>
+            </div>
+            <a href="ui-review/10b-map-leave-hover-desktop.png" target="_blank"><img src="ui-review/10b-map-leave-hover-desktop.png" alt="Captura do achado #1"></a>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Sugestões</h2>
+        <ul class="checks">
+            <li><span class="mark">✦</span><span>Com lacaios, a linha de chips fica cerca de 28 px à direita do chip de alvo e da linha do inimigo (desalinhamento previsto no design para livrar o Lacaio 2). Se incomodar, empilhar os dois chips ou mover as três linhas juntas em uma próxima passada.</span></li>
+            <li><span class="mark">✦</span><span>O texto da regra da roda tem 9 px (já era assim). Com o “Ao contrário: x0,3” ele passa a carregar mais informação; 10 ou 11 px ajudariam, se a caixa permitir.</span></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Console e recursos</h2>
+        <p class="empty">Nenhum erro nem recurso faltando. Só avisos de desempenho do driver WebGL do navegador sem tela (GPU stall due to ReadPixels).</p>
+    </section>
+
+    <footer>Revisão do ui-artist · 2026-12-23</footer>
+</main>
+</body>
+</html>
