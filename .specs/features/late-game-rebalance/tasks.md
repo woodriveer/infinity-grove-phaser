@@ -580,7 +580,7 @@ Re-pin:
 
 ---
 
-#### T11: New scenarios of the feature [ ]
+#### T11: New scenarios of the feature [x]
 
 **Owner**: test-engineer
 **Goal**: Every player-visible rule of the spec has its own scenario in Chrome (LGR-01, LGR-02, LGR-03, LGR-06, LGR-07).
@@ -615,7 +615,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npx playwright test e2e/lateGameRebalance.spec.js`
 **Done when**:
 
-- [ ] The 16 scenarios pass (18 tests, with the three elements of case 3).
+- [x] The 16 scenarios pass (18 tests, with the three elements of case 3).
 
 **Commit**: `test(game): cover the late game rebalance in the browser`
 

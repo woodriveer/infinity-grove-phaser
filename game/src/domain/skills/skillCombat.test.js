@@ -1654,3 +1654,30 @@ describe('affixes', () => {
         expect(monster.health).toBe(999);
     });
 });
+
+//  Spec late-game-rebalance LGR-01 AC3: skills and ticks meet the same 0.3 as a click. PLAYER is FIRE, so WATER is its disadvantage.
+describe('a skill and a tick on a disadvantaged element (late-game-rebalance)', () => {
+    const water = () => monsterOf(1000, stats('WATER'));
+
+    it('lands Corte Dimensional as 15 x 0.3 = 4.5 on a WATER monster', () => {
+        const monster = water();
+
+        const result = use(combat(), monster, 'kael', 1);
+
+        expect(result.hits).toHaveLength(1);
+        expect(result.hits[0].damage).toBeCloseTo(4.5, 9);
+        expect(monster.health).toBeCloseTo(995.5, 9);
+    });
+
+    it('lands a tick of Tempestade Arcana as 2 x 0.3 = 0.6 on a WATER monster', () => {
+        const skills = combat();
+        const monster = water();
+
+        use(skills, monster, 'orina', 2);
+        const { hits } = skills.advance(1000, { monster });
+
+        expect(hits).toHaveLength(1);
+        expect(hits[0].damage).toBeCloseTo(0.6, 9);
+        expect(monster.health).toBeCloseTo(999.4, 9);
+    });
+});
