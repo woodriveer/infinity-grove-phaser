@@ -12,7 +12,7 @@ const PAIR = [ { element: LIGHT, glyph: '☀' }, { element: DARKNESS, glyph: '�
 const BADGE_RADIUS = 15;
 
 //  "x2", "x1,8": the multiplier as the player reads it
-const times = (value) => `x${String(value).replace('.', ',')}`;
+export const times = (value) => `x${String(value).replace('.', ',')}`;
 
 const badge = ({ element, glyph }, className = '') =>
 {
@@ -77,7 +77,7 @@ export const renderElementWheel = () =>
         el('div', 'wheel-title', 'Elementos'),
         triad,
         pair,
-        el('p', 'wheel-rule', `${ELEMENT_LABELS[FIRE]} vence ${ELEMENT_LABELS[NATURE]}, ${ELEMENT_LABELS[NATURE]} vence ${ELEMENT_LABELS[WATER]}, ${ELEMENT_LABELS[WATER]} vence ${ELEMENT_LABELS[FIRE]}: dano em dobro`)
+        el('p', 'wheel-rule', `${ELEMENT_LABELS[FIRE]} vence ${ELEMENT_LABELS[NATURE]}, ${ELEMENT_LABELS[NATURE]} vence ${ELEMENT_LABELS[WATER]}, ${ELEMENT_LABELS[WATER]} vence ${ELEMENT_LABELS[FIRE]}: ${times(elementMultiplier(FIRE, NATURE))}. Ao contrário: ${times(elementMultiplier(NATURE, FIRE))}`)
     );
 
     return wheel;

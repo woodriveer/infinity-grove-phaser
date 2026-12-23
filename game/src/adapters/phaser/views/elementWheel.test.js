@@ -29,6 +29,6 @@ describe('renderElementWheel', () => {
     it('carries the rule as a line of text', () => {
         const wheel = renderElementWheel();
 
-        expect(wheel.querySelector('.wheel-rule').textContent).toBe('Fogo vence Natureza, Natureza vence Água, Água vence Fogo: dano em dobro');
+        expect(wheel.querySelector('.wheel-rule').textContent).toBe('Fogo vence Natureza, Natureza vence Água, Água vence Fogo: x2. Ao contrário: x0,3');
     });
 });

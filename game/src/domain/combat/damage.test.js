@@ -141,8 +141,8 @@ describe('calculateDamage', () => {
         expect(calculateDamage({ defender: enemy('FIRE', 0, 100), random: always }).critical).toBe(false);
     });
 
-    it('does not round: defense 90 against a half-damage element deals 0.05', () => {
-        expect(calculateDamage({ defender: enemy('WATER', 90), random: never }).damage).toBeCloseTo(0.05, 10);
+    it('does not round: defense 90 against a disadvantaged element deals 0.03', () => {
+        expect(calculateDamage({ defender: enemy('WATER', 90), random: never }).damage).toBeCloseTo(0.03, 10);
     });
 
     it('combines element, defense and critical: darkness, defense 30, critical = 0.9 x 0.7 x 2', () => {
@@ -283,8 +283,8 @@ describe('calculateDamage with the darkness bonus of the staff', () => {
         expect(calculateDamage({ attacker: { ...staffer, darknessDamagePct: undefined }, defender: target('DARKNESS'), random: never }).damage).toBeCloseTo(9, 10);
     });
 
-    it('the bonus does nothing against WATER: 5', () => {
-        expect(calculateDamage({ attacker: staffer, defender: target('WATER'), random: never }).damage).toBeCloseTo(5, 10);
+    it('the bonus does nothing against WATER: 3', () => {
+        expect(calculateDamage({ attacker: staffer, defender: target('WATER'), random: never }).damage).toBeCloseTo(3, 10);
     });
 
     it('the bonus does nothing against LIGHT: 9', () => {

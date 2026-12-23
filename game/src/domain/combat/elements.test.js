@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { ELEMENTS, elementMultiplier, weaknessOf } from './elements';
+import { ELEMENTS, elementMultiplier, resistanceOf, weaknessOf } from './elements';
 
 //  The whole table of the spec, written out pair by pair: rows attack, columns defend
 //             FIRE  WATER NATURE LIGHT DARKNESS
 const TABLE = {
-    FIRE:     [ 1,   0.5,  2,     0.9,  0.9 ],
-    WATER:    [ 2,   1,    0.5,   0.9,  0.9 ],
-    NATURE:   [ 0.5, 2,    1,     0.9,  0.9 ],
+    FIRE:     [ 1,   0.3,  2,     0.9,  0.9 ],
+    WATER:    [ 2,   1,    0.3,   0.9,  0.9 ],
+    NATURE:   [ 0.3, 2,    1,     0.9,  0.9 ],
     LIGHT:    [ 1.8, 1.8,  1.8,   1,    0.9 ],
     DARKNESS: [ 1.8, 1.8,  1.8,   0.9,  1 ]
 };
@@ -62,5 +62,31 @@ describe('weaknessOf', () => {
 
     it('rejects an unknown element', () => {
         expect(() => weaknessOf('EARTH')).toThrow('Unknown element: EARTH');
+    });
+});
+
+describe('resistanceOf', () => {
+    it('FIRE resists NATURE', () => {
+        expect(resistanceOf('FIRE')).toBe('NATURE');
+    });
+
+    it('WATER resists FIRE', () => {
+        expect(resistanceOf('WATER')).toBe('FIRE');
+    });
+
+    it('NATURE resists WATER', () => {
+        expect(resistanceOf('NATURE')).toBe('WATER');
+    });
+
+    it('LIGHT resists no element', () => {
+        expect(resistanceOf('LIGHT')).toBeNull();
+    });
+
+    it('DARKNESS resists no element', () => {
+        expect(resistanceOf('DARKNESS')).toBeNull();
+    });
+
+    it('rejects an unknown element', () => {
+        expect(() => resistanceOf('EARTH')).toThrow('Unknown element: EARTH');
     });
 });

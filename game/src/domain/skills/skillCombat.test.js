@@ -1095,9 +1095,9 @@ describe('allyHit', () => {
         expect(land(boosted.skills, boosted.monster, ally())).toBeCloseTo(2, 9);
     });
 
-    it('E15: the leader\'s element decides: FIRE deals 4 and WATER deals 1 to a NATURE monster', () => {
+    it('E15: the leader\'s element decides: FIRE deals 4 and WATER deals 0.6 to a NATURE monster', () => {
         expect(land(combat(), monsterWith('NATURE', 0), ally(0, [], 1, 'FIRE'))).toBeCloseTo(4, 9);
-        expect(land(combat(), monsterWith('NATURE', 0), ally(0, [], 1, 'WATER'))).toBeCloseTo(1, 9);
+        expect(land(combat(), monsterWith('NATURE', 0), ally(0, [], 1, 'WATER'))).toBeCloseTo(0.6, 9);
     });
 
     it('an ally hit is never critical even when random returns 0', () => {

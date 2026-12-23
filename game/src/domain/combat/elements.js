@@ -1,5 +1,5 @@
 //  The element table of the game. Pure JavaScript: no Phaser.
-//  The triad fire > nature > water > fire hits for double and is hit for half; light and darkness hit each other for
+//  The triad fire > nature > water > fire hits for double and is hit for 30 %; light and darkness hit each other for
 //  90 %, hit the triad for 180 % and are hit by the triad for 90 %; an element against itself is neutral.
 export const FIRE = 'FIRE';
 export const WATER = 'WATER';
@@ -10,7 +10,7 @@ export const DARKNESS = 'DARKNESS';
 export const ELEMENTS = [ FIRE, WATER, NATURE, LIGHT, DARKNESS ];
 
 const STRONG = 2;
-const WEAK = 0.5;
+const WEAK = 0.3;
 const NEUTRAL = 1;
 const HOLY_DARK_VS_TRIAD = 1.8;
 const REDUCED = 0.9;
@@ -65,4 +65,12 @@ export const weaknessOf = (defender) =>
     requireElement(defender);
 
     return ELEMENTS.find((attacker) => elementMultiplier(attacker, defender) === STRONG) ?? null;
+};
+
+//  The element whose hit `defender` takes at 30 %, or null: LIGHT and DARKNESS resist no element (spec late-game-rebalance LGR-02)
+export const resistanceOf = (defender) =>
+{
+    requireElement(defender);
+
+    return ELEMENTS.find((attacker) => elementMultiplier(attacker, defender) === WEAK) ?? null;
 };

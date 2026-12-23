@@ -207,8 +207,8 @@ The tasks are written on the defaults. A row marked "no" waits for the owner.
 
 | Requirement | Story | Tasks | Status |
 | --- | --- | --- | --- |
-| LGR-01 | The wrong element hurts | T3, T9 | Pending |
-| LGR-02 | The enemy says what it is weak to | T3, T4, T10, T11 | Pending |
+| LGR-01 | The wrong element hurts | T3, T9 | Implementing |
+| LGR-02 | The enemy says what it is weak to | T3, T4, T10, T11 | Implementing |
 | LGR-03 | The hit shield counts clicks | T5, T9, T11 | Pending |
 | LGR-04 | Health follows strength (seed) | T1, T9 | Implementing |
 | LGR-05 | Health follows strength (stored rows) | T2 | Implementing |

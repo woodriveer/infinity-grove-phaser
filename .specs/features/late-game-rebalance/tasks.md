@@ -217,7 +217,7 @@ Re-pin:
 
 ### Phase 2: Game
 
-#### T3: Disadvantage deals 0.3 [ ]
+#### T3: Disadvantage deals 0.3 [x]
 
 **Owner**: game-dev
 **Goal**: A disadvantaged element deals 0.3, the domain can say which element a defender resists, and the wheel says both numbers (LGR-01; LGR-02 AC 6).
@@ -262,7 +262,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The six new cases and the re-pinned ones pass; no other test changed.
+- [x] The six new cases and the re-pinned ones pass; no other test changed.
 
 **Commit**: `feat(game): make a disadvantaged element deal 30 percent`
 

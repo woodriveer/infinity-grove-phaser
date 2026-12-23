@@ -2151,10 +2151,10 @@ describe('ClickerGame elements', () => {
         ctx.click();
 
         expect(ctx.texts[0].text).toBe('0');
-        expect(ctx.scene.monster.health).toBe(ctx.scene.monster.maxHealth - 0.05);
+        expect(ctx.scene.monster.health).toBe(ctx.scene.monster.maxHealth - 0.03);
     });
 
-    it('hits with the element of the leader: nature on a fire monster deals half, water deals double', async () => {
+    it('hits with the element of the leader: nature on a fire monster deals 0.3, water deals double', async () => {
         const asLeader = (element) => ({
             leaderId: 'kael',
             heroes: [ { ...heroEntry('kael', { 0: 1 }), element }, heroEntry('lyra'), heroEntry('orina') ]
@@ -2165,7 +2165,7 @@ describe('ClickerGame elements', () => {
         nature.click();
         water.click();
 
-        expect(nature.scene.monster.health).toBe(nature.scene.monster.maxHealth - 0.5);
+        expect(nature.scene.monster.health).toBe(nature.scene.monster.maxHealth - 0.3);
         expect(water.scene.monster.health).toBe(water.scene.monster.maxHealth - 2);
     });
 
@@ -5836,7 +5836,7 @@ describe('ClickerGame hero team', () => {
     });
 
     it('a leader change switches the element of the next team strike', async () => {
-        //  The task text says WATER, but WATER beats FIRE (x2); NATURE against FIRE is the half hit the spec reads as 1
+        //  The task text says WATER, but WATER beats FIRE (x2); NATURE against FIRE is the disadvantaged hit, 0.6 of 2
         const payload = teamHeroes([ 'lyra', null, null, null ]);
         const heroes = { ...payload, heroes: payload.heroes.map((hero) => (hero.id === 'orina' ? { ...hero, element: 'NATURE' } : hero)) };
         const ctx = await open([ 'lyra', null, null, null ], { heroes });
@@ -5849,7 +5849,7 @@ describe('ClickerGame hero team', () => {
         await ctx.scene.heroes.setLeader('orina');
         team(ctx);
 
-        expect(ctx.scene.monster.health).toBe(7);
+        expect(ctx.scene.monster.health).toBe(7.4);
     });
 
     it('an ally that equips a piece hits with it on the next team strike', async () => {
@@ -7622,8 +7622,8 @@ describe('ClickerGame hit effects (spec hit-effects)', () => {
         ctx.dice.value = 0;
         ctx.click();
 
-        //  Two critical hits (orange); Nature against the default Fire monster is resisted, so each shows 1, not the 2 of a Fire leader
-        expect(ctx.texts.map((text) => [ text.text, text.style.color ])).toEqual([ [ '1', '#ff8a1f' ], [ '1', '#ff8a1f' ] ]);
+        //  Two critical hits (orange); Nature against the default Fire monster is resisted, so each shows 0.6, not the 2 of a Fire leader
+        expect(ctx.texts.map((text) => [ text.text, text.style.color ])).toEqual([ [ '0.6', '#ff8a1f' ], [ '0.6', '#ff8a1f' ] ]);
         expect(fx(ctx).play.mock.calls.map(([ element ]) => element)).toEqual([ 'NATURE' ]);
         expect(fx(ctx).recoil).toHaveBeenCalledTimes(1);
     });
