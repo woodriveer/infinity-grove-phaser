@@ -889,7 +889,7 @@ test.describe('Grove theme', () => {
     });
 
     //  One game per start: a second start on the same page would find the saved session of yan
-    for (const [ element, text, weak ] of [ [ 'FIRE', 'Fraco: Água', 'WATER' ], [ 'WATER', 'Fraco: Natureza', 'NATURE' ], [ 'NATURE', 'Fraco: Fogo', 'FIRE' ] ])
+    for (const [ element, text, weak ] of [ [ 'FIRE', 'Fraco contra Água x2', 'WATER' ], [ 'WATER', 'Fraco contra Natureza x2', 'NATURE' ], [ 'NATURE', 'Fraco contra Fogo x2', 'FIRE' ] ])
     {
         test(`shows ${text} for the ${element} enemy`, async ({ page }) => {
             await startAs(page, { monster: bare(element) });
@@ -909,13 +909,15 @@ test.describe('Grove theme', () => {
 
             await expect(page.getByTestId('weak-chip')).toBeHidden();
             await expect(page.getByTestId('weak-chip')).toHaveText('');
+            await expect(page.getByTestId('resist-chip')).toBeHidden();
+            await expect(page.getByTestId('resist-chip')).toHaveText('');
         });
     }
 
-    //  UIR-08 AC6: the chip is centred on the enemy line within 1 scene px, its bottom at or above the line's top, inside the .hud-enemy
+    //  UIR-08 AC6 and LGR-02 AC1: the row of the two chips is centred on the enemy line within 1 scene px, its bottom at or above the line's top, inside the .hud-enemy
     for (const element of [ 'FIRE', 'WATER', 'NATURE' ])
     {
-        test(`centres the weak chip of the ${element} enemy over the enemy line within 1 scene px`, async ({ page }) => {
+        test(`centres the element chips of the ${element} enemy over the enemy line within 1 scene px`, async ({ page }) => {
             await startAs(page, { monster: bare(element) });
             const canvas = await canvasBox(page);
             const toScene = (box) => ({
@@ -924,26 +926,30 @@ test.describe('Grove theme', () => {
                 width: (box.width * 1024) / canvas.width,
                 height: (box.height * 768) / canvas.height
             });
-            const chip = toScene(await page.getByTestId('weak-chip').boundingBox());
+            const chip = toScene(await page.getByTestId('element-matchup').boundingBox());
             const line = toScene(await page.locator('.enemy-stats').boundingBox());
 
             expect(Math.abs(chip.x + chip.width / 2 - (line.x + line.width / 2))).toBeLessThanOrEqual(1);
             expect(chip.y + chip.height).toBeLessThanOrEqual(line.y);
             expect(await page.locator('.hud-enemy [data-testid="weak-chip"]').count()).toBe(1);
-            //  UIR-08 AC6: the chip renders as a dark chip, the recipe of UIR-07 AC18
-            await expectStyle(page.getByTestId('weak-chip'), {
-                'background-color': 'rgba(28, 18, 12, 0.85)',
-                'border-top-width': '1px',
-                'border-top-style': 'solid',
-                'border-top-color': 'rgb(176, 122, 58)',
-                color: 'rgb(244, 230, 200)'
-            });
+            expect(await page.locator('.hud-enemy [data-testid="resist-chip"]').count()).toBe(1);
+            //  UIR-08 AC6: each chip renders as a dark chip, the recipe of UIR-07 AC18; the border is green for the weakness and red for the resistance
+            for (const [ id, border ] of [ [ 'weak-chip', 'rgb(122, 199, 79)' ], [ 'resist-chip', 'rgb(214, 69, 65)' ] ])
+            {
+                await expectStyle(page.getByTestId(id), {
+                    'background-color': 'rgba(28, 18, 12, 0.85)',
+                    'border-top-width': '1px',
+                    'border-top-style': 'solid',
+                    'border-top-color': border,
+                    color: 'rgb(244, 230, 200)'
+                });
+            }
         });
     }
 
-    test('keeps the weak chip and the enemy line clear of the bar and the rail', async ({ page }) => {
+    test('keeps the element chips and the enemy line clear of the bar and the rail', async ({ page }) => {
         await startAs(page, { monster: bare('FIRE') });
-        const chip = await page.getByTestId('weak-chip').boundingBox();
+        const chip = await page.getByTestId('element-matchup').boundingBox();
         const line = await page.locator('.enemy-stats').boundingBox();
         const bar = await page.locator('.battle-bar').boundingBox();
         const rail = await page.locator('.hero-hud').boundingBox();
@@ -1148,7 +1154,7 @@ test.describe('Grove theme', () => {
         const centre = ((box.x + box.width / 2 - canvas.x) * 1024) / canvas.width;
 
         expect(inside(box, bar)).toBe(true);
-        expect(Math.abs(centre - 867)).toBeLessThanOrEqual(1.5);
+        expect(Math.abs(centre - 887)).toBeLessThanOrEqual(1.5);
 
         const monsterCentre = sceneX(canvas, 670);
 
@@ -1403,12 +1409,11 @@ test.describe('Grove theme', () => {
         const boxes = {
             skills: await page.locator('.skill-bar-host').boundingBox(),
             autoClick: await page.locator('.hud-auto-click').boundingBox(),
-            farm: await page.locator('.hud-farm').boundingBox(),
             leader: await page.getByTestId('leader-card').boundingBox(),
             rail: await page.locator('.hero-hud').boundingBox(),
             bar: await page.locator('.battle-bar').boundingBox()
         };
-        const names = [ 'skills', 'autoClick', 'farm', 'leader' ];
+        const names = [ 'skills', 'autoClick', 'leader' ];
 
         for (const name of names)
         {
@@ -1428,17 +1433,18 @@ test.describe('Grove theme', () => {
         expect(popover.x + popover.width).toBeLessThan(boxes.rail.x);
     });
 
-    test('places the skill bar, the auto click and the farm button at their scene ranges', async ({ page }) => {
+    test('places the skill bar and the auto click at their scene ranges', async ({ page }) => {
         await startAs(page, { progress: { chapter: 2 } });
         const canvas = await canvasBox(page);
 
-        for (const [ selector, from, to ] of [ [ '.skill-bar-host', 313, 787 ], [ '.hud-auto-click', 827, 907 ], [ '.hud-farm', 911, 991 ] ])
+        for (const [ selector, from, to ] of [ [ '.skill-bar-host', 313, 787 ], [ '.hud-auto-click', 847, 927 ] ])
         {
             const span = sceneSpan(canvas, await page.locator(selector).boundingBox());
 
             expect(Math.abs(span.from - from)).toBeLessThanOrEqual(1);
             expect(Math.abs(span.to - to)).toBeLessThanOrEqual(1);
         }
+        await expect(page.locator('.hud-farm')).toHaveCount(0);
     });
 
     test('keeps the leader card, the bar and the rail at their scene boxes', async ({ page }) => {
@@ -1467,23 +1473,6 @@ test.describe('Grove theme', () => {
         expect(Math.abs(sceneY(rail).from - 131)).toBeLessThanOrEqual(1);
         expect(Math.abs(sceneY(rail).to - 609)).toBeLessThanOrEqual(1);
         expect(sceneY(rail).to).toBeLessThanOrEqual(609);
-    });
-
-    test('draws the farm switch as a round skull button with an ember ring when on', async ({ page }) => {
-        await startAs(page, {});
-        const farm = page.locator('.farm-toggle input');
-
-        expect(await farm.evaluate((node) => [ node.offsetWidth, node.offsetHeight ])).toEqual([ 56, 56 ]);
-        await expectStyle(farm, { 'background-color': 'rgb(43, 29, 20)', 'border-top-width': '3px', 'border-top-style': 'solid', 'border-top-color': 'rgb(176, 122, 58)' });
-        expect(await farm.evaluate((node) => getComputedStyle(node).backgroundImage)).toContain('data:image/svg+xml');
-        //  UIR-11 AC30: the skull is drawn in rgb(224, 180, 90), #e0b45a
-        expect(await farm.evaluate((node) => getComputedStyle(node).backgroundImage)).toContain('%23e0b45a');
-        await expectStyle(page.locator('.farm-toggle'), { 'font-size': '12px', 'font-family': expect.stringMatching(/Figtree/), 'font-weight': '700', color: 'rgb(42, 26, 16)' });
-        await expect(page.locator('.farm-toggle')).toContainText('Farmar chefe');
-
-        await farm.evaluate((node) => { node.checked = true; });
-        await expectStyle(farm, { 'border-top-color': 'rgb(232, 116, 42)' });
-        expect(await farm.evaluate((node) => getComputedStyle(node).boxShadow)).toContain('rgba(232, 116, 42, 0.75) 0px 0px 12px 2px');
     });
 
     test('keeps the focus on the switch when the window re-renders', async ({ page }) => {
@@ -1791,7 +1780,7 @@ test.describe('Grove theme', () => {
         for (let i = 0; i < 3; i++) { await menu.canvas.click(); }
         await expect(page.getByTestId('combo-hud')).toBeVisible();
         await expect(page.locator('.boss-timer')).toBeVisible();
-        await expect(page.getByTestId('weak-chip')).toHaveText('Fraco: Água');
+        await expect(page.getByTestId('weak-chip')).toHaveText('Fraco contra Água x2');
 
         //  One read of every box: the combo hides after a short while, so the boxes are taken in the same synchronous step
         const { canvas, boxes } = await page.evaluate(() => {

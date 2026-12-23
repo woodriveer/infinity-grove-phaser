@@ -296,24 +296,6 @@ test.describe('The combat HUD in Portuguese', () => {
             await expect(page.locator('.tag-element')).toHaveAttribute('data-element', element);
         });
     }
-
-    test('the farm switch label reads Farmar chefe on one line', async ({ page }) => {
-        await startFight(page);
-        const label = page.locator('.farm-toggle');
-
-        await expect(label).toBeVisible();
-        expect(await label.evaluate((node) => node.textContent.trim())).toBe('Farmar chefe');
-
-        //  The rectangles of the label's text sit on one line
-        const lines = await label.evaluate((node) => {
-            const range = document.createRange();
-
-            range.selectNodeContents(node.lastChild);
-            return new Set([ ...range.getClientRects() ].map((rect) => Math.round(rect.top))).size;
-        });
-
-        expect(lines).toBe(1);
-    });
 });
 
 test.describe('The pause menu in Portuguese', () => {

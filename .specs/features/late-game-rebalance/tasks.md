@@ -540,7 +540,7 @@ Re-pin:
 
 ---
 
-#### T10: Re-pin the HUD e2e [ ]
+#### T10: Re-pin the HUD e2e [x]
 
 **Owner**: test-engineer
 **Goal**: The HUD scenarios hold the two chips, the bar without the switch and the farm without it (LGR-02, LGR-06).
@@ -574,7 +574,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npx playwright test e2e/<one file>`, each of the four files in turn
 **Done when**:
 
-- [ ] The four files pass; `git grep -n "farm-toggle\|Farmar chefe\|Fraco: " game/e2e game/ui-review` prints nothing.
+- [x] The four files pass; `git grep -n "farm-toggle\|Farmar chefe\|Fraco: " game/e2e game/ui-review` prints nothing.
 
 **Commit**: `test(game): re-pin the HUD scenarios to the chips and the bar`
 

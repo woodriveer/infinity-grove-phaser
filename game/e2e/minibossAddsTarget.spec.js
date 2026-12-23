@@ -370,7 +370,7 @@ test.describe('Miniboss target', () => {
                     paddingBottom: style.paddingBottom, paddingLeft: style.paddingLeft, fontFamily: style.fontFamily, color: style.color, background: style.backgroundColor
                 },
                 resolved,
-                boxes: { chip: toScene(chip), weak: toScene(document.querySelector('[data-testid="weak-chip"]')), stats: toScene(document.querySelector('.enemy-stats')) }
+                boxes: { chip: toScene(chip), weak: toScene(document.querySelector('[data-testid="weak-chip"]')), resist: toScene(document.querySelector('[data-testid="resist-chip"]')), stats: toScene(document.querySelector('.enemy-stats')) }
             };
         });
         const clear = (box) => box.left >= 535 || box.right <= 425 || box.bottom <= 477.5 || box.top >= 602.5;
@@ -399,6 +399,11 @@ test.describe('Miniboss target', () => {
             expect(boxes.chip.bottom - boxes.chip.top).toBeGreaterThan(0);
             expect(clear(boxes.chip), `target chip ${JSON.stringify(boxes.chip)}`).toBe(true);
             expect(clear(boxes.weak), `weak chip ${JSON.stringify(boxes.weak)}`).toBe(true);
+            expect(clear(boxes.resist), `resist chip ${JSON.stringify(boxes.resist)}`).toBe(true);
+            //  LGR-02 AC5: the row of the two chips stays between the second add (x 535) and the hero rail (x 907)
+            expect(boxes.resist.bottom - boxes.resist.top).toBeGreaterThan(0);
+            expect(boxes.weak.left).toBeGreaterThanOrEqual(535);
+            expect(boxes.resist.right).toBeLessThan(907);
             expect(clear(boxes.stats), `enemy stats ${JSON.stringify(boxes.stats)}`).toBe(true);
             expect(boxes.stats.bottom).toBeLessThan(624);
         }
