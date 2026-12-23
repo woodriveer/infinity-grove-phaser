@@ -451,7 +451,7 @@ Re-pin:
 
 ### Phase 3: UI review
 
-#### T8: Review the changed screens [ ]
+#### T8: Review the changed screens [x]
 
 **Owner**: ui-artist
 **Goal**: The chips, the wheel, the battle bar and the Mapa button are readable, clear of each other and on style (LGR-02, LGR-06, LGR-07).
@@ -471,8 +471,8 @@ Re-pin:
 **Gate**: `cd game && npm run ui:shots -- lateGameRebalance`
 **Done when**:
 
-- [ ] `ui-review.html` has every shot and the verdict APROVADO.
-- [ ] It answers these points: do two chips read as "weak to" and "resists" without the colour; does the row keep clear of `Lacaio 2`, the monster's feet and the rail; does the wheel rule fit in two lines; does the auto click button look centred and does the tail of its window point at it; does `Voltar à campanha` keep clear of the História chips.
+- [x] `ui-review.html` has every shot and the verdict APROVADO.
+- [x] It answers these points: do two chips read as "weak to" and "resists" without the colour; does the row keep clear of `Lacaio 2`, the monster's feet and the rail; does the wheel rule fit in two lines; does the auto click button look centred and does the tail of its window point at it; does `Voltar à campanha` keep clear of the História chips.
 
 **Commit**: `docs(ui): review the late game rebalance screens`
 

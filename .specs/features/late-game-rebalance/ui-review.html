@@ -107,17 +107,17 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
             <div>
                 <h1>Late Game Rebalance</h1>
                 <div class="meta">
-                    <code>.specs/features/late-game-rebalance</code> · commits <code>996b65da..d09b34f1</code> · 2026-12-23 · local, Chromium do Playwright com backend falso
+                    <code>.specs/features/late-game-rebalance</code> · commits <code>996b65da..616e4daa</code> · 2026-12-23 · local, Chromium do Playwright com backend falso
                 </div>
             </div>
-            <span class="chip verdict changes">MUDANÇAS PEDIDAS</span>
+            <span class="chip verdict ok">APROVADO</span>
         </div>
-        <p style="margin-top:16px">Os chips, a roda, a barra de batalha e a posição do novo botão do Mapa estão corretos e legíveis. A única pendência é o botão <strong>Voltar à campanha</strong>, que não reage ao mouse nem ao clique, ao contrário dos outros botões do Mapa. É um ajuste de CSS de poucas linhas.</p>
+        <p style="margin-top:16px">Os chips, a roda, a barra de batalha e o botão <strong>Voltar à campanha</strong> estão corretos, legíveis e no estilo do jogo. O único achado da primeira passada (botão sem resposta ao mouse e ao clique) foi corrigido em <code>616e4daa</code>: medido agora <code>brightness(1.15)</code> com o mouse em cima e <code>brightness(0.9)</code> pressionado.</p>
         <div class="stats">
             <div class="stat"><div class="n">23</div><div class="l">telas e estados verificados</div></div>
             <div class="stat"><div class="n">23</div><div class="l">capturas (desktop)</div></div>
             <div class="stat"><div class="n">0</div><div class="l">achados de severidade alta</div></div>
-            <div class="stat"><div class="n">1</div><div class="l">achados médios e baixos</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">achados médios e baixos</div></div>
         </div>
     </section>
 
@@ -307,16 +307,16 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
                     <a href="ui-review/10b-map-leave-hover-desktop.png" target="_blank"><img src="ui-review/10b-map-leave-hover-desktop.png" alt="Mouse sobre Voltar à campanha" loading="lazy"></a>
                     <figcaption>
                         <span class="t">Mouse sobre Voltar à campanha</span>
-                        <span class="d">O ponteiro muda, mas o botão fica idêntico ao estado normal (filter: none).</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #1</span></span>
+                        <span class="d">O botão clareia (brightness(1.15)) e o ponteiro vira mão.</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
                     <a href="ui-review/10c-map-leave-pressed-desktop.png" target="_blank"><img src="ui-review/10c-map-leave-pressed-desktop.png" alt="Voltar à campanha pressionado" loading="lazy"></a>
                     <figcaption>
                         <span class="t">Voltar à campanha pressionado</span>
-                        <span class="d">Nenhuma resposta visual ao pressionar.</span>
-                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip sev-media">achado #1</span></span>
+                        <span class="d">O botão escurece (brightness(0.9)).</span>
+                        <span class="tags"><span class="chip vp">Desktop 1280×720</span><span class="chip ok">ok</span></span>
                     </figcaption>
                 </figure>
                 <figure>
@@ -357,18 +357,7 @@ footer { color: var(--sage-soft); text-align: center; font-size: 13px; opacity: 
 
     <section class="panel">
         <h2>Achados</h2>
-        <article class="finding">
-            <div>
-                <div class="top"><span class="chip sev-media">#1 · Média</span><strong>Voltar à campanha sem resposta ao mouse</strong></div>
-                <dl>
-                    <dt>Tela</dt><dd>Mapa durante um farm (1280×720)</dd>
-                    <dt>O que está errado</dt><dd>Com o mouse sobre o botão e com ele pressionado, o <code>filter</code> calculado é <code>none</code>: a imagem não muda. Os chips de capítulo e de História clareiam (<code>brightness(1.15)</code>) e escurecem (<code>brightness(0.9)</code>).</dd>
-                    <dt>Como deveria ficar</dt><dd>Acrescentar <code>.farm-leave:hover:not(:disabled) { filter: brightness(1.15); }</code> e <code>.farm-leave:active:not(:disabled) { filter: brightness(0.9); }</code>, ou incluir <code>.farm-leave</code> nas listas compartilhadas de hover e active, junto de <code>.auto-click-upgrade</code>.</dd>
-                    <dt>Arquivo</dt><dd><code>game/public/style.css</code> (regra <code>.farm-leave</code>)</dd>
-                </dl>
-            </div>
-            <a href="ui-review/10b-map-leave-hover-desktop.png" target="_blank"><img src="ui-review/10b-map-leave-hover-desktop.png" alt="Captura do achado #1"></a>
-        </article>
+        <p class="empty">Nenhum achado.</p>
     </section>
 
     <section class="panel">
