@@ -2738,6 +2738,41 @@ describe('ClickerGame farm mode', () => {
         expect(ctx.scene.farmBoss).toBeNull();
     });
 
+    it('Voltar à campanha brings the campaign encounter back and reports nothing', async () => {
+        const ctx = await createScene({ start: progress(4, 'PHASE', 2) });
+
+        farmGateway.get.mockResolvedValue({ bosses: [ 1, 2, 3 ].map((stage) => ({ kind: 'MINIBOSS', stage })), chapterBossWinsLeft: 10 });
+        ctx.click();
+        ctx.scene.startFarm(miniboss);
+        ctx.click();
+        testid(ctx, 'hud-farm').click();
+        await flush();
+
+        testid(ctx, 'farm-leave').click();
+
+        expect(ctx.scene.heroUi.isOpen).toBe(false);
+        expect(ctx.scene.farmBoss).toBeNull();
+        expect(label(ctx)).toBe('Estágio 4/10  Fase 2/5');
+        expect(ctx.scene.monster.health).toBe(ctx.scene.monster.maxHealth);
+        expect(campaignGateway.report).not.toHaveBeenCalled();
+        expect(farmGateway.win).not.toHaveBeenCalled();
+    });
+
+    it('a stale Voltar à campanha does nothing once the farm has ended', async () => {
+        const ctx = await createScene({ start: midCampaign() });
+
+        ctx.click();
+
+        const monster = ctx.scene.monster;
+        const health = monster.health;
+
+        ctx.scene.heroUi.hooks.leaveFarm();
+
+        expect(health).toBeLessThan(monster.maxHealth);
+        expect(ctx.scene.monster).toBe(monster);
+        expect(ctx.scene.monster.health).toBe(health);
+    });
+
     it('stops the fade of the old monster so the next fight is visible', async () => {
         const ctx = await createScene({ start: midCampaign() });
 

@@ -658,6 +658,9 @@ export class ClickerGame extends Scene
             rankings: this.rankings,
             walletCopper: () => walletCopper(this.wallet.display()),
             startFarm: (boss) => this.startFarm(boss),
+            farming: () => this.farmBoss !== null,
+            //  A farm that ended by itself while the Mapa stayed open leaves nothing to leave
+            leaveFarm: () => { if (this.farmBoss) { this.leaveFarm(); } },
             useSkill: (slot) => this.useSkill(slot),
             skillState: (slot) => this.skillState(slot),
             mapPosition: () => this.session.mapPosition(),

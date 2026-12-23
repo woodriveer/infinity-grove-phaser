@@ -102,7 +102,7 @@ const NOTICE_HTML = '<div class="hud-box hud-notice"><div class="card-notice" da
 //    stories() -> [{ id, label }] the scenes the Mapa lists (optional); playStory(id) plays one over the open Mapa (optional).
 export class HeroUi
 {
-    constructor (scene, { heroes, equipment, talents, farm, rankings = null, startFarm, walletCopper, useSkill, skillState, mapPosition, stories, playStory })
+    constructor (scene, { heroes, equipment, talents, farm, rankings = null, startFarm, farming, leaveFarm, walletCopper, useSkill, skillState, mapPosition, stories, playStory })
     {
         this.scene = scene;
         this.heroes = heroes;
@@ -122,7 +122,7 @@ export class HeroUi
         this.farm = farm;
         this.rankings = rankings;
         this.rankingLoading = false;
-        this.hooks = { startFarm, walletCopper, useSkill, skillState, mapPosition, stories, playStory };
+        this.hooks = { startFarm, farming, leaveFarm, walletCopper, useSkill, skillState, mapPosition, stories, playStory };
         this.open = false;
         this.view = 0;
         this.noticeId = 0;
@@ -1188,6 +1188,7 @@ export class HeroUi
             onChapter: (chapter) => this.selectFarmChapter(chapter),
             stories: this.hooks.stories?.() ?? [],
             onStory: (id) => this.hooks.playStory?.(id),
+            onLeave: this.hooks.farming?.() ? () => { this.close(); this.hooks.leaveFarm(); } : null,
             onPick: (boss) =>
             {
                 this.close();

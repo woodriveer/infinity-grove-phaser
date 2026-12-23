@@ -411,7 +411,7 @@ Re-pin:
 
 ---
 
-#### T7: Go back to the campaign from the Mapa [ ]
+#### T7: Go back to the campaign from the Mapa [x]
 
 **Owner**: game-dev
 **Goal**: While a farm fight runs, the Mapa shows `Voltar à campanha`, which ends the farm (LGR-07).
@@ -443,7 +443,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The 5 cases pass and every existing case of the three files passes unchanged.
+- [x] The 5 cases pass and every existing case of the three files passes unchanged, except two of `views/farmView.test.js` re-pinned from `farm-map-title` to `farm-head` because the title now sits in the head row: `the row sits between the title and the map` and `sits right after the map title`. Both also assert that `farm-map-title` is inside `farm-head`.
 
 **Commit**: `feat(game): add a way back to the campaign in the Mapa`
 

@@ -213,7 +213,7 @@ The tasks are written on the defaults. A row marked "no" waits for the owner.
 | LGR-04 | Health follows strength (seed) | T1, T9 | Implementing |
 | LGR-05 | Health follows strength (stored rows) | T2 | Implementing |
 | LGR-06 | One way to farm (switch removed) | T6, T10, T11 | Implementing |
-| LGR-07 | One way to farm (back to the campaign) | T7, T11 | Pending |
+| LGR-07 | One way to farm (back to the campaign) | T7, T11 | Implementing |
 
 ## Success Criteria
 

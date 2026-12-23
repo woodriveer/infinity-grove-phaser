@@ -224,8 +224,10 @@ describe('renderFarm', () => {
             const withBosses = show(minibosses(1), 10, { chapters: [ 1, 2 ], chapter: 2, currentChapter: 2 });
             const empty = show([], 10, { chapters: [ 1, 2 ], chapter: 2, currentChapter: 2 });
 
-            expect([ ...withBosses.children ].map((child) => child.className)).toEqual([ 'farm-map-title', 'farm-chapters', 'farm-map' ]);
-            expect([ ...empty.children ].map((child) => child.className)).toEqual([ 'farm-map-title', 'farm-chapters', 'hero-empty', 'farm-map' ]);
+            expect([ ...withBosses.children ].map((child) => child.className)).toEqual([ 'farm-head', 'farm-chapters', 'farm-map' ]);
+            expect([ ...empty.children ].map((child) => child.className)).toEqual([ 'farm-head', 'farm-chapters', 'hero-empty', 'farm-map' ]);
+            expect(find(withBosses, 'farm-map-title').parentElement.className).toBe('farm-head');
+            expect(find(empty, 'farm-map-title').parentElement.className).toBe('farm-head');
         });
 
         it('the map of an earlier chapter is titled with that chapter and every stop is defeated', () => {
@@ -265,7 +267,8 @@ describe('renderFarm: the História group', () => {
     it('sits right after the map title', () => {
         const screen = show(undefined, undefined, { stories: STORIES });
 
-        expect([ ...screen.children ].map((child) => child.className).slice(0, 2)).toEqual([ 'farm-map-title', 'farm-story' ]);
+        expect([ ...screen.children ].map((child) => child.className).slice(0, 2)).toEqual([ 'farm-head', 'farm-story' ]);
+        expect(find(screen, 'farm-map-title').parentElement.className).toBe('farm-head');
     });
 
     it('a chip click calls onStory with the scene id and picks no boss', () => {
@@ -295,5 +298,26 @@ describe('renderFarm: the História group', () => {
 
     it('shows no group without stories', () => {
         expect(find(show(), 'farm-story')).toBeNull();
+    });
+});
+
+describe('renderFarm: Voltar à campanha', () => {
+    it('shows Voltar à campanha beside the title and calls onLeave', () => {
+        const onLeave = vi.fn();
+        const onPick = vi.fn();
+        const screen = renderFarm(minibosses(1, 2, 3), 10, { onPick, map: AT_STAGE_4, onLeave });
+        const button = find(screen, 'farm-leave');
+
+        expect(button.textContent).toBe('Voltar à campanha');
+        expect(button.parentElement.querySelector('[data-testid="farm-map-title"]')).not.toBeNull();
+
+        button.click();
+
+        expect(onLeave).toHaveBeenCalledTimes(1);
+        expect(onPick).not.toHaveBeenCalled();
+    });
+
+    it('shows no Voltar à campanha without onLeave', () => {
+        expect(find(show(), 'farm-leave')).toBeNull();
     });
 });

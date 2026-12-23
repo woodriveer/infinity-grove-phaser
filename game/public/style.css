@@ -3174,6 +3174,28 @@ body.piece-dragging .piece-tooltip {
     gap: 12px;
 }
 
+/* The map title and, while a farm fight runs, Voltar à campanha right of it (spec late-game-rebalance LGR-07) */
+.farm-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 30px;
+}
+
+.farm-leave {
+    padding: 4px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--gold-400);
+    border-radius: 999px;
+    background: var(--btn-primary-bg);
+    background-color: var(--ember-700);
+    color: var(--parchment-100);
+    box-shadow: var(--btn-shadow);
+    cursor: pointer;
+}
+
 .farm-map-title {
     margin: 0;
     font-family: var(--font-heading);

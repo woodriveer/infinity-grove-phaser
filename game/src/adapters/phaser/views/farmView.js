@@ -103,7 +103,8 @@ const renderStories = (stories, onStory) =>
 //  `chapters` (the chapters the player may pick) and `chapter` (the shown one) draw the chapter row when there are two or more, with
 //  `currentChapter` (the campaign's own) marked, `busy` disabling it and `onChapter(n)` choosing another chapter.
 //  `stories` ([{ id, label }]) draws the História group right after the title when it has one or more, `onStory(id)` playing one.
-export const renderFarm = (bosses, winsLeft, { onPick, map, chapters = [], chapter = null, currentChapter = null, busy = false, onChapter = () => {}, stories = [], onStory = () => {} }) =>
+//  `onLeave`, given while a farm fight runs, draws `Voltar à campanha` beside the title (spec late-game-rebalance LGR-07).
+export const renderFarm = (bosses, winsLeft, { onPick, map, chapters = [], chapter = null, currentChapter = null, busy = false, onChapter = () => {}, stories = [], onStory = () => {}, onLeave = null }) =>
 {
     const screen = el('div', 'farm-screen', '', { testid: 'farm-screen' });
     const board = el('div', 'farm-map', '', { testid: 'farm-map' });
@@ -135,7 +136,19 @@ export const renderFarm = (bosses, winsLeft, { onPick, map, chapters = [], chapt
         }
     });
 
-    screen.append(el('h3', 'farm-map-title', `Caminho do Capítulo ${map.chapter}`, { testid: 'farm-map-title' }));
+    const head = el('div', 'farm-head');
+
+    head.append(el('h3', 'farm-map-title', `Caminho do Capítulo ${map.chapter}`, { testid: 'farm-map-title' }));
+
+    if (typeof onLeave === 'function')
+    {
+        const leave = el('button', 'farm-leave', 'Voltar à campanha', { type: 'button', testid: 'farm-leave' });
+
+        leave.addEventListener('click', () => onLeave());
+        head.append(leave);
+    }
+
+    screen.append(head);
 
     if (stories.length >= 1)
     {

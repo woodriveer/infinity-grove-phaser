@@ -708,6 +708,30 @@ describe('HeroUi Mapa', () => {
         expect(ctx.ui.isOpen).toBe(false);
     });
 
+    it('Voltar à campanha closes the Mapa and leaves the farm', async () => {
+        const ctx = createUi();
+        const leaveFarm = vi.fn();
+
+        Object.assign(ctx.ui.hooks, { farming: () => true, leaveFarm });
+        await open(ctx, 'farm');
+
+        ctx.testid('farm-leave').click();
+
+        expect(ctx.ui.isOpen).toBe(false);
+        expect(leaveFarm).toHaveBeenCalledTimes(1);
+        expect(ctx.hooks.startFarm).not.toHaveBeenCalled();
+    });
+
+    it('the Mapa has no Voltar à campanha while no farm runs', async () => {
+        const ctx = createUi();
+
+        Object.assign(ctx.ui.hooks, { farming: () => false, leaveFarm: vi.fn() });
+        await open(ctx, 'farm');
+
+        expect(ctx.testid('farm-map-title')).not.toBeNull();
+        expect(ctx.testid('farm-leave')).toBeNull();
+    });
+
     it('shows an error line when the farm state cannot be loaded', async () => {
         const ctx = createUi({ farmGet: new ApiError('Cannot reach the server. Try again later.') });
 
