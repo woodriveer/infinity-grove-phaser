@@ -317,7 +317,7 @@ Re-pin:
 
 ---
 
-#### T5: The hit shield counts clicks [ ]
+#### T5: The hit shield counts clicks [x]
 
 **Owner**: game-dev
 **Goal**: Only the first hit of a click spends a charge; every other strike deals 0 while charges are left (LGR-03).
@@ -362,7 +362,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The 7 new cases and the re-pinned ones pass.
+- [x] The 7 new cases and the re-pinned ones pass.
 
 **Commit**: `feat(game): spend one shield charge per click`
 

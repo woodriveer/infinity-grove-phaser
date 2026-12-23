@@ -260,8 +260,8 @@ describe('land', () => {
 
         monster.affix = new AffixState({ type: 'HIT_SHIELD', amount: 2, periodMs: 6000 });
 
-        expect(monster.land(5)).toBe(0);
-        expect(monster.land(5)).toBe(0);
+        expect(monster.land(5, { spendsCharge: true })).toBe(0);
+        expect(monster.land(5, { spendsCharge: true })).toBe(0);
         expect(monster.health).toBe(10);
 
         expect(monster.land(5)).toBe(5);

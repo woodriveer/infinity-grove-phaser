@@ -1805,7 +1805,8 @@ export class ClickerGame extends Scene
         for (let hit = 0; hit < hits && !monster.dead; hit++)
         {
             const { damage, critical } = this.skills.click({
-                attacker: this.leaderAttacker(), monster, main: this.monster, boss: this.countdown !== null, multiplier, forceCritical: hits === 2
+                attacker: this.leaderAttacker(), monster, main: this.monster, boss: this.countdown !== null, multiplier, forceCritical: hits === 2,
+                spendsCharge: hit === 0
             });
 
             last = this.showDamage(formatDamage(damage), x + hit * DOUBLE_HIT_OFFSET, critical, null, this.numberYOf(monster));

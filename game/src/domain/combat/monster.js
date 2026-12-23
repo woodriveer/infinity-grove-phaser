@@ -51,15 +51,16 @@ export class Monster
         return true;
     }
 
-    //  A strike through the monster's affix (spec early-game-rebalance): returns the damage that landed, 0 on a dead monster
-    land (damage)
+    //  A strike through the monster's affix (spec early-game-rebalance): returns the damage that landed, 0 on a dead monster. `strike` says
+    //  whether it spends a charge of a shield
+    land (damage, strike)
     {
         if (this.dead)
         {
             return 0;
         }
 
-        const dealt = this.affix ? this.affix.land(damage) : damage;
+        const dealt = this.affix ? this.affix.land(damage, strike) : damage;
 
         this.hit(dealt);
 

@@ -56,8 +56,9 @@ export class AffixState
         this.rechargeMs = 0;
     }
 
-    //  The damage of a strike that lands through the affix
-    land (damage)
+    //  The damage of a strike that lands through the affix. A shield with charges lands nothing, and only the first hit of a click spends a
+    //  charge (spec late-game-rebalance LGR-03)
+    land (damage, { spendsCharge = false } = {})
     {
         const { type, amount, periodMs } = this.affix;
 
@@ -68,11 +69,14 @@ export class AffixState
 
         if (type === HIT_SHIELD && this.charges > 0)
         {
-            this.charges -= 1;
-
-            if (this.charges === 0)
+            if (spendsCharge)
             {
-                this.rechargeMs = periodMs;
+                this.charges -= 1;
+
+                if (this.charges === 0)
+                {
+                    this.rechargeMs = periodMs;
+                }
             }
 
             return 0;

@@ -66,7 +66,7 @@ describe('HIT_SHIELD', () => {
 
         for (let i = 0; i < 10; i++)
         {
-            expect(state.land(7)).toBe(0);
+            expect(state.land(7, { spendsCharge: true })).toBe(0);
         }
 
         expect(state.land(5)).toBe(5);
@@ -75,7 +75,7 @@ describe('HIT_SHIELD', () => {
     it('the last charge starts a 6000 ms recharge', () => {
         const state = shield(1);
 
-        expect(state.land(9)).toBe(0);
+        expect(state.land(9, { spendsCharge: true })).toBe(0);
         expect(state.charges).toBe(0);
         expect(state.rechargeMs).toBe(6000);
     });
@@ -85,7 +85,7 @@ describe('HIT_SHIELD', () => {
 
         for (let i = 0; i < 10; i++)
         {
-            state.land(1);
+            state.land(1, { spendsCharge: true });
         }
 
         state.advance(5999, {});
@@ -99,8 +99,8 @@ describe('HIT_SHIELD', () => {
     it('a strike after the recharge lands 0', () => {
         const state = shield(2);
 
-        state.land(4);
-        state.land(4);
+        state.land(4, { spendsCharge: true });
+        state.land(4, { spendsCharge: true });
         expect(state.land(4)).toBe(4);
 
         state.advance(6000, {});
@@ -110,11 +110,26 @@ describe('HIT_SHIELD', () => {
     it('advance does not run the recharge while charges are left', () => {
         const state = shield(3);
 
-        state.land(1);
+        state.land(1, { spendsCharge: true });
         state.advance(10_000, {});
 
         expect(state.charges).toBe(2);
         expect(state.rechargeMs).toBe(0);
+    });
+
+    it('a strike that spends no charge lands 0 and keeps the charges', () => {
+        const state = shield(2);
+
+        expect(state.land(7)).toBe(0);
+        expect(state.charges).toBe(2);
+        expect(state.rechargeMs).toBe(0);
+    });
+
+    it('after the last charge a strike that spends none lands its damage', () => {
+        const state = shield(1);
+
+        expect(state.land(7, { spendsCharge: true })).toBe(0);
+        expect(state.land(5)).toBe(5);
     });
 });
 
@@ -159,16 +174,16 @@ describe('affixText', () => {
 
         expect(affixText(state)).toBe('Escudo de golpes: 10/10');
 
-        state.land(1);
-        state.land(1);
-        state.land(1);
+        state.land(1, { spendsCharge: true });
+        state.land(1, { spendsCharge: true });
+        state.land(1, { spendsCharge: true });
         expect(affixText(state)).toBe('Escudo de golpes: 7/10');
     });
 
     it('counts the seconds left of a shield that is down, rounded up', () => {
         const state = shield(1);
 
-        state.land(1);
+        state.land(1, { spendsCharge: true });
         expect(affixText(state)).toBe('Escudo de golpes: volta em 6 s');
 
         state.advance(100, {});

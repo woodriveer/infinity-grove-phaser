@@ -1547,25 +1547,56 @@ describe('affixes', () => {
         expect(monster.health).toBe(996);
     });
 
-    it('an ally hit on a shielded monster takes a charge and returns 0', () => {
+    it('an ally hit on a shielded monster takes no charge and returns 0', () => {
         const attacker = allyAttacker({ ally: { stars: 0 }, pieces: [], leaderElement: 'FIRE', allyFactor: 1 });
         const monster = withAffix(shield(1));
         const skills = combat();
 
         expect(skills.allyHit({ attacker, monster, boss: false })).toEqual({ damage: 0, critical: false });
         expect(monster.health).toBe(1000);
-        expect(monster.affix.charges).toBe(0);
-        expect(skills.allyHit({ attacker, monster, boss: false }).damage).toBe(2);
-        expect(monster.health).toBe(998);
+        expect(monster.affix.charges).toBe(1);
+        expect(skills.allyHit({ attacker, monster, boss: false }).damage).toBe(0);
+        expect(monster.health).toBe(1000);
     });
 
-    it('each hit of Flecha Dupla takes one charge in order', () => {
+    it('the hits of Flecha Dupla deal 0 on a shield and take no charge', () => {
         const monster = withAffix(shield(1));
 
         const result = use(combat(), monster, 'lyra', 1);
 
-        expect(result.hits).toEqual([ { damage: 0, critical: false }, { damage: 3, critical: false } ]);
-        expect(monster.health).toBe(997);
+        expect(result.hits).toEqual([ { damage: 0, critical: false }, { damage: 0, critical: false } ]);
+        expect(monster.affix.charges).toBe(1);
+        expect(monster.health).toBe(1000);
+    });
+
+    it('a click on a shielded monster takes a charge and one with spendsCharge false takes none', () => {
+        const monster = withAffix(shield(3));
+        const skills = combat();
+
+        expect(skills.click({ attacker: PLAYER, monster, boss: false }).damage).toBe(0);
+        expect(monster.affix.charges).toBe(2);
+        expect(skills.click({ attacker: PLAYER, monster, boss: false, spendsCharge: false }).damage).toBe(0);
+        expect(monster.affix.charges).toBe(2);
+        expect(monster.health).toBe(1000);
+    });
+
+    it('a damage-over-time tick on a shielded monster deals 0 and takes no charge', () => {
+        const skills = combat();
+        const monster = withAffix(shield(2));
+
+        use(skills, monster, 'orina', 2);
+
+        expect(skills.advance(1000, { monster }).hits).toEqual([ { damage: 0, critical: false } ]);
+        expect(monster.affix.charges).toBe(2);
+    });
+
+    it('a click on an add of a shielded miniboss keeps the charges of the shield', () => {
+        const main = withAffix(shield(3));
+        const add = monsterOf(100);
+
+        expect(combat().click({ attacker: PLAYER, monster: add, main, boss: true }).damage).toBe(1);
+        expect(main.affix.charges).toBe(3);
+        expect(add.health).toBe(99);
     });
 
     it('a damage-over-time tick on a Carapaça monster returns the tick minus the shell, 0 when the tick is smaller', () => {

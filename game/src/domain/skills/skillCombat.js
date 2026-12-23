@@ -168,7 +168,8 @@ export class SkillCombat
 
     //  A click of the leader's attacker under the running effects; damages `monster`, which is `main` unless the click lands on another
     //  monster of the same fight. `multiplier` is the combo of the click and `forceCritical` makes it a critical hit (the double click of Lyra).
-    click ({ attacker, monster, main = monster, boss, multiplier = 1, forceCritical = false })
+    //  `spendsCharge` is false on every hit of a click after its first: a shield loses one charge per click (spec late-game-rebalance LGR-03)
+    click ({ attacker, monster, main = monster, boss, multiplier = 1, forceCritical = false, spendsCharge = true })
     {
         this.follow(main);
 
@@ -177,7 +178,7 @@ export class SkillCombat
             factors: this.factors(monster)
         });
 
-        const dealt = monster.land(result.damage);
+        const dealt = monster.land(result.damage, { spendsCharge });
 
         return { ...result, damage: dealt };
     }

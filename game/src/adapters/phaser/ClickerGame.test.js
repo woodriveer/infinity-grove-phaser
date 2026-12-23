@@ -6295,19 +6295,58 @@ describe('ClickerGame hero team', () => {
             expect(allyTexts(ctx)).toHaveLength(0);
         });
 
-        it('a click on a shielded miniboss takes one charge for the click and one for Lyra: Escudo de golpes 3/3 to 1/3', async () => {
-            const shielded = {
-                ...atChapter(5, 1, 'MINIBOSS'),
-                definition: { ...definition, stages: definition.stages.map((stage, index) => (index === 0 ? { ...stage, minibossAffix: { type: 'HIT_SHIELD', amount: 3, periodMs: 6000 } } : stage)) }
-            };
-            const ctx = await open([ 'lyra', null, null, null ], { start: shielded });
+        //  The miniboss of stage 1 at chapter 5 under `Escudo de golpes` with `amount` charges
+        const shielded = (amount) => ({
+            ...atChapter(5, 1, 'MINIBOSS'),
+            definition: { ...definition, stages: definition.stages.map((stage, index) => (index === 0 ? { ...stage, minibossAffix: { type: 'HIT_SHIELD', amount, periodMs: 6000 } } : stage)) }
+        });
+        const chip = (ctx) => ctx.hud('.affix-chip').textContent;
 
-            expect(ctx.hud('.affix-chip').textContent).toBe('Escudo de golpes: 3/3');
+        it('a click on a shielded miniboss takes one charge, whatever the team: Escudo de golpes 3/3 to 2/3', async () => {
+            const ctx = await open([ 'lyra', null, null, null ], { start: shielded(3) });
+
+            expect(chip(ctx)).toBe('Escudo de golpes: 3/3');
 
             ctx.click();
 
-            expect(ctx.hud('.affix-chip').textContent).toBe('Escudo de golpes: 1/3');
+            expect(chip(ctx)).toBe('Escudo de golpes: 2/3');
             expect(ctx.scene.monster.health).toBe(50);
+        });
+
+        it("Lyra's double click takes one charge", async () => {
+            const ctx = await open([ null, null, null, null ], { heroOptions: { leaderId: 'lyra' }, start: shielded(3) });
+
+            ctx.dice.value = 0;
+            ctx.click();
+
+            expect(ctx.texts.map((text) => text.text)).toEqual([ '0', '0' ]);
+            expect(chip(ctx)).toBe('Escudo de golpes: 2/3');
+            expect(ctx.scene.monster.health).toBe(ctx.scene.monster.maxHealth);
+        });
+
+        it('the click that breaks the shield lets the second hit of Lyra and the team land', async () => {
+            const ctx = await open([ 'kael', null, null, null ], { heroOptions: { leaderId: 'lyra' }, start: shielded(1) });
+
+            ctx.dice.value = 0;
+            ctx.click();
+
+            const clicks = ctx.texts.filter((text) => text.style.color !== ALLY_BLUE).map((text) => text.text);
+
+            expect(chip(ctx)).toBe('Escudo de golpes: volta em 6 s');
+            expect(clicks).toHaveLength(2);
+            expect(clicks[0]).toBe('0');
+            expect(Number(clicks[1])).toBeGreaterThan(0);
+            expect(allyTexts(ctx)).toHaveLength(1);
+            expect(Number(allyTexts(ctx)[0].text)).toBeGreaterThan(0);
+            expect(ctx.scene.monster.health).toBeLessThan(ctx.scene.monster.maxHealth);
+        });
+
+        it('an auto click takes one charge', async () => {
+            const ctx = await createScene({ start: shielded(3) });
+
+            ctx.scene.update(0, 500);
+
+            expect(chip(ctx)).toBe('Escudo de golpes: 2/3');
         });
     });
 });
