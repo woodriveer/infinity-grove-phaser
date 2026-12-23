@@ -2119,6 +2119,8 @@ describe('ClickerGame elements', () => {
     });
     const enemyText = (ctx) => ctx.hud('.enemy-stats').textContent;
     const weak = (ctx) => ctx.hud('.weak-chip');
+    const resist = (ctx) => ctx.hud('.resist-chip');
+    const matchup = (ctx) => ctx.hud('.element-matchup');
     const killAll = (ctx) => {
         while (ctx.scene.monster && !ctx.scene.monster.dead)
         {
@@ -2345,37 +2347,50 @@ describe('ClickerGame elements', () => {
         expect(enemyText(ctx)).toBe('');
     });
 
-    it('shows Fraco: Água for a FIRE monster', async () => {
+    it('shows Fraco contra Água x2 and Resiste a Natureza x0,3 for a FIRE monster', async () => {
         const ctx = await createScene({ start: withStats(stats('FIRE')) });
 
-        expect(weak(ctx).textContent).toBe('Fraco: Água');
+        expect(weak(ctx).textContent).toBe('Fraco contra Água x2');
         expect(weak(ctx).getAttribute('data-element')).toBe('WATER');
+        expect(resist(ctx).textContent).toBe('Resiste a Natureza x0,3');
+        expect(resist(ctx).getAttribute('data-element')).toBe('NATURE');
+        expect(matchup(ctx).hidden).toBe(false);
     });
 
-    it('shows Fraco: Natureza for a WATER monster', async () => {
+    it('shows Fraco contra Natureza x2 and Resiste a Fogo x0,3 for a WATER monster', async () => {
         const ctx = await createScene({ start: withStats(stats('WATER')) });
 
-        expect(weak(ctx).textContent).toBe('Fraco: Natureza');
+        expect(weak(ctx).textContent).toBe('Fraco contra Natureza x2');
         expect(weak(ctx).getAttribute('data-element')).toBe('NATURE');
+        expect(resist(ctx).textContent).toBe('Resiste a Fogo x0,3');
+        expect(resist(ctx).getAttribute('data-element')).toBe('FIRE');
+        expect(matchup(ctx).hidden).toBe(false);
     });
 
-    it('shows Fraco: Fogo for a NATURE monster', async () => {
+    it('shows Fraco contra Fogo x2 and Resiste a Água x0,3 for a NATURE monster', async () => {
         const ctx = await createScene({ start: withStats(stats('NATURE')) });
 
-        expect(weak(ctx).textContent).toBe('Fraco: Fogo');
+        expect(weak(ctx).textContent).toBe('Fraco contra Fogo x2');
         expect(weak(ctx).getAttribute('data-element')).toBe('FIRE');
+        expect(resist(ctx).textContent).toBe('Resiste a Água x0,3');
+        expect(resist(ctx).getAttribute('data-element')).toBe('WATER');
+        expect(matchup(ctx).hidden).toBe(false);
     });
 
     it('shows no weak element for a LIGHT miniboss', async () => {
         const ctx = await createScene({ start: { ...withStats(stats('WATER'), stats('LIGHT', 1, 3)), encounter: 'MINIBOSS' } });
 
         expect(weak(ctx).textContent).toBe('');
+        expect(resist(ctx).textContent).toBe('');
+        expect(matchup(ctx).hidden).toBe(true);
     });
 
     it('shows no weak element for a DARKNESS chapter boss', async () => {
         const ctx = await createScene({ start: { ...withStats(stats('WATER'), stats('LIGHT'), stats('DARKNESS', 30, 30)), stage: 10, encounter: 'CHAPTER_BOSS' } });
 
         expect(weak(ctx).textContent).toBe('');
+        expect(resist(ctx).textContent).toBe('');
+        expect(matchup(ctx).hidden).toBe(true);
     });
 
     it('empties the weak element chip when the monster dies', async () => {
@@ -2383,10 +2398,13 @@ describe('ClickerGame elements', () => {
 
         killAll(ctx);
         expect(weak(ctx).textContent).toBe('');
+        expect(resist(ctx).textContent).toBe('');
+        expect(matchup(ctx).hidden).toBe(true);
 
         fade(ctx).onComplete();
         ctx.timers.at(-1).callback();
-        expect(weak(ctx).textContent).toBe('Fraco: Fogo');
+        expect(weak(ctx).textContent).toBe('Fraco contra Fogo x2');
+        expect(resist(ctx).textContent).toBe('Resiste a Água x0,3');
     });
 
     it('empties the weak element chip when the boss runs out of time', async () => {
@@ -2395,12 +2413,16 @@ describe('ClickerGame elements', () => {
         ctx.scene.update(0, 30000);
 
         expect(weak(ctx).textContent).toBe('');
+        expect(resist(ctx).textContent).toBe('');
+        expect(matchup(ctx).hidden).toBe(true);
     });
 
     it('empties the weak element chip when the chapter is complete', async () => {
         const ctx = await createScene({ start: progress(10, 'CHAPTER_BOSS', 1, true) });
 
         expect(weak(ctx).textContent).toBe('');
+        expect(resist(ctx).textContent).toBe('');
+        expect(matchup(ctx).hidden).toBe(true);
     });
 
     it('keeps the weak element chip in the click-through enemy element', async () => {
@@ -2408,6 +2430,7 @@ describe('ClickerGame elements', () => {
         const element = ctx.doms.find((d) => d.node.querySelector('.enemy-stats'));
 
         expect(element.node.querySelector('.weak-chip')).not.toBeNull();
+        expect(element.node.querySelector('.resist-chip')).not.toBeNull();
         expect(element.pointerEvents).toBe('none');
     });
 

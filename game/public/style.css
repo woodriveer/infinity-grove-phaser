@@ -552,8 +552,19 @@ button:disabled {
     gap: 4px;
 }
 
-/* "Fraco: Água": the element that hits the enemy for double, above the enemy chips (spec ui-redesign UIR-08) */
-.weak-chip {
+/* "Fraco contra Água x2" and "Resiste a Natureza x0,3": the element that hits the enemy for double and the one it takes at 30 %, side by side
+   above the enemy chips (spec late-game-rebalance LGR-02) */
+.element-matchup {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.element-matchup[hidden] {
+    display: none;
+}
+
+:is(.weak-chip, .resist-chip) {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -564,10 +575,18 @@ button:disabled {
     color: var(--parchment-100);
     border-radius: 999px;
     background: var(--chip-bg);
-    border: 1px solid var(--bronze-500);
+    border: 1px solid var(--matchup-color);
 }
 
-.weak-chip:empty {
+.weak-chip {
+    --matchup-color: #7ac74f;
+}
+
+.resist-chip {
+    --matchup-color: #d64541;
+}
+
+:is(.weak-chip, .resist-chip):empty {
     display: none;
 }
 
@@ -597,6 +616,12 @@ button:disabled {
 .hud-enemy:has(.target-chip:not(:empty)) {
     justify-content: flex-end;
     padding-bottom: 13.5px;
+}
+
+/* With adds Lacaio 2 ends at x 535: the matchup row starts at x 536, 96 px right of the box edge at x 440 (spec late-game-rebalance LGR-02) */
+.hud-enemy:has(.target-chip:not(:empty)) .element-matchup {
+    align-self: flex-start;
+    margin-left: 96px;
 }
 
 .hud-enemy:has(.target-chip:not(:empty)) .enemy-stats .tag {
@@ -856,8 +881,8 @@ button:disabled {
     --affix-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v9c0 4-3.6 7.3-8 9-4.4-1.7-8-5-8-9z'/%3E%3C/svg%3E");
 }
 
-/* The element dot of the enemy chip and of the weak element chip */
-:is(.tag-element, .weak-chip)::before {
+/* The element dot of the enemy chip and of the weak and resist chips */
+:is(.tag-element, .weak-chip, .resist-chip)::before {
     content: '';
     flex: none;
     width: 10px;
@@ -867,11 +892,11 @@ button:disabled {
     box-shadow: 0 0 0 1px var(--wood-900);
 }
 
-:is(.tag-element, .weak-chip)[data-element="FIRE"] { --element-color: #e8643c; }
-:is(.tag-element, .weak-chip)[data-element="WATER"] { --element-color: #3f8fd1; }
-:is(.tag-element, .weak-chip)[data-element="NATURE"] { --element-color: #4f9a3c; }
-:is(.tag-element, .weak-chip)[data-element="LIGHT"] { --element-color: #f2c94c; }
-:is(.tag-element, .weak-chip)[data-element="DARKNESS"] { --element-color: #4a3a7a; }
+:is(.tag-element, .weak-chip, .resist-chip)[data-element="FIRE"] { --element-color: #e8643c; }
+:is(.tag-element, .weak-chip, .resist-chip)[data-element="WATER"] { --element-color: #3f8fd1; }
+:is(.tag-element, .weak-chip, .resist-chip)[data-element="NATURE"] { --element-color: #4f9a3c; }
+:is(.tag-element, .weak-chip, .resist-chip)[data-element="LIGHT"] { --element-color: #f2c94c; }
+:is(.tag-element, .weak-chip, .resist-chip)[data-element="DARKNESS"] { --element-color: #4a3a7a; }
 
 /* The stat icons: a mask coloured by the stat */
 .tag[data-stat]::before {

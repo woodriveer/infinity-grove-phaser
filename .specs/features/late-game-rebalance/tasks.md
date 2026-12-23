@@ -268,7 +268,7 @@ Re-pin:
 
 ---
 
-#### T4: Say what the enemy is weak to and what it resists [ ]
+#### T4: Say what the enemy is weak to and what it resists [x]
 
 **Owner**: game-dev
 **Goal**: Two chips above the enemy line name the weakness and the resistance with their multipliers (LGR-02 AC 1 to 5).
@@ -311,7 +311,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] The changed cases pass; `git grep -n "Fraco: " game/src` prints nothing.
+- [x] The changed cases pass; `git grep -n "Fraco: " game/src` prints nothing.
 
 **Commit**: `feat(game): show the weakness and the resistance of the enemy`
 

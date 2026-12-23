@@ -9,7 +9,7 @@ import { allyAttacker } from '../../domain/combat/allyAttacker';
 import { landTeam } from '../../domain/combat/allyCombat';
 import { Combo, comboText } from '../../domain/combat/combo';
 import { effectiveCritChance, formatDamage } from '../../domain/combat/damage';
-import { weaknessOf } from '../../domain/combat/elements';
+import { elementMultiplier, resistanceOf, weaknessOf } from '../../domain/combat/elements';
 import { Fight } from '../../domain/combat/fight';
 import { leaderAttacker } from '../../domain/combat/leaderAttacker';
 import { bossTimeBonusMs, walletCopper, wornBy } from '../../domain/equipment/equipment';
@@ -27,6 +27,7 @@ import { HeroUi } from './HeroUi';
 import { HitEffects } from './hitEffects';
 import { isTextField } from './pageGuards';
 import { autoClickIntervalText, renderAutoClick } from './views/autoClickView';
+import { times } from './views/elementWheel';
 import { RESET_ERROR_TEXT, renderLegacyLine, renderResetButton, renderResetDialog, resetNoticeText } from './views/resetView';
 import { el } from './views/dom';
 import { renderElementWheel } from './views/elementWheel';
@@ -127,8 +128,10 @@ const CHAPTER_HUD_HTML = '<div class="hud-box hud-chapter"><div class="chapter-h
 const MONSTER_HP_HTML = `<div class="hud-box hud-monster-hp"><div class="monster-hp" data-testid="monster-hp"></div></div>`;
 const STAGE_HUD_HTML = '<div class="hud-box hud-stage"><div class="stage-hud"></div></div>';
 const BOSS_TIMER_HTML = '<div class="hud-box hud-timer"><div class="boss-timer"></div></div>';
-//  The weak element chip sits above the enemy line in the same click-through box (spec ui-redesign UIR-08)
-const ENEMY_STATS_HTML = '<div class="hud-box hud-enemy"><div class="target-chip" data-testid="target-chip"></div><div class="weak-chip" data-testid="weak-chip"></div><div class="enemy-stats"></div></div>';
+//  The weak and resist chips sit side by side above the enemy line in the same click-through box (spec late-game-rebalance LGR-02)
+const ENEMY_STATS_HTML = '<div class="hud-box hud-enemy"><div class="target-chip" data-testid="target-chip"></div>'
+    + '<div class="element-matchup" data-testid="element-matchup" hidden><div class="weak-chip" data-testid="weak-chip"></div>'
+    + '<div class="resist-chip" data-testid="resist-chip"></div></div><div class="enemy-stats"></div></div>';
 const AFFIX_HTML = '<div class="hud-box hud-affix"><div class="affix-chip" data-testid="affix-chip"></div></div>';
 const EFFECTS_HTML = '<div class="hud-box hud-effects"><div class="effect-tags"></div></div>';
 const STAGE_MESSAGE_HTML = '<div class="hud-box hud-message"><div class="stage-message"></div></div>';
@@ -271,7 +274,9 @@ export class ClickerGame extends Scene
         this.createHtml(ELEMENT_WHEEL, ELEMENT_WHEEL_HTML, '.hud-wheel').append(renderElementWheel());
         this.bossTimer = this.createHtml(BOSS_TIMER, BOSS_TIMER_HTML, '.boss-timer');
         this.enemyStats = this.createHtml(ENEMY_STATS, ENEMY_STATS_HTML, '.enemy-stats');
-        this.weakChip = this.enemyStats.parentElement.querySelector('.weak-chip');
+        this.matchup = this.enemyStats.parentElement.querySelector('.element-matchup');
+        this.weakChip = this.matchup.querySelector('.weak-chip');
+        this.resistChip = this.matchup.querySelector('.resist-chip');
         this.targetChip = this.enemyStats.parentElement.querySelector('.target-chip');
         this.affixChip = this.createHtml(AFFIX, AFFIX_HTML, '.affix-chip');
         this.effectTags = this.createHtml(EFFECTS, EFFECTS_HTML, '.effect-tags');
@@ -1222,18 +1227,28 @@ export class ClickerGame extends Scene
         ];
 
         this.enemyStats.replaceChildren(...tags.flatMap((tag, index) => (index ? [ el('span', 'gap', '  '), tag ] : [ tag ])));
-
-        const weak = weaknessOf(element);
-
-        this.weakChip.textContent = weak ? `Fraco: ${ELEMENT_LABELS[weak]}` : '';
-        this.weakChip.setAttribute('data-element', weak ?? '');
+        this.showMatchup(element);
     }
 
-    //  The enemy line and its weak element chip go together
+    //  "Fraco contra Água x2" and "Resiste a Natureza x0,3": the element to bring and the one to avoid. LIGHT, DARKNESS and no monster show
+    //  neither chip (spec late-game-rebalance LGR-02)
+    showMatchup (element)
+    {
+        const weak = element ? weaknessOf(element) : null;
+        const resisted = element ? resistanceOf(element) : null;
+
+        this.weakChip.textContent = weak ? `Fraco contra ${ELEMENT_LABELS[weak]} ${times(elementMultiplier(weak, element))}` : '';
+        this.weakChip.setAttribute('data-element', weak ?? '');
+        this.resistChip.textContent = resisted ? `Resiste a ${ELEMENT_LABELS[resisted]} ${times(elementMultiplier(resisted, element))}` : '';
+        this.resistChip.setAttribute('data-element', resisted ?? '');
+        this.matchup.hidden = weak === null;
+    }
+
+    //  The enemy line and its two element chips go together
     clearEnemyStats ()
     {
         this.enemyStats.textContent = '';
-        this.weakChip.textContent = '';
+        this.showMatchup(null);
         this.targetChip.textContent = '';
     }
 
