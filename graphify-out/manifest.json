@@ -30,8 +30,8 @@
     "semantic_hash": "03dd35699a452eb9b5e136fd6ee704e7"
   },
   ".specs/lessons.json": {
-    "mtime": 1797617296.1709833,
-    "seen": 1797620585.8336504,
+    "mtime": 1798056758.6903248,
+    "seen": 1798057815.6323898,
     "ast_hash": "05542f3d0546b809c9ca0f367ab1e121",
     "semantic_hash": ""
   },
@@ -420,9 +420,9 @@
     "semantic_hash": "923032d148c94f056af156d4948e73f9"
   },
   "backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/domain/Chapter.kt": {
-    "mtime": 1795654758.5063338,
-    "seen": 1795736622.2405176,
-    "ast_hash": "b222d5a55494cc8da64c997bb53f9193",
+    "mtime": 1798056759.570781,
+    "seen": 1798057815.6445327,
+    "ast_hash": "2038086b5706d2a9ae028216777da6ab",
     "semantic_hash": ""
   },
   "backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/domain/ChapterOrder.kt": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/domain/Equipment.kt": {
-    "mtime": 1795919826.067051,
-    "seen": 1795940523.174303,
-    "ast_hash": "4a346951b84358a4cac34382f2cda33a",
+    "mtime": 1798056759.570781,
+    "seen": 1798057815.6452284,
+    "ast_hash": "365068ad33fcec5b2d5707f38cb898e4",
     "semantic_hash": ""
   },
   "backend/src/main/kotlin/br/com/woodriver/infinity_grove_ws/domain/EquipmentDrop.kt": {
@@ -846,9 +846,9 @@
     "semantic_hash": "cb7b864333cf3f82a0adea8561459d5e"
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/config/ChapterSeederIT.kt": {
-    "mtime": 1795654758.5286083,
-    "seen": 1795736622.240882,
-    "ast_hash": "1b4f662c175050c7b76726e328fbe8d8",
+    "mtime": 1798056759.5744207,
+    "seen": 1798057815.6582062,
+    "ast_hash": "c388e470ba128bba36f6a258db5aa943",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/config/EquipmentConfigTest.kt": {
@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/ChapterRepositoryIT.kt": {
-    "mtime": 1795740043.3115573,
-    "seen": 1795827625.698128,
-    "ast_hash": "a7221d77353e44d9bbc5979b557d41cc",
+    "mtime": 1798056759.57544,
+    "seen": 1798057815.658845,
+    "ast_hash": "2c8bfcddaa936f4a3ff299376371a38e",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/DropRuleRepositoryIT.kt": {
@@ -906,9 +906,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/MonsterHealthMigrationIT.kt": {
-    "mtime": 1795654758.5399127,
-    "seen": 1795736622.240942,
-    "ast_hash": "b5d107b6cc04cb0fbe9ea8ad64caedaf",
+    "mtime": 1798056759.578527,
+    "seen": 1798057815.660848,
+    "ast_hash": "6c5fcd9c857679938f11b8aab95e8ee2",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/PlayerCardsRepositoryIT.kt": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentControllerIT.kt": {
-    "mtime": 1795919826.0676672,
-    "seen": 1795940523.2183242,
-    "ast_hash": "8a8298c547eb7f0d015dcacec03153fc",
+    "mtime": 1798056759.582491,
+    "seen": 1798057815.6652741,
+    "ast_hash": "6a91b6174316835ab3849bc0ea59b5e2",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentDropFlowIT.kt": {
@@ -1044,15 +1044,15 @@
     "semantic_hash": "cea15f75b13eaf92fe6912dd819468dc"
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentRefineIT.kt": {
-    "mtime": 1795919826.0691936,
-    "seen": 1795940523.2186484,
-    "ast_hash": "da1a4e63953e341988bf66c3b87c2d07",
+    "mtime": 1798056759.582491,
+    "seen": 1798057815.665438,
+    "ast_hash": "3259491fdcd5a141c4363d82150ba393",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentRerollIT.kt": {
-    "mtime": 1795919826.070211,
-    "seen": 1795940523.2186534,
-    "ast_hash": "6b05ea8195df217056e2281e7041daaa",
+    "mtime": 1798056759.5835066,
+    "seen": 1798057815.66544,
+    "ast_hash": "6e5231d0ec36ecd70aec53224ac685fc",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/EquipmentSellIT.kt": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/FarmControllerIT.kt": {
-    "mtime": 1795839987.4689653,
-    "seen": 1795843237.588357,
-    "ast_hash": "2954c441a63780c6e98d173237d3d28f",
+    "mtime": 1798056759.5844908,
+    "seen": 1798057815.6656032,
+    "ast_hash": "dec2c7e7d927cfbc57183c74c830bfbd",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/HeroControllerIT.kt": {
@@ -1074,9 +1074,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/ProgressControllerIT.kt": {
-    "mtime": 1795741127.320048,
-    "seen": 1795827625.704636,
-    "ast_hash": "0d4746be63a853e3fd6ffa6738411f69",
+    "mtime": 1798056759.5854938,
+    "seen": 1798057815.6662464,
+    "ast_hash": "fb63d6a5df519a65f912f9e1c9279dfc",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/web/SecurityIT.kt": {
@@ -1140,9 +1140,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/ChapterTest.kt": {
-    "mtime": 1795654758.5651028,
-    "seen": 1795736622.241097,
-    "ast_hash": "63e6de0d65793d7b7d0b2426ab18f1c4",
+    "mtime": 1798056759.5864923,
+    "seen": 1798057815.6683402,
+    "ast_hash": "3e3e0036eee46d6b96faa7db9a0d0740",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/DropQueueTest.kt": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": "8a3bc993befe0c8f1e8f4580d8d99a5b"
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/EquipmentTest.kt": {
-    "mtime": 1795919826.071767,
-    "seen": 1795940523.2267551,
-    "ast_hash": "abfffe5a8b31553e3cb4a93de264bf65",
+    "mtime": 1798056759.5880044,
+    "seen": 1798057815.6689973,
+    "ast_hash": "bc5cbe9fcdbb3ba64e43a779dbaa6d1b",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/HeroExceptionsTest.kt": {
@@ -1248,10 +1248,10 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/WalletTest.kt": {
-    "mtime": 1795919246.0270078,
-    "seen": 1795940523.231982,
-    "ast_hash": "69c13ac9b301113f8c3ba74b07e3561e",
-    "semantic_hash": "69c13ac9b301113f8c3ba74b07e3561e"
+    "mtime": 1798056759.5890124,
+    "seen": 1798057815.671731,
+    "ast_hash": "8c560236b90caf465f1a7659894780ec",
+    "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/service/AccountResetServiceTest.kt": {
     "mtime": 1795887498.8235493,
@@ -1524,21 +1524,21 @@
     "semantic_hash": ""
   },
   "game/e2e/equipment.spec.js": {
-    "mtime": 1795919826.0747783,
-    "seen": 1795940523.2528589,
-    "ast_hash": "c539668775319d38befe04ff9b9e4276",
+    "mtime": 1798056759.592013,
+    "seen": 1798057815.6824303,
+    "ast_hash": "55fed7e3a3c34d098021e604890c4ae4",
     "semantic_hash": ""
   },
   "game/e2e/equipmentUi.spec.js": {
-    "mtime": 1795843303.724385,
-    "seen": 1795915810.0348034,
-    "ast_hash": "b63d75d30ca5fe517e124f48fc2bdcd9",
+    "mtime": 1798056759.592013,
+    "seen": 1798057815.6824327,
+    "ast_hash": "05afcc30687e1e53a75c49b17114dd46",
     "semantic_hash": ""
   },
   "game/e2e/farm.spec.js": {
-    "mtime": 1795919246.029008,
-    "seen": 1795940523.2530694,
-    "ast_hash": "4e0bb088acdeb087a276595aff44be82",
+    "mtime": 1798056759.593011,
+    "seen": 1798057815.6824348,
+    "ast_hash": "941eea760cea8d4f79e30cc7574b2635",
     "semantic_hash": ""
   },
   "game/e2e/heroAscension.spec.js": {
@@ -1578,15 +1578,15 @@
     "semantic_hash": ""
   },
   "game/e2e/support/coverage.js": {
-    "mtime": 1795939882.9144132,
-    "seen": 1795940523.2606616,
-    "ast_hash": "1234a62d087bea2539defcd7a6f6f7aa",
+    "mtime": 1798056759.6016695,
+    "seen": 1798057815.6854298,
+    "ast_hash": "3cdc6b466058ae5afe18f11472262a07",
     "semantic_hash": ""
   },
   "game/e2e/support/fakeBackend.js": {
-    "mtime": 1795919826.0757768,
-    "seen": 1795940523.2606673,
-    "ast_hash": "fc3a2d575d34a5adcd07c66bb4a3f149",
+    "mtime": 1798056759.6016695,
+    "seen": 1798057815.6854315,
+    "ast_hash": "f74bf4bc67969e9f3d6bbc7a5ed4bcf6",
     "semantic_hash": ""
   },
   "game/e2e/support/game.js": {
@@ -1602,9 +1602,9 @@
     "semantic_hash": ""
   },
   "game/package.json": {
-    "mtime": 1795888068.1669338,
-    "seen": 1795915810.036543,
-    "ast_hash": "ea5accb7c63b8fcdc150adde60df71e7",
+    "mtime": 1798057137.9925797,
+    "seen": 1798057815.687392,
+    "ast_hash": "a440da8b1394ff8a75679c9a74bd5dc7",
     "semantic_hash": ""
   },
   "game/playwright.config.js": {
@@ -1788,27 +1788,27 @@
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/ClickerGame.js": {
-    "mtime": 1797628665.4012718,
-    "seen": 1797630117.1362903,
-    "ast_hash": "aea0c0d8cdfc0143a2c4a24fead51a62",
+    "mtime": 1798056759.6089985,
+    "seen": 1798057815.6928737,
+    "ast_hash": "f3f064b3dacb4e7ecac89eccfc557580",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/ClickerGame.test.js": {
-    "mtime": 1797628677.3750248,
-    "seen": 1797630117.1362996,
-    "ast_hash": "97c229b7b5716b292892dfa9959ac4e0",
+    "mtime": 1798056759.6122231,
+    "seen": 1798057815.692876,
+    "ast_hash": "001d078fcb21274f6d04f3650f7cc029",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/HeroUi.js": {
-    "mtime": 1795887498.8562617,
-    "seen": 1795915810.0456133,
-    "ast_hash": "70dd0eb04e04a5eab5db18a86439124d",
+    "mtime": 1798056759.613223,
+    "seen": 1798057815.6928778,
+    "ast_hash": "ed2db1c9adcb585cc59ce6ce42a08519",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/HeroUi.test.js": {
-    "mtime": 1795887498.8594897,
-    "seen": 1795915810.0456164,
-    "ast_hash": "59a03bfcdeca5bfb9e947adfb74a3bd2",
+    "mtime": 1798056759.6152227,
+    "seen": 1798057815.6928794,
+    "ast_hash": "24bc003cea3cf2d4a602b0cc9421b132",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/MainMenu.js": {
@@ -1896,16 +1896,16 @@
     "semantic_hash": "a86a4dbbe5643aeb99abc324a479eaa4"
   },
   "game/src/adapters/phaser/views/elementWheel.js": {
-    "mtime": 1794684227.313657,
-    "seen": 1795736622.2417994,
-    "ast_hash": "fff7e8565d77a2deba9a2d7427507896",
-    "semantic_hash": "fff7e8565d77a2deba9a2d7427507896"
+    "mtime": 1798056759.617224,
+    "seen": 1798057815.696683,
+    "ast_hash": "0b7e15f322645e954831cc45eafbb085",
+    "semantic_hash": ""
   },
   "game/src/adapters/phaser/views/elementWheel.test.js": {
-    "mtime": 1794684227.3146572,
-    "seen": 1795736622.241802,
-    "ast_hash": "eb58e402e43170cc2b1b68668c416df3",
-    "semantic_hash": "eb58e402e43170cc2b1b68668c416df3"
+    "mtime": 1798056759.6182227,
+    "seen": 1798057815.6966853,
+    "ast_hash": "fda42bd41766f53fce93cd56af6e8a29",
+    "semantic_hash": ""
   },
   "game/src/adapters/phaser/views/equipmentView.js": {
     "mtime": 1795740416.8798535,
@@ -1920,15 +1920,15 @@
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/views/farmView.js": {
-    "mtime": 1795859157.513526,
-    "seen": 1795915810.0530846,
-    "ast_hash": "2f98676c00f4d7c256fceb50161e8a43",
+    "mtime": 1798056759.6192236,
+    "seen": 1798057815.6969984,
+    "ast_hash": "bfa2d373d4ff06333435aa4561b3d9c8",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/views/farmView.test.js": {
-    "mtime": 1795859157.513526,
-    "seen": 1795915810.0530882,
-    "ast_hash": "bd5cf8c4f526b1f94fc3fa03d321434e",
+    "mtime": 1798056759.6202197,
+    "seen": 1798057815.6970007,
+    "ast_hash": "c4e7b1acced45cbc5631dad6d47ebfa4",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/views/fusionView.js": {
@@ -2238,15 +2238,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/campaign/campaign.js": {
-    "mtime": 1795919246.0355208,
-    "seen": 1795940523.3044958,
-    "ast_hash": "3acf42e32b3ab0770e87f1100b60b971",
+    "mtime": 1798056759.6222196,
+    "seen": 1798057815.708918,
+    "ast_hash": "cda5ac1558d81782718f5b32b10f34fa",
     "semantic_hash": ""
   },
   "game/src/domain/campaign/campaign.test.js": {
-    "mtime": 1795919246.0365243,
-    "seen": 1795940523.304501,
-    "ast_hash": "fe696d9dc007658691577d19a0d0be35",
+    "mtime": 1798056759.6232543,
+    "seen": 1798057815.7089202,
+    "ast_hash": "2d0d019fc8cb0565b01d3b7d3916309f",
     "semantic_hash": ""
   },
   "game/src/domain/combat/autoClick.js": {
@@ -2280,21 +2280,21 @@
     "semantic_hash": ""
   },
   "game/src/domain/combat/damage.test.js": {
-    "mtime": 1795836654.2504165,
-    "seen": 1795837379.3670619,
-    "ast_hash": "54112c60216836612b36f10b6c91d58b",
+    "mtime": 1798056759.6232543,
+    "seen": 1798057815.7111661,
+    "ast_hash": "5ba81a2000ee9d6925869c3dc487462c",
     "semantic_hash": ""
   },
   "game/src/domain/combat/elements.js": {
-    "mtime": 1794684227.351657,
-    "seen": 1795736622.242074,
-    "ast_hash": "47cad6dff665c653d13b14ddf01c91f7",
+    "mtime": 1798056759.624587,
+    "seen": 1798057815.7111685,
+    "ast_hash": "668131557a799bbfeab1682a05aa15a5",
     "semantic_hash": ""
   },
   "game/src/domain/combat/elements.test.js": {
-    "mtime": 1794684227.3526561,
-    "seen": 1795736622.2420785,
-    "ast_hash": "0acf66f606c96634d2bc6ad420ca1e9c",
+    "mtime": 1798056759.625664,
+    "seen": 1798057815.7111702,
+    "ast_hash": "f19d1555dbffe840b2e2fc4236bb9a8a",
     "semantic_hash": ""
   },
   "game/src/domain/combat/leaderAttacker.js": {
@@ -2310,15 +2310,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/combat/monster.js": {
-    "mtime": 1795836654.2483582,
-    "seen": 1795837379.368034,
-    "ast_hash": "7f029c9d55ceb12d38d82eaad0bae4a8",
+    "mtime": 1798056759.6270316,
+    "seen": 1798057815.711777,
+    "ast_hash": "2a6478c6c560ed7381eb9d055e82fae8",
     "semantic_hash": ""
   },
   "game/src/domain/combat/monster.test.js": {
-    "mtime": 1795836654.2504165,
-    "seen": 1795837379.3680363,
-    "ast_hash": "6c86ab19fa334fec0ae11db88b95d465",
+    "mtime": 1798056759.6282103,
+    "seen": 1798057815.711779,
+    "ast_hash": "6c9a2d485628ca3bc53cf829777e2468",
     "semantic_hash": ""
   },
   "game/src/domain/economy/walletLedger.js": {
@@ -2418,15 +2418,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/skills/skillCombat.js": {
-    "mtime": 1795646569.9244318,
-    "seen": 1795736622.2422175,
-    "ast_hash": "726deac45abe0faa4fb435b6db647b0f",
+    "mtime": 1798056759.6307077,
+    "seen": 1798057815.7160816,
+    "ast_hash": "c1e117ef1471a6546ea00e058da816f0",
     "semantic_hash": ""
   },
   "game/src/domain/skills/skillCombat.test.js": {
-    "mtime": 1795748220.6182747,
-    "seen": 1795827625.7411392,
-    "ast_hash": "d45299a112879574cce8fee9a4ce8555",
+    "mtime": 1798056759.6317146,
+    "seen": 1798057815.716084,
+    "ast_hash": "41bb3c427503a8982f9c383f4a720362",
     "semantic_hash": ""
   },
   "game/src/domain/skills/skillDamage.js": {
@@ -2550,8 +2550,8 @@
     "semantic_hash": ""
   },
   ".claude/agents/gitops.md": {
-    "mtime": 1797630057.5552454,
-    "seen": 1797630117.6557145,
+    "mtime": 1798056758.4112756,
+    "seen": 1798057815.7567918,
     "ast_hash": "b36be9e9523363cbf5ced43f15f38de2",
     "semantic_hash": ""
   },
@@ -2562,14 +2562,14 @@
     "semantic_hash": ""
   },
   ".claude/agents/product-owner.md": {
-    "mtime": 1797630057.5575404,
-    "seen": 1797630117.6565068,
+    "mtime": 1798056758.4123552,
+    "seen": 1798057815.7569506,
     "ast_hash": "e730fc09c12329c32ad4af0ddc2f3280",
     "semantic_hash": ""
   },
   ".claude/agents/test-engineer.md": {
-    "mtime": 1797630057.5530322,
-    "seen": 1797630117.656515,
+    "mtime": 1798056758.4133494,
+    "seen": 1798057815.7569554,
     "ast_hash": "a201318b510b68a76f3ba4b6b19d2c30",
     "semantic_hash": ""
   },
@@ -2664,15 +2664,15 @@
     "semantic_hash": ""
   },
   ".specs/LESSONS.md": {
-    "mtime": 1797617296.1719792,
-    "seen": 1797620586.113348,
+    "mtime": 1798056758.4178655,
+    "seen": 1798057815.792514,
     "ast_hash": "8f89edcdd8310213d0e8113454af5bc7",
     "semantic_hash": ""
   },
   ".specs/STATE.md": {
-    "mtime": 1795877358.7469482,
-    "seen": 1795915810.1994917,
-    "ast_hash": "955bd63f327375a967fd34c017ab57c1",
+    "mtime": 1798057326.9855628,
+    "seen": 1798057815.7925172,
+    "ast_hash": "ae709bbccaee7adbc266fbc05b5e5f37",
     "semantic_hash": ""
   },
   ".specs/features/account-reset/design.md": {
@@ -2982,10 +2982,10 @@
     "semantic_hash": ""
   },
   ".specs/features/equipment/spec.md": {
-    "mtime": 1795919826.064753,
-    "seen": 1795940523.5560036,
-    "ast_hash": "85ec5016a9806a54fef1e9e47b84abff",
-    "semantic_hash": "85ec5016a9806a54fef1e9e47b84abff"
+    "mtime": 1798056758.4208648,
+    "seen": 1798057815.8044271,
+    "ast_hash": "c39bde4745b27b382a41a5281df6310c",
+    "semantic_hash": ""
   },
   ".specs/features/equipment/tasks.md": {
     "mtime": 1794684225.3539472,
@@ -3090,10 +3090,10 @@
     "semantic_hash": ""
   },
   ".specs/features/normalized-schema/spec.md": {
-    "mtime": 1795919246.0240076,
-    "seen": 1795940523.563511,
-    "ast_hash": "828a3011271b37597bea8f5f24154f46",
-    "semantic_hash": "828a3011271b37597bea8f5f24154f46"
+    "mtime": 1798056758.689324,
+    "seen": 1798057815.810328,
+    "ast_hash": "4073344360b0cfacd0b53e38da618191",
+    "semantic_hash": ""
   },
   ".specs/features/normalized-schema/tasks.md": {
     "mtime": 1794684225.54607,
@@ -3240,14 +3240,14 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795888075.0596,
-    "seen": 1795915810.2432766,
-    "ast_hash": "60cf4ee801ebaf821487203deb5adc3f",
+    "mtime": 1798057137.99157,
+    "seen": 1798057815.8229225,
+    "ast_hash": "1e579829e53d4c9728f8b983359d49d7",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797630057.5488796,
-    "seen": 1797630118.2870667,
+    "mtime": 1798056758.6924088,
+    "seen": 1798057815.8229249,
     "ast_hash": "4a6e8c6d42423d28317ef20d39553b4d",
     "semantic_hash": ""
   },
@@ -5952,8 +5952,8 @@
     "semantic_hash": ""
   },
   ".reversa/reversa-config.json": {
-    "mtime": 1795920603.3648612,
-    "seen": 1795940523.150485,
+    "mtime": 1798056758.4168575,
+    "seen": 1798057815.6307979,
     "ast_hash": "f2b977e7b9221bad419fac790818641e",
     "semantic_hash": ""
   },
@@ -8670,15 +8670,15 @@
     "semantic_hash": ""
   },
   ".agents/skills/impeccable/scripts/data/font-index.json": {
-    "mtime": 1794482528.8788726,
-    "seen": 1795542950.6045542,
-    "ast_hash": "",
+    "mtime": 1794741488.5931978,
+    "seen": 1798057815.5942843,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
     "semantic_hash": ""
   },
   ".claude/skills/impeccable/scripts/data/font-index.json": {
-    "mtime": 1794482528.8788726,
-    "seen": 1795542950.6049788,
-    "ast_hash": "",
+    "mtime": 1797617243.7995305,
+    "seen": 1798057815.611048,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
     "semantic_hash": ""
   },
   ".specs/features/ui-redesign/design.md": {
@@ -8712,15 +8712,15 @@
     "semantic_hash": ""
   },
   "game/e2e/uiRedesign.spec.js": {
-    "mtime": 1795887498.842587,
-    "seen": 1795915810.0365324,
-    "ast_hash": "c6830763d4c70c8870b2f93574525ba4",
+    "mtime": 1798056759.6044962,
+    "seen": 1798057815.6870666,
+    "ast_hash": "1d90a9d6b33690f125057990e43efad2",
     "semantic_hash": ""
   },
   "game/ui-review/uiRedesign.shots.js": {
-    "mtime": 1795843303.7528577,
-    "seen": 1795915810.088085,
-    "ast_hash": "9879d347c0f3fe21ce6b64672c8f3114",
+    "mtime": 1798056759.6381612,
+    "seen": 1798057815.7219293,
+    "ast_hash": "ac2bd1618bb3d2d1f79431eb2c5f378f",
     "semantic_hash": ""
   },
   "game/public/assets/ui-parchment.jpg": {
@@ -9378,8 +9378,8 @@
     "semantic_hash": ""
   },
   "PROMPTS_ASSETS_MONSTROS.md": {
-    "mtime": 1795920603.386624,
-    "seen": 1795940523.598016,
+    "mtime": 1798056758.6944275,
+    "seen": 1798057815.8234353,
     "ast_hash": "080b10de2a1a41e9fa9b47d36a73a283",
     "semantic_hash": ""
   },
@@ -9504,9 +9504,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/PreviousBackendCompatibilityIT.kt": {
-    "mtime": 1795887498.8146188,
-    "seen": 1795915810.0021877,
-    "ast_hash": "bfcb72ba8c2e0fff3f77a2196aafd4eb",
+    "mtime": 1798056759.5800445,
+    "seen": 1798057815.661012,
+    "ast_hash": "60c3893ad089b6a64125b83e41009db5",
     "semantic_hash": ""
   },
   ".specs/features/campaign-chapters/report.html": {
@@ -10380,9 +10380,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/StageAddsMigrationIT.kt": {
-    "mtime": 1795654758.5515733,
-    "seen": 1795736622.2409632,
-    "ast_hash": "94f2e3b20a487758b29fdf625561fe5b",
+    "mtime": 1798056759.5810542,
+    "seen": 1798057815.6622984,
+    "ast_hash": "63955993a4e3ed7b19e215b815cf38f0",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/TeamRepositoryIT.kt": {
@@ -10422,9 +10422,9 @@
     "semantic_hash": ""
   },
   "game/e2e/heroTeamCombat.spec.js": {
-    "mtime": 1795843303.7295055,
-    "seen": 1795915810.0348225,
-    "ast_hash": "98c7edefab3deb3174998ad233b511c6",
+    "mtime": 1798056759.593516,
+    "seen": 1798057815.6830184,
+    "ast_hash": "ae6d8640915f7af267af66d9f2d69212",
     "semantic_hash": ""
   },
   "game/e2e/heroTeamEditing.spec.js": {
@@ -10452,9 +10452,9 @@
     "semantic_hash": ""
   },
   "game/e2e/minibossAdds.spec.js": {
-    "mtime": 1797623804.3146167,
-    "seen": 1797630117.0322783,
-    "ast_hash": "5a698f06227c22cacc8eb33a8fe0013c",
+    "mtime": 1798056759.596522,
+    "seen": 1798057815.683775,
+    "ast_hash": "aff59da5b82ae27655aef6d3ad3fd0fa",
     "semantic_hash": ""
   },
   "game/e2e/minibossAddsSkills.spec.js": {
@@ -10464,9 +10464,9 @@
     "semantic_hash": ""
   },
   "game/e2e/minibossAddsTarget.spec.js": {
-    "mtime": 1795843303.7335522,
-    "seen": 1795915810.034845,
-    "ast_hash": "b449b66082daedf5ca24e3e53cfafeeb",
+    "mtime": 1798056759.596522,
+    "seen": 1798057815.683926,
+    "ast_hash": "51ad8dbcddfaff4dda77b27327d73542",
     "semantic_hash": ""
   },
   "game/e2e/unifiedDamage.spec.js": {
@@ -11178,9 +11178,9 @@
     "semantic_hash": ""
   },
   "game/e2e/blackAwarenessStaff.spec.js": {
-    "mtime": 1795919826.0737798,
-    "seen": 1795940523.2492342,
-    "ast_hash": "8741045e0a25b12eb18468476bfc9230",
+    "mtime": 1798056759.5900118,
+    "seen": 1798057815.68079,
+    "ast_hash": "4a61d5994ad2528a51f8ce5ba755c666",
     "semantic_hash": ""
   },
   "game/e2e/blackAwarenessStaffDamage.spec.js": {
@@ -11946,9 +11946,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/EarlyGameRebalanceMigrationIT.kt": {
-    "mtime": 1795841050.6989236,
-    "seen": 1795843237.574414,
-    "ast_hash": "57a5e64fe8d16c2e6e1c924f7c803574",
+    "mtime": 1798056759.5769002,
+    "seen": 1798057815.65935,
+    "ast_hash": "f8ef90bfd5d5e04cbecf18a14385a4cc",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/LegacyRepositoryIT.kt": {
@@ -11958,9 +11958,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/MonsterAffixesMigrationIT.kt": {
-    "mtime": 1795654758.5375853,
-    "seen": 1795736622.240939,
-    "ast_hash": "cc92acb3f408a5948be9b93026ab6ed2",
+    "mtime": 1798056759.578527,
+    "seen": 1798057815.6608453,
+    "ast_hash": "0900466b631ed38e2873c7647049994b",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/ResetLegacyTest.kt": {
@@ -11970,9 +11970,9 @@
     "semantic_hash": ""
   },
   "game/e2e/earlyGameRebalance.spec.js": {
-    "mtime": 1795843320.8050663,
-    "seen": 1795915810.03479,
-    "ast_hash": "3e6fba4286b277e13f33d5b4e732821e",
+    "mtime": 1798056759.59101,
+    "seen": 1798057815.682141,
+    "ast_hash": "134190b7d2a919abbd9f678fd3fd337e",
     "semantic_hash": ""
   },
   "game/e2e/earlyGameRebalanceTalents.spec.js": {
@@ -11982,9 +11982,9 @@
     "semantic_hash": ""
   },
   "game/e2e/monsterAffixes.spec.js": {
-    "mtime": 1795843303.7345195,
-    "seen": 1795915810.0348485,
-    "ast_hash": "67dce1f0688b98abb296cc0cb84176b0",
+    "mtime": 1798056759.597522,
+    "seen": 1798057815.6839285,
+    "ast_hash": "8bee31ebfee9081b8c10642543273602",
     "semantic_hash": ""
   },
   "game/e2e/monsterAffixesHud.spec.js": {
@@ -12048,15 +12048,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/combat/monsterAffix.js": {
-    "mtime": 1795646569.9203453,
-    "seen": 1795736622.2421024,
-    "ast_hash": "f508ed19cda7f3847e533572f0c3e321",
+    "mtime": 1798056759.6292493,
+    "seen": 1798057815.7117808,
+    "ast_hash": "7dd506f4f32c5c17ff7bd74105ac1e79",
     "semantic_hash": ""
   },
   "game/src/domain/combat/monsterAffix.test.js": {
-    "mtime": 1795836676.2806294,
-    "seen": 1795837379.3682387,
-    "ast_hash": "66fa78d69c80ed510bd2665a57cafbee",
+    "mtime": 1798056759.6292493,
+    "seen": 1798057815.7117827,
+    "ast_hash": "cc94534e58a8ddd80f1324e0e26db418",
     "semantic_hash": ""
   },
   "game/ui-review/earlyGameRebalance.shots.js": {
@@ -12156,9 +12156,9 @@
     "semantic_hash": ""
   },
   ".specs/features/reset-legacy-drops/spec.md": {
-    "mtime": 1795919246.025007,
-    "seen": 1795940523.5673172,
-    "ast_hash": "c4ea6f40d2cc3eb09c8aedc67f3b9dd1",
+    "mtime": 1798056758.689324,
+    "seen": 1798057815.8129878,
+    "ast_hash": "d6916912511115d2e86e4341b5d351a2",
     "semantic_hash": ""
   },
   ".specs/features/reset-legacy-drops/tasks.md": {
@@ -12762,9 +12762,9 @@
     "semantic_hash": ""
   },
   "game/e2e/teamClickDamage.spec.js": {
-    "mtime": 1795843303.741229,
-    "seen": 1795915810.0357447,
-    "ast_hash": "262fe02b595bdd4ea13644671bc828f3",
+    "mtime": 1798056759.6034558,
+    "seen": 1798057815.6864676,
+    "ast_hash": "6af3376dccc637179e5d58a2147242d6",
     "semantic_hash": ""
   },
   "game/ui-review/teamClickDamage.shots.js": {
@@ -12996,9 +12996,9 @@
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/ClickPowerTest.kt": {
-    "mtime": 1795919826.071767,
-    "seen": 1795940523.2255406,
-    "ast_hash": "3b177c0084994e22c9a00e04b861ac85",
+    "mtime": 1798056759.5880044,
+    "seen": 1798057815.668343,
+    "ast_hash": "630c72a4950d59dc96199a001a2c86c9",
     "semantic_hash": ""
   },
   "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/domain/RankingsTest.kt": {
@@ -13026,9 +13026,9 @@
     "semantic_hash": ""
   },
   "game/e2e/portugueseText.spec.js": {
-    "mtime": 1795844333.5068982,
-    "seen": 1795915810.0351408,
-    "ast_hash": "5b437a648a1e9fc700af38e00a9cac8d",
+    "mtime": 1798056759.5985255,
+    "seen": 1798057815.684078,
+    "ast_hash": "888272e9af24f37726cbaddebaefbef3",
     "semantic_hash": ""
   },
   "game/e2e/rankings.spec.js": {
@@ -13038,27 +13038,27 @@
     "semantic_hash": ""
   },
   "game/e2e/storyChapterOne.spec.js": {
-    "mtime": 1795939882.9104092,
-    "seen": 1795940523.2598512,
-    "ast_hash": "70a18fb66eb2cf9e996501ebe2afe392",
+    "mtime": 1798056759.599523,
+    "seen": 1798057815.6851137,
+    "ast_hash": "9d306fc34d3c01db08fdc2e79d6d9c80",
     "semantic_hash": ""
   },
   "game/e2e/storyFixture.spec.js": {
-    "mtime": 1795939882.911408,
-    "seen": 1795940523.259857,
-    "ast_hash": "f9bc401874cbe1bbb8f7343435a4cfde",
+    "mtime": 1798056759.599523,
+    "seen": 1798057815.6851158,
+    "ast_hash": "0ab5cc1f7ac1847d4769e4bdfe6952f9",
     "semantic_hash": ""
   },
   "game/e2e/storyReplay.spec.js": {
-    "mtime": 1795939882.9124122,
-    "seen": 1795940523.2598631,
-    "ast_hash": "f40b09db8caa1aa35b771b0f6f836717",
+    "mtime": 1798056759.6005483,
+    "seen": 1798057815.6851182,
+    "ast_hash": "2f02b95ad20b2e46bf9ea364e139cd7c",
     "semantic_hash": ""
   },
   "game/e2e/storyScenes.spec.js": {
-    "mtime": 1795939882.913415,
-    "seen": 1795940523.259868,
-    "ast_hash": "f012ce65ec04c6e4be9f3ccbedf2db1e",
+    "mtime": 1798056759.6005483,
+    "seen": 1798057815.68512,
+    "ast_hash": "dba4289607681783319122d3c2667df8",
     "semantic_hash": ""
   },
   "game/e2e/storyStage.spec.js": {
@@ -13068,9 +13068,9 @@
     "semantic_hash": ""
   },
   "game/e2e/support/story.js": {
-    "mtime": 1795939882.9154196,
-    "seen": 1795940523.261292,
-    "ast_hash": "1a864a2fcdd2705a3ec0cee537baa649",
+    "mtime": 1798056759.6027007,
+    "seen": 1798057815.6857297,
+    "ast_hash": "88ede5e928c216d7d94d5d884178ddaf",
     "semantic_hash": ""
   },
   "game/src/adapters/http/rankingApi.js": {
@@ -13122,15 +13122,15 @@
     "semantic_hash": ""
   },
   "game/src/adapters/storage/storySeen.js": {
-    "mtime": 1795939882.9184418,
-    "seen": 1795940523.2942395,
-    "ast_hash": "8feb07ca0bac19a14240ddb8767a7ecb",
+    "mtime": 1798056759.621219,
+    "seen": 1798057815.7031093,
+    "ast_hash": "f44db7c6c1d6afc5bf028d0a9d846102",
     "semantic_hash": ""
   },
   "game/src/adapters/storage/storySeen.test.js": {
-    "mtime": 1795939882.920304,
-    "seen": 1795940523.294243,
-    "ast_hash": "a1ab72cc395759bf54e3fa63892c43d7",
+    "mtime": 1798056759.621219,
+    "seen": 1798057815.703112,
+    "ast_hash": "540718d64948b9b90fccb1d4291c0639",
     "semantic_hash": ""
   },
   "game/src/application/rankings/rankingBoard.js": {
@@ -13200,15 +13200,15 @@
     "semantic_hash": ""
   },
   "game/src/domain/story/storyScenes.js": {
-    "mtime": 1795939882.9213188,
-    "seen": 1795940523.3258147,
-    "ast_hash": "242a2b7a3a88719e79fea5e367cdf567",
+    "mtime": 1798056759.6317146,
+    "seen": 1798057815.7173126,
+    "ast_hash": "7c9600878fccf5e7d63e664f3ea8913f",
     "semantic_hash": ""
   },
   "game/src/domain/story/storyScenes.test.js": {
-    "mtime": 1795939882.9223232,
-    "seen": 1795940523.3258219,
-    "ast_hash": "02c738870f7fea399390855591fa7f31",
+    "mtime": 1798056759.6327136,
+    "seen": 1798057815.717315,
+    "ast_hash": "914766c01095d5e835e58d58f4962ae6",
     "semantic_hash": ""
   },
   "game/src/domain/story/storyText.js": {
@@ -13236,9 +13236,9 @@
     "semantic_hash": ""
   },
   "game/ui-review/portugueseText.shots.js": {
-    "mtime": 1795848838.7969954,
-    "seen": 1795915810.0872867,
-    "ast_hash": "3a071272b195d0e799255ccf784235ef",
+    "mtime": 1798056759.634714,
+    "seen": 1798057815.7205772,
+    "ast_hash": "c303d8fda91ba1b8fcfda939346fd26c",
     "semantic_hash": ""
   },
   "game/ui-review/rankings.shots.js": {
@@ -13248,21 +13248,21 @@
     "semantic_hash": ""
   },
   "game/ui-review/storyScenes.shots.js": {
-    "mtime": 1795939882.9233625,
-    "seen": 1795940523.3340774,
-    "ast_hash": "c7ab570c24d1a0fec8409145d4093928",
+    "mtime": 1798056759.6357138,
+    "seen": 1798057815.7208788,
+    "ast_hash": "c5cf3a41513144da6955aa440c05e9ef",
     "semantic_hash": ""
   },
   "game/ui-review/talentIconFit.shots.js": {
-    "mtime": 1795939882.9233625,
-    "seen": 1795940523.3347676,
-    "ast_hash": "93c82b563f75381459570c1a99ad6e3c",
+    "mtime": 1798056759.6357138,
+    "seen": 1798057815.721178,
+    "ast_hash": "dad7943f53fb3ee44ec4eb581fcb2699",
     "semantic_hash": ""
   },
   "game/ui-review/talentIconFitBag.shots.js": {
-    "mtime": 1795939882.924386,
-    "seen": 1795940523.334775,
-    "ast_hash": "93dbb1866345abae47b22c8d78039e9a",
+    "mtime": 1798056759.636716,
+    "seen": 1798057815.7211807,
+    "ast_hash": "8e289308a21ed76e8912cd27bc40bea0",
     "semantic_hash": ""
   },
   ".specs/features/portuguese-text/report.html": {
@@ -13794,116 +13794,116 @@
     "semantic_hash": ""
   },
   "art/a1-darkness-miniboss.png.png": {
-    "mtime": 1795914219.8731205,
-    "seen": 1795915810.3809497,
+    "mtime": 1798056758.7381308,
+    "seen": 1798057815.9108977,
     "ast_hash": "2101144e84c020740d761f72038cac4b",
     "semantic_hash": ""
   },
   "art/a1-darkness-monster-01.png.png": {
-    "mtime": 1795914138.8814676,
-    "seen": 1795915810.3809547,
+    "mtime": 1798056758.7802312,
+    "seen": 1798057815.9109015,
     "ast_hash": "4d74e93bb7de2e5639a84efcd8cd6df0",
     "semantic_hash": ""
   },
   "art/a1-darkness-monster-02.png.png": {
-    "mtime": 1795914381.4352036,
-    "seen": 1795915810.3809583,
+    "mtime": 1798056758.818179,
+    "seen": 1798057815.9109037,
     "ast_hash": "4d45485905379aa58ec295c20471da53",
     "semantic_hash": ""
   },
   "art/a1-fire-miniboss.png.png": {
-    "mtime": 1795914164.990555,
-    "seen": 1795915810.3809612,
+    "mtime": 1798056758.87193,
+    "seen": 1798057815.9109058,
     "ast_hash": "6c165a8364ac70a1dfaf959bd78292b2",
     "semantic_hash": ""
   },
   "art/a1-fire-monster-01.png.png": {
-    "mtime": 1795913988.2994938,
-    "seen": 1795915810.3809652,
+    "mtime": 1798056758.9113042,
+    "seen": 1798057815.9109085,
     "ast_hash": "3702f2e5fea43dff66ec8c31c2315fa9",
     "semantic_hash": ""
   },
   "art/a1-fire-monster-02.png.png": {
-    "mtime": 1795914064.7599442,
-    "seen": 1795915810.3809679,
+    "mtime": 1798056758.9508736,
+    "seen": 1798057815.9109104,
     "ast_hash": "d3126411c3d4582f32e9832cb80b66c7",
     "semantic_hash": ""
   },
   "art/a1-light-miniboss.png.png": {
-    "mtime": 1795914207.8128312,
-    "seen": 1795915810.3809707,
+    "mtime": 1798056759.009111,
+    "seen": 1798057815.9109125,
     "ast_hash": "6955c9c541a8da39b08feffc72e7e0ab",
     "semantic_hash": ""
   },
   "art/a1-light-monster-01.png.png": {
-    "mtime": 1795914124.8797216,
-    "seen": 1795915810.380973,
+    "mtime": 1798056759.048406,
+    "seen": 1798057815.9109144,
     "ast_hash": "7313ea4db4bd5acec82dab2c6562dcaa",
     "semantic_hash": ""
   },
   "art/a1-light-monster-02.png.png": {
-    "mtime": 1795914359.737403,
-    "seen": 1795915810.3809752,
+    "mtime": 1798056759.084741,
+    "seen": 1798057815.9109159,
     "ast_hash": "f1b9e49a0b7f70ec07250dee00ddeba6",
     "semantic_hash": ""
   },
   "art/a1-nature-miniboss.png.png": {
-    "mtime": 1795914192.0925062,
-    "seen": 1795915810.3809779,
+    "mtime": 1798056759.143588,
+    "seen": 1798057815.9109173,
     "ast_hash": "4004b295607af48254bb4082e31dff66",
     "semantic_hash": ""
   },
   "art/a1-nature-monster-01.png.png": {
-    "mtime": 1795914107.722128,
-    "seen": 1795915810.3809805,
+    "mtime": 1798056759.1816292,
+    "seen": 1798057815.9109194,
     "ast_hash": "be24c009e364e2e9c87dcf8430ab821c",
     "semantic_hash": ""
   },
   "art/a1-nature-monster-02.png.png": {
-    "mtime": 1795914332.5464916,
-    "seen": 1795915810.380983,
+    "mtime": 1798056759.2196803,
+    "seen": 1798057815.9109209,
     "ast_hash": "a91ba8713381b6b5229074c0438a3fe3",
     "semantic_hash": ""
   },
   "art/a1-water-miniboss.png.png": {
-    "mtime": 1795914178.431849,
-    "seen": 1795915810.3809853,
+    "mtime": 1798056759.2761931,
+    "seen": 1798057815.9109225,
     "ast_hash": "13c2cd43478ee821f4ebdb0662423acd",
     "semantic_hash": ""
   },
   "art/a1-water-monster-01.png.png": {
-    "mtime": 1795914091.8205898,
-    "seen": 1795915810.3809881,
+    "mtime": 1798056759.3150961,
+    "seen": 1798057815.9109244,
     "ast_hash": "61b2d728290be8c9eab418854980a9c7",
     "semantic_hash": ""
   },
   "art/boss-c01.png.png": {
-    "mtime": 1795914234.4615426,
-    "seen": 1795915810.3809907,
+    "mtime": 1798056759.3624816,
+    "seen": 1798057815.9109266,
     "ast_hash": "7a93a26f92eaaec25d18dbf5f48d00f5",
     "semantic_hash": ""
   },
   "art/boss-c02.png.png": {
-    "mtime": 1795914248.5207648,
-    "seen": 1795915810.3809934,
+    "mtime": 1798056759.4053454,
+    "seen": 1798057815.9109294,
     "ast_hash": "085f0ae5902b5f4378100c93799c620b",
     "semantic_hash": ""
   },
   "art/boss-c03.png.png": {
-    "mtime": 1795914259.7434714,
-    "seen": 1795915810.380996,
+    "mtime": 1798056759.4487963,
+    "seen": 1798057815.910931,
     "ast_hash": "121d0f739ab5c52c6ea3242281328562",
     "semantic_hash": ""
   },
   "art/boss-c04.png.png": {
-    "mtime": 1795914271.446766,
-    "seen": 1795915810.3809984,
+    "mtime": 1798056759.5089004,
+    "seen": 1798057815.910933,
     "ast_hash": "4794486fed7a008536c66f3ea03cdd3f",
     "semantic_hash": ""
   },
   "art/boss-c05.png.png": {
-    "mtime": 1795914299.078029,
-    "seen": 1795915810.3810008,
+    "mtime": 1798056759.5682654,
+    "seen": 1798057815.910935,
     "ast_hash": "8f90d3684532e0d5f6dcf3e3aa1395a5",
     "semantic_hash": ""
   },
@@ -14154,189 +14154,453 @@
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/hitEffects.js": {
-    "mtime": 1797632158.1099367,
-    "seen": 1797632732.0775247,
+    "mtime": 1798056759.616222,
+    "seen": 1798057815.6940892,
     "ast_hash": "78a4d0426491ed52d6ed084ac4ee1df8",
     "semantic_hash": ""
   },
   "game/src/adapters/phaser/hitEffects.test.js": {
-    "mtime": 1797632158.1109009,
-    "seen": 1797632732.077533,
+    "mtime": 1798056759.616222,
+    "seen": 1798057815.6940923,
     "ast_hash": "a4b9836eeb33bb871ebc661c5d84b0ed",
     "semantic_hash": ""
   },
   "game/src/domain/combat/hitEffects.js": {
-    "mtime": 1797632158.112902,
-    "seen": 1797632732.1183176,
+    "mtime": 1798056759.625664,
+    "seen": 1798057815.7114723,
     "ast_hash": "6b6050babbfd7d225f971927aee95691",
     "semantic_hash": ""
   },
   "game/src/domain/combat/hitEffects.test.js": {
-    "mtime": 1797632158.1139307,
-    "seen": 1797632732.1183228,
+    "mtime": 1798056759.625664,
+    "seen": 1798057815.7114751,
     "ast_hash": "5ff24c826fbf977d36d9293c5666e3bf",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/design.md": {
-    "mtime": 1797632158.0810196,
-    "seen": 1797632732.3781674,
+    "mtime": 1798056758.4218664,
+    "seen": 1798057815.8089457,
     "ast_hash": "6fe9a20b078470677df5495254f55d8b",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/spec.md": {
-    "mtime": 1797632650.344178,
-    "seen": 1797632732.378174,
+    "mtime": 1798056758.4238665,
+    "seen": 1798057815.8089516,
     "ast_hash": "928fad9721fb690f20fedefa8915cba4",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/tasks.md": {
-    "mtime": 1797632663.146204,
-    "seen": 1797632732.378179,
-    "ast_hash": "d3647ae342dabc31dd8b33f4c9cfac14",
+    "mtime": 1798056758.4258647,
+    "seen": 1798057815.8089538,
+    "ast_hash": "af08410235d678ff54ac19cd9bb0713a",
     "semantic_hash": ""
   },
   "game/e2e/hitEffects.spec.js": {
-    "mtime": 1797631108.8948698,
-    "seen": 1797632732.044544,
-    "ast_hash": "5dbf2a06b112f52ed3cb335da9f2dcf4",
+    "mtime": 1798056759.594524,
+    "seen": 1798057815.68377,
+    "ast_hash": "4d81b043f0fb62a6da4f4c15fc6760be",
     "semantic_hash": ""
   },
   "game/ui-review/hitEffects.shots.js": {
-    "mtime": 1797630431.0822632,
-    "seen": 1797630623.921813,
-    "ast_hash": "0b2704274ad77197965a981b07831a7c",
+    "mtime": 1798056759.6337137,
+    "seen": 1798057815.720279,
+    "ast_hash": "a2c260953377c71bd93de6b469ddae4d",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review.html": {
-    "mtime": 1797632650.343178,
-    "seen": 1797632732.3781862,
+    "mtime": 1798056758.4268649,
+    "seen": 1798057815.8089566,
     "ast_hash": "b0ec08412150c68fb1fe9cfdf8ee7f3d",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/01-fire-slash-crop-desktop.png": {
-    "mtime": 1797632158.0879266,
-    "seen": 1797632732.5023801,
+    "mtime": 1798056758.428867,
+    "seen": 1798057815.8655887,
     "ast_hash": "38c436b49e78e75d83aed437a450de2b",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/01-fire-slash-desktop.png": {
-    "mtime": 1797632158.0944407,
-    "seen": 1797632732.5023854,
+    "mtime": 1798056758.4368145,
+    "seen": 1798057815.8655918,
     "ast_hash": "dcd24078bf83f472fc048a2c13f8d381",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/01c-fire-slash-start-crop-desktop.png": {
-    "mtime": 1797630297.3195908,
-    "seen": 1797630624.2805598,
+    "mtime": 1798056758.4380672,
+    "seen": 1798057815.8655944,
     "ast_hash": "094ee8af9c7681c84215581ae0e468e0",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/02-water-bubbles-crop-desktop.png": {
-    "mtime": 1797630251.2592566,
-    "seen": 1797630624.2805703,
+    "mtime": 1798056758.441389,
+    "seen": 1798057815.8655982,
     "ast_hash": "3e492b353b072bf0a0e59a03ba401fff",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/02-water-bubbles-desktop.png": {
-    "mtime": 1797630251.1324105,
-    "seen": 1797630624.2805767,
+    "mtime": 1798056758.448914,
+    "seen": 1798057815.8656006,
     "ast_hash": "bae9ef8fa3294eb2bf069ea6747f8b07",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/03-nature-leaves-crop-desktop.png": {
-    "mtime": 1797630265.3034086,
-    "seen": 1797630624.2805824,
+    "mtime": 1798056758.4504232,
+    "seen": 1798057815.8656027,
     "ast_hash": "b3a6fa55a8520c96a053d1bd430b3b01",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/03-nature-leaves-desktop.png": {
-    "mtime": 1797630265.176608,
-    "seen": 1797630624.280587,
+    "mtime": 1798056758.4583414,
+    "seen": 1798057815.8656046,
     "ast_hash": "761bf93963331d731c0e7fb4a13b21c4",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/04-light-flashes-crop-desktop.png": {
-    "mtime": 1797630276.436736,
-    "seen": 1797630624.280591,
+    "mtime": 1798056758.4598503,
+    "seen": 1798057815.8656063,
     "ast_hash": "16f42238d08b034f155bfce71bb892c5",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/04-light-flashes-desktop.png": {
-    "mtime": 1797630276.3345296,
-    "seen": 1797630624.2805958,
+    "mtime": 1798056758.469093,
+    "seen": 1798057815.8656082,
     "ast_hash": "2c7ae46b1c16e7589bd6b6216902b727",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/05-darkness-smoke-crop-desktop.png": {
-    "mtime": 1797632158.0954404,
-    "seen": 1797632732.5048413,
+    "mtime": 1798056758.4721637,
+    "seen": 1798057815.86561,
     "ast_hash": "1ea2f6793d3186325ba7dd88ada4c685",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/05-darkness-smoke-desktop.png": {
-    "mtime": 1797632158.1028335,
-    "seen": 1797632732.5048454,
+    "mtime": 1798056758.4791749,
+    "seen": 1798057815.8656118,
     "ast_hash": "93ebe5eda0a26aadfa81692fc8733183",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/06-recoil-peak-desktop.png": {
-    "mtime": 1797630345.9148712,
-    "seen": 1797630624.2806094,
+    "mtime": 1798056758.4855156,
+    "seen": 1798057815.865614,
     "ast_hash": "2eacebf68458d4c5d492dd8f36b05efe",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/07-rapid-clicks-desktop.png": {
-    "mtime": 1797630357.909191,
-    "seen": 1797630624.2806156,
+    "mtime": 1798056758.4961612,
+    "seen": 1798057815.8656175,
     "ast_hash": "7f8194e2f2265825f4eb26cd8c951a33",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/08-critical-over-slash-desktop.png": {
-    "mtime": 1797630369.6443844,
-    "seen": 1797630624.280619,
+    "mtime": 1798056758.5017776,
+    "seen": 1798057815.8656194,
     "ast_hash": "a51f1e23fcf52bbbc58176faed16a973",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/09-add-hit-desktop.png": {
-    "mtime": 1797630380.8362677,
-    "seen": 1797630624.2806215,
+    "mtime": 1798056758.5068266,
+    "seen": 1798057815.865621,
     "ast_hash": "1417126fdd0466ebc24aeecc9e1edaa8",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/10-no-art-monster-desktop.png": {
-    "mtime": 1797632158.1079354,
-    "seen": 1797632732.5069625,
+    "mtime": 1798056758.5118232,
+    "seen": 1798057815.8656228,
     "ast_hash": "4dbb75be608720e53c44e573472f9815",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/01d-fire-slash-fade-crop-desktop.png": {
-    "mtime": 1797630309.1004944,
-    "seen": 1797630624.2805657,
+    "mtime": 1798056758.4390678,
+    "seen": 1798057815.8655965,
     "ast_hash": "5353eb47e9cecad7c016f70844e581f2",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/06b-recoil-tint-end-desktop.png": {
-    "mtime": 1797630319.804747,
-    "seen": 1797630624.2806132,
+    "mtime": 1798056758.4911487,
+    "seen": 1798057815.8656156,
     "ast_hash": "8ca3f5a9eaa04292f0196e0a5d3e8e94",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/11-click-beside-crop-desktop.png": {
-    "mtime": 1797630334.689579,
-    "seen": 1797630624.2806273,
+    "mtime": 1798056758.5137858,
+    "seen": 1798057815.865625,
     "ast_hash": "b28a602725b9ffdf64f347a621077c92",
     "semantic_hash": ""
   },
   ".specs/features/hit-effects/ui-review/11-click-beside-desktop.png": {
-    "mtime": 1797630334.5612085,
-    "seen": 1797630624.2806304,
+    "mtime": 1798056758.5198905,
+    "seen": 1798057815.8656268,
     "ast_hash": "5014f057b288293a993e895e0661b6dd",
     "semantic_hash": ""
   },
-  "game/package-lock.json": {
-    "mtime": 1794687958.4424148,
-    "seen": 1795736622.2501636,
-    "ast_hash": "7e66a97089c53472c89fdf670195c5a7",
+  ".claude/skills/publish/launch.sh": {
+    "mtime": 1798056758.4163504,
+    "seen": 1798057815.6119556,
+    "ast_hash": "4e4585e488cec6be66ea95882dc14968",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/balance.mjs": {
+    "mtime": 1798056758.5228891,
+    "seen": 1798057815.6323757,
+    "ast_hash": "e5ec7c05dd9516fc1c208361f2dbde84",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/build.mjs": {
+    "mtime": 1798056758.5243506,
+    "seen": 1798057815.6323786,
+    "ast_hash": "524f090d389767968a8a34d793ed07c4",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/hooks.mjs": {
+    "mtime": 1798056758.5243506,
+    "seen": 1798057815.6323805,
+    "ast_hash": "14639213d26f4ed462d4a54d308c9f87",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/kits.mjs": {
+    "mtime": 1798056758.5257616,
+    "seen": 1798057815.632382,
+    "ast_hash": "246df46b161892494f0a748449c56d56",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/loot.mjs": {
+    "mtime": 1798056758.5267618,
+    "seen": 1798057815.632384,
+    "ast_hash": "29cb8a61be8be71c243aa31e17b5b4c6",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/model.mjs": {
+    "mtime": 1798056758.5277965,
+    "seen": 1798057815.6323857,
+    "ast_hash": "8a465a2e50d48d0d8cf1e53ebd2e8319",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/tables.mjs": {
+    "mtime": 1798056758.530807,
+    "seen": 1798057815.6323874,
+    "ast_hash": "7a968110b5284dcde2467bf762920c4c",
+    "semantic_hash": ""
+  },
+  "backend/src/test/kotlin/br/com/woodriver/infinity_grove_ws/adapter/repository/LateGameRebalanceMigrationIT.kt": {
+    "mtime": 1798056759.5769002,
+    "seen": 1798057815.6604958,
+    "ast_hash": "f9ff5629a49d2b2b8dc7170223072f17",
+    "semantic_hash": ""
+  },
+  "game/e2e/lateGameRebalance.spec.js": {
+    "mtime": 1798056759.5955255,
+    "seen": 1798057815.683773,
+    "ast_hash": "0a0beaca6103a1423782c1f8e8de31db",
+    "semantic_hash": ""
+  },
+  "game/public/style.css": {
+    "mtime": 1798056759.606959,
+    "seen": 1798057815.6878517,
+    "ast_hash": "4c289b2792b10ababc08ac8aaeacbc80",
+    "semantic_hash": ""
+  },
+  "game/src/farmLeaveStates.test.js": {
+    "mtime": 1798056759.6327136,
+    "seen": 1798057815.7179177,
+    "ast_hash": "79788a9195e1bd10848d68306bc23b61",
+    "semantic_hash": ""
+  },
+  "game/ui-review/lateGameRebalance.shots.js": {
+    "mtime": 1798056759.6337137,
+    "seen": 1798057815.720282,
+    "ast_hash": "7dc527d2da8dcf1fdd20f7b4d7f98117",
+    "semantic_hash": ""
+  },
+  ".claude/agents/publish.md": {
+    "mtime": 1798056758.4133494,
+    "seen": 1798057815.756953,
+    "ast_hash": "45b206b043d4209f6ad90867dd5fb929",
+    "semantic_hash": ""
+  },
+  ".claude/skills/publish/SKILL.md": {
+    "mtime": 1798056758.4153495,
+    "seen": 1798057815.7642684,
+    "ast_hash": "a62aa5a392f1836db79638fd0799b18e",
+    "semantic_hash": ""
+  },
+  ".specs/features/hit-effects/report.html": {
+    "mtime": 1798056758.4228668,
+    "seen": 1798057815.808949,
+    "ast_hash": "03a0b62233d67224936309a2fd2868df",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/design.md": {
+    "mtime": 1798056758.5208888,
+    "seen": 1798057815.8089585,
+    "ast_hash": "41456621353070938162f2392c4cc816",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/report.html": {
+    "mtime": 1798057765.767148,
+    "seen": 1798057815.8089602,
+    "ast_hash": "98f86afa7102832080ffc1541cb80694",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/sim/results.txt": {
+    "mtime": 1798056758.5297997,
+    "seen": 1798057815.8089623,
+    "ast_hash": "eb3a855c6ddb5efda30f89c546706d69",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/spec.md": {
+    "mtime": 1798056758.5318139,
+    "seen": 1798057815.808964,
+    "ast_hash": "e48cbe46b89bc6bdd88057b6318d26ae",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/tasks.md": {
+    "mtime": 1798056758.5328145,
+    "seen": 1798057815.808966,
+    "ast_hash": "d84f49162fecfbbb2b8e45e33f5eff11",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review.html": {
+    "mtime": 1798056758.5348098,
+    "seen": 1798057815.8089676,
+    "ast_hash": "413f4178db302f7117b2906abc9533de",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/01-chips-fire-desktop.png": {
+    "mtime": 1798056758.5439875,
+    "seen": 1798057815.865629,
+    "ast_hash": "a23c196795792fb78d69db534223a3bd",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/02-chips-water-desktop.png": {
+    "mtime": 1798056758.5547097,
+    "seen": 1798057815.8656306,
+    "ast_hash": "5d06157c2f9b83a6913ff5216c50c978",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/02b-chips-water-grayscale-desktop.png": {
+    "mtime": 1798056758.5661702,
+    "seen": 1798057815.8656325,
+    "ast_hash": "bbab3276cbad3741d928ad4ff2dadc48",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/03-chips-nature-desktop.png": {
+    "mtime": 1798056758.5736985,
+    "seen": 1798057815.865634,
+    "ast_hash": "f216908bccf5fbc1e6a05be13ddec8d3",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/04-no-chips-darkness-desktop.png": {
+    "mtime": 1798056758.583331,
+    "seen": 1798057815.8656359,
+    "ast_hash": "fcbb337408c1d373c8b1bbde62c0f9cb",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/05-chips-with-adds-desktop.png": {
+    "mtime": 1798056758.5918193,
+    "seen": 1798057815.865637,
+    "ast_hash": "49e0daa8a8a56c36e4aa8dbd339101be",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/05b-chips-with-adds-fire-desktop.png": {
+    "mtime": 1798056758.600371,
+    "seen": 1798057815.865639,
+    "ast_hash": "3e060ee993a8340c9574afd6e3cfdf94",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/06-shield-chip-desktop.png": {
+    "mtime": 1798056758.605369,
+    "seen": 1798057815.8656406,
+    "ast_hash": "7174fd5a559dce37a2574c9c3f863f87",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/07-battle-bar-desktop.png": {
+    "mtime": 1798056758.6103663,
+    "seen": 1798057815.865642,
+    "ast_hash": "300f7a089c538d0c5d28f647c07174ab",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/08-auto-click-window-desktop.png": {
+    "mtime": 1798056758.6176279,
+    "seen": 1798057815.8656437,
+    "ast_hash": "93457097a36252edeb4470a1969ce7ec",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/09-wheel-desktop.png": {
+    "mtime": 1798056758.6186323,
+    "seen": 1798057815.8656454,
+    "ast_hash": "11bcef835d7559261ecb2cf88211d40e",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10-map-farm-running-desktop.png": {
+    "mtime": 1798056758.6251209,
+    "seen": 1798057815.8656466,
+    "ast_hash": "1a7a032c2f35002a10548140c08071ee",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10b-map-leave-hover-desktop.png": {
+    "mtime": 1798056758.630124,
+    "seen": 1798057815.8656483,
+    "ast_hash": "d0a8bec07e78edf31e06779d688ce35e",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10c-map-leave-pressed-desktop.png": {
+    "mtime": 1798056758.6341257,
+    "seen": 1798057815.8656502,
+    "ast_hash": "a393c9d188b839ad6ca61fced56aaed3",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10d-map-leave-focus-desktop.png": {
+    "mtime": 1798056758.6384025,
+    "seen": 1798057815.8656511,
+    "ast_hash": "151571313dd0702cb77a477581c7aa58",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10e-after-leaving-desktop.png": {
+    "mtime": 1798056758.6442907,
+    "seen": 1798057815.8656528,
+    "ast_hash": "0356e3f63ec7c11e05f8bef88f636975",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10f-map-chapter-3-farm-desktop.png": {
+    "mtime": 1798056758.6508822,
+    "seen": 1798057815.8656545,
+    "ast_hash": "aaec056f405ddb8d00c1135e91461f98",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/10g-back-to-campaign-desktop.png": {
+    "mtime": 1798056758.6559377,
+    "seen": 1798057815.8656561,
+    "ast_hash": "911b6c51120242ba5954beb8778b71e1",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/11-map-no-farm-desktop.png": {
+    "mtime": 1798056758.66248,
+    "seen": 1798057815.8656573,
+    "ast_hash": "8887acc491a7e5fa0813ae4b2d15dee2",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/12-boss-affix-shell-desktop.png": {
+    "mtime": 1798056758.6692464,
+    "seen": 1798057815.865659,
+    "ast_hash": "902dd30c679336624f2c791a80c93907",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/12b-boss-affix-shield-desktop.png": {
+    "mtime": 1798056758.6742523,
+    "seen": 1798057815.8656604,
+    "ast_hash": "a9252e38961427bd81cc910fe13a2dad",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/12c-boss-affix-regeneration-desktop.png": {
+    "mtime": 1798056758.6807952,
+    "seen": 1798057815.865662,
+    "ast_hash": "ef4cb19375660a4e2111d38175dd6177",
+    "semantic_hash": ""
+  },
+  ".specs/features/late-game-rebalance/ui-review/12d-boss-affix-armored-desktop.png": {
+    "mtime": 1798056758.6883214,
+    "seen": 1798057815.8656638,
+    "ast_hash": "066a157eb89ad47a2dfbdac67c6e1628",
     "semantic_hash": ""
   }
 }
