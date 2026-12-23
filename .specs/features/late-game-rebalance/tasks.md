@@ -203,6 +203,8 @@ Re-pin:
 | `ChapterSeederIT` | `4_265_000L` -> `50_000_000L`; `303_165L` -> `1_616_880L` |
 | `FarmControllerIT` | `795` -> `780`; `114_000` -> `414_000`; chapter 2 `bossHealth` `12500` -> `7500` |
 | `ProgressControllerIT` | `69` -> `40`; `207` -> `120`; `898` -> `521`; both `130_000` -> `150_000`; both `114_000` -> `414_000`; `162_258` -> `589_251`; `483_000` -> `1_011_000`; chapter 2 `bossHealth` `12500` -> `7500`; `stages[9].minibossHealth` `2694` -> `1563`; the same new values in the three test names that quote the old ones |
+| `MonsterHealthMigrationIT` | stage 1 of chapter 1 `69L` -> `40L` |
+| `PreviousBackendCompatibilityIT` (V22 is one more migration) | `futureMigrations` of `lastVersion` 12, 13, 14, 15, 17, 18, 19, 20: 9, 8, 7, 6, 4, 3, 2, 1 -> 10, 9, 8, 7, 5, 4, 3, 2; new case `the release before the late game rebalance starts on the migrated schema and its validation ignores V22` (`lastVersion = 21`, `futureMigrations = 1`) |
 
 **Gate**: `cd backend && ./gradlew ktlintCheck compileTestKotlin`, then push and `node scripts/ci-wait.mjs ci/late-game-rebalance`
 **Done when**:

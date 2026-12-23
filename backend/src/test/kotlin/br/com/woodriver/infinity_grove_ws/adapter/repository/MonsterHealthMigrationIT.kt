@@ -16,7 +16,7 @@ class MonsterHealthMigrationIT : IntegrationTestBase() {
 
     @Test
     fun `a new database seeds the table`() {
-        assertEquals(69L, jdbc.queryForObject("select monster_hit_points from stages where chapter = 1 and number = 1", Long::class.java))
+        assertEquals(40L, jdbc.queryForObject("select monster_hit_points from stages where chapter = 1 and number = 1", Long::class.java))
         assertEquals(
             6761L,
             jdbc.queryForObject("select monster_hit_points from stages where chapter = 4 and number = 10", Long::class.java),
