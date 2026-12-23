@@ -621,7 +621,7 @@ Re-pin:
 
 ---
 
-#### T12: Author check [ ]
+#### T12: Author check [x]
 
 **Owner**: test-engineer
 **Goal**: Every acceptance criterion has a test with an exact assertion and CI is green.
@@ -637,9 +637,50 @@ Re-pin:
 **Gate**: `node scripts/ci-wait.mjs ci/late-game-rebalance`
 **Done when**:
 
-- [ ] Every job of the run is green, every AC has a row and there is no gap.
+- [x] Every job of the run is green, every AC has a row and there is no gap.
 
 **Commit**: `docs(late-game-rebalance): author check`
+
+**Author check** (mutants off). Paths: `U/` = `game/src/`, `E/` = `game/e2e/`, `LGR` = `E/lateGameRebalance.spec.js`, `BT/` as above.
+
+| AC | Unit / integration test | Browser test | Value asserted |
+| --- | --- | --- | --- |
+| LGR-01 AC1 disadvantage x0.3 | `U/domain/combat/elements.test.js:6` (table), `:22` | `LGR:77`, `LGR:86`, `E/hitEffects.spec.js` `Lyra's double click shows one effect` | 0.3 (health 99.7); 0.6 (99.4); 0.6 + 0.6 (998.8) |
+| LGR-01 AC2 other multipliers | `elements.test.js:6`, `:22` (25 pairs) | `E/elements.spec.js`, `E/heroTeamCombat.spec.js:301` | 2, 1.8, 0.9, 1 |
+| LGR-01 AC3 ally, skill, tick | `U/domain/skills/skillCombat.test.js:1098`, `:1662`, `:1672` | `LGR:86`, `LGR:98`, `LGR:107` | ally 0.6; skill 4.5 and 6.3; tick 0.6 and 0.84 |
+| LGR-02 AC1 two chips, texts, order | `U/adapters/phaser/ClickerGame.test.js:2284`, `:2294`, `:2304` | `LGR:128` (3 elements), `E/uiRedesign.spec.js:894`, `:920` | the six texts; weak left of resist, tops within 1 px, above the enemy line, row centred within 1 px |
+| LGR-02 AC2 `data-element` and dot | `ClickerGame.test.js:2288` to `:2310` | `LGR:128`, `LGR:152` | element ids; dot rgb(63, 143, 209), rgb(79, 154, 60), rgb(232, 100, 60); borders rgb(122, 199, 79) and rgb(214, 69, 65) |
+| LGR-02 AC3 LIGHT, DARKNESS | `ClickerGame.test.js:2314`, `:2322` | `uiRedesign.spec.js:907`, `:1844` | both hidden and empty; line centred on y 596 |
+| LGR-02 AC4 dies, timeout, complete | `ClickerGame.test.js:2330`, `:2344`, `:2354` | `LGR:161`, `LGR:177`, `LGR:188` | both hidden (and empty on death) |
+| LGR-02 AC5 with adds | none (layout, not measurable in jsdom) | `E/minibossAddsTarget.spec.js:401` to `:406` | weak left >= 535, resist right < 907, clear of the second add |
+| LGR-02 AC6 wheel rule | `U/adapters/phaser/views/elementWheel.test.js:32` | `LGR:201` | the spec sentence |
+| LGR-03 AC1 click takes 1, deals 0 | `skillCombat.test.js:1572`, `ClickerGame.test.js:6274` | `LGR:209`, `E/teamClickDamage.spec.js:285`, `E/monsterAffixes.spec.js:38` | 3/3 -> 2/3, health 100 |
+| LGR-03 AC2 ally, skill, tick | `skillCombat.test.js:1550`, `:1563`, `:1583` | `LGR:209`, `LGR:250`, `LGR:262`, `monsterAffixes.spec.js:164` | 0 and charges unchanged |
+| LGR-03 AC3 Lyra with 2 or more | `ClickerGame.test.js:6285` | `LGR:224` | two 0, 2/3 |
+| LGR-03 AC4 the breaking click | `U/domain/combat/monsterAffix.test.js:75`, `ClickerGame.test.js:6296` | `LGR:235` | `volta em 6 s`, health 96 |
+| LGR-03 AC5 auto click | `ClickerGame.test.js:6313` | `LGR:273` | 3/3 -> 2/3 |
+| LGR-03 AC6 click on an add | `skillCombat.test.js:1593` | `monsterAffixes.spec.js:191` | charges stay 3 |
+| LGR-04 AC1 health of the table | `BT/domain/ChapterTest.kt:98`, `:106`, `:116`, `:402`, `BT/adapter/web/ProgressControllerIT.kt` | `E/earlyGameRebalance.spec.js` (chapter 1 payload) | the table values |
+| LGR-04 AC2 adds | `ChapterTest.kt:529`, `:549` | none (seeded data, the browser suite fakes the backend) | 3 x phase health, buffs 30 and 50 |
+| LGR-04 AC3 Carapaça 940 | `ChapterTest.kt:671` | none (seeded data) | 940 |
+| LGR-05 AC4 migration | `BT/adapter/repository/LateGameRebalanceMigrationIT.kt:105` to `:175`, `:215` | none (database) | the table values |
+| LGR-05 AC5 tuned rows stay | `LateGameRebalanceMigrationIT.kt:185` | none (database) | 999, 777, 77, 7777, 5 kept |
+| LGR-05 AC6 second run | `LateGameRebalanceMigrationIT.kt:205` | none (database) | equal snapshots |
+| LGR-05 AC7 previous backend | `BT/adapter/repository/PreviousBackendCompatibilityIT.kt:109`, `:244` | none (database) | it starts and reads chapters 1 to 15 |
+| LGR-06 AC1 no switch | `ClickerGame.test.js:294` | `LGR:293` (3 states) | no `.farm-toggle`, no `Farmar chefe` |
+| LGR-06 AC2 campaign moves on | `ClickerGame.test.js:2026` | `LGR:303` | `CHAPTER_BOSS`, no `/farm/outcome` |
+| LGR-06 AC3 auto click position | `ClickerGame.test.js:4537` (button) | `LGR:315`, `uiRedesign.spec.js:1122`, `:1436` | centre x 887, window right edge x 903 |
+| LGR-07 AC4 button right of the title | `U/adapters/phaser/views/farmView.test.js:305` | `LGR:406`, `LGR:430` (look, hover, pressed) | `Voltar à campanha`; brightness 1.15 and 0.9 |
+| LGR-07 AC5 click leaves the farm | `U/adapters/phaser/HeroUi.test.js:711`, `ClickerGame.test.js:2741` | `LGR:336`, `LGR:356`, `LGR:378` | Mapa closed, `farmBoss` null, 1000/1000, no outcome; a pending respawn is cancelled |
+| LGR-07 AC6 no button without a farm | `HeroUi.test.js:725`, `farmView.test.js:320` | `LGR:396` | count 0 |
+
+**Success criteria greps**: `sim/balance.mjs check` prints `= tabela nova: true`. `git grep -n "farm-toggle\|farmBySwitch\|Farmar chefe" game/src game/public game/e2e game/ui-review` prints four lines, all assertions that the switch is absent (`lateGameRebalance.spec.js` twice, `ClickerGame.test.js`, `lateGameRebalance.shots.js`).
+
+**CI**: run 51424104060 of `eff4360f` (`ci/late-game-rebalance`), every job green. Backend 1508/1508 (JaCoCo lines 98.61 %, branches 93.91 %); game unit 2912/2912 (lines 98.75 %, branches 94.87 %); e2e 979/979 in 12 shards, no retry and no flaky test in the shard logs (lines 93.79 %, branches 77.82 %); deploy and scripts 306/306 (lines 98.47 %, branches 96.79 %); `mutants` skipped (off).
+
+**Gaps**: none. Two limits of the table: LGR-02 AC5 is a layout rule with no unit test (jsdom does not measure), and LGR-04 AC 2 to 3 and LGR-05 have no browser test because the browser suite fakes the backend.
+
+**Local flake**: `E/hitEffects.spec.js` `an add recoils from 480 and the main art stays at 670` failed once with 3 workers (no frame sampled the recoil) and passed twice alone with `--workers=1`. It passed in CI.
 
 ---
 
