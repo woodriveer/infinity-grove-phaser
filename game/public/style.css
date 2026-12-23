@@ -639,11 +639,6 @@ button:disabled {
     height: 160px;
 }
 
-.hud-farm {
-    width: 80px;
-    height: 112px;
-}
-
 .hud-auto-click {
     width: 80px;
     height: 112px;
@@ -978,19 +973,7 @@ button:disabled {
     left: 18px;
 }
 
-/* The two round buttons of the bar share the look: a dark wood disc with a bronze ring, the label under it (spec ui-redesign D1) */
-.farm-toggle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink-900);
-    cursor: pointer;
-}
-
-.farm-toggle input,
+/* The round button of the bar: a dark wood disc with a bronze ring (spec ui-redesign D1) */
 .auto-click-button {
     appearance: none;
     position: relative;
@@ -1004,18 +987,6 @@ button:disabled {
     border: 3px solid var(--bronze-500);
     box-shadow: var(--frame-shadow);
     cursor: pointer;
-}
-
-.farm-toggle input {
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0b45a' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z'/%3E%3Ccircle cx='15' cy='12' r='1'/%3E%3Ccircle cx='9' cy='12' r='1'/%3E%3C/svg%3E") center / 30px 30px no-repeat,
-        var(--frame-bg);
-    background-color: var(--wood-800);
-}
-
-.farm-toggle input:checked {
-    border-color: var(--ember-500);
-    box-shadow: 0 0 12px 2px rgb(232 116 42 / 0.75), var(--frame-shadow);
 }
 
 /* The auto click: the button, its key and its interval in a column; the window floats above the button */
@@ -1075,10 +1046,10 @@ button:disabled {
     white-space: pre;
 }
 
-/* The window: parchment above the button, 4 px inside the right edge of the box (left of the hero rail), a tail pointing at the button */
+/* The window: parchment above the button, 24 px inside the right edge of the box (left of the hero rail), a tail pointing at the button */
 .auto-click-popover {
     position: absolute;
-    right: 4px;
+    right: 24px;
     bottom: calc(100% + 10px);
     z-index: 5;
     display: flex;
@@ -1100,7 +1071,7 @@ button:disabled {
 .auto-click-popover::after {
     content: '';
     position: absolute;
-    right: 28px;
+    right: 8px;
     bottom: -11px;
     width: 16px;
     height: 16px;

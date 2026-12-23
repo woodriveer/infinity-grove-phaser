@@ -1,7 +1,7 @@
 import { Scene } from 'phaser';
 import { claimGift as claimEventGift } from '../../application/gifts/giftClaim';
 import { BossCountdown } from '../../domain/campaign/bossCountdown';
-import { MINIBOSS, farmEncounterOf } from '../../domain/campaign/campaign';
+import { farmEncounterOf } from '../../domain/campaign/campaign';
 import { AutoClicker, autoClickUnlocked } from '../../domain/combat/autoClick';
 import { resetReward } from '../../domain/campaign/accountReset';
 import { resetLegacyText } from '../../domain/campaign/resetLegacy';
@@ -135,12 +135,10 @@ const ENEMY_STATS_HTML = '<div class="hud-box hud-enemy"><div class="target-chip
 const AFFIX_HTML = '<div class="hud-box hud-affix"><div class="affix-chip" data-testid="affix-chip"></div></div>';
 const EFFECTS_HTML = '<div class="hud-box hud-effects"><div class="effect-tags"></div></div>';
 const STAGE_MESSAGE_HTML = '<div class="hud-box hud-message"><div class="stage-message"></div></div>';
-//  The round farm button at the right end of the bar, right of the auto click button
-const FARM_TOGGLE = { x: 951, y: 686 };
 const PAUSE_MENU = { x: 512, y: 384 };
 //  The auto click (spec ui-redesign D1, UIR-19): a round button at the right end of the battle bar with its key A and its interval under it, and the
 //  window it opens above it with the switch, the interval, the crystals, the upgrade and the account reset. The box keeps Phaser's placement fixed.
-const AUTO_CLICK_HUD = { x: 867, y: 686 };
+const AUTO_CLICK_HUD = { x: 887, y: 686 };
 const AUTO_CLICK_HUD_HTML = '<div class="hud-box hud-auto-click"><div class="auto-click" data-testid="auto-click">'
     + '<div class="auto-click-popover" id="auto-click-popover" role="dialog" aria-label="Auto clique" data-testid="auto-click-popover" hidden></div>'
     + '<button type="button" class="auto-click-button" data-testid="auto-click-button" data-on="false" aria-label="Auto clique" aria-haspopup="dialog"'
@@ -149,7 +147,6 @@ const AUTO_CLICK_HUD_HTML = '<div class="hud-box hud-auto-click"><div class="aut
     + '</div></div>';
 //  The confirmation of the account reset (spec account-reset) covers the screen like the pause menu
 const RESET_DIALOG_HTML = '<div class="reset-dialog" data-testid="reset-dialog" hidden><div class="reset-card"></div></div>';
-const FARM_TOGGLE_HTML = '<div class="hud-box hud-farm"><label class="farm-toggle"><input type="checkbox"> Farmar chefe</label></div>';
 const PAUSE_MENU_HTML = '<div class="pause-menu" hidden><div class="pause-card">'
     + '<div class="pause-title">Pausado</div>'
     + '<div class="pause-options">'
@@ -194,8 +191,6 @@ export class ClickerGame extends Scene
         this.loadingCampaign = false;
         this.paused = false;
         this.farmBoss = null;
-        //  True while the farm fight comes from the Farmar chefe switch, not from Rever chefes: turning the switch off ends it
-        this.farmBySwitch = false;
         this.heroes = services.createHeroCollection();
         this.equipment = services.createEquipmentCollection();
         this.gifts = services.gifts;
@@ -309,10 +304,9 @@ export class ClickerGame extends Scene
         return element.node.querySelector(selector);
     }
 
-    //  The farm toggle and the pause menu are clickable HTML; Esc opens the menu during a fight
+    //  The pause menu is clickable HTML; Esc opens it during a fight
     createControls ()
     {
-        this.farmToggle = this.createHtml(FARM_TOGGLE, FARM_TOGGLE_HTML, '.farm-toggle input', true);
         this.createAutoClickHud();
         this.createResetDialog();
         //  Above the hero buttons and the skill bar, which are added after it
@@ -1553,7 +1547,7 @@ export class ClickerGame extends Scene
         this.monsterParts.forEach((part) => part.setAlpha(0));
 
         //  A farmed boss that survives its time limit just comes back; nothing is reported and the campaign does not move
-        this.showAfterDelay(this.farmBoss ? this.nextFarmEncounter() : this.session.fail());
+        this.showAfterDelay(this.farmBoss ? this.farmEncounterFor(this.farmBoss) : this.session.fail());
     }
 
     //  Shows `next` after the respawn delay unless a realignment replaced the position in the meantime
@@ -1869,24 +1863,12 @@ export class ClickerGame extends Scene
             return this.winFarm();
         }
 
-        const won = this.session.encounter();
-
         this.hideCountdown();
 
         const next = this.session.clear();
 
         //  The report goes at once, not on the next tick: the talent points, the card and the piece it pays show up as the encounter is won
         this.session.flush();
-
-        //  With the Farmar chefe switch on, a won miniboss is now beaten and comes back as a farm fight, so every later win pays its drops
-        //  too. The chapter boss moves on: its farm opens from Rever chefes once the chapter is completed.
-        if (this.farmToggle.checked && won?.kind === MINIBOSS)
-        {
-            this.farmBoss = { kind: MINIBOSS, stage: won.stage };
-            this.farmBySwitch = true;
-
-            return this.session.farmEncounter(this.farmBoss);
-        }
 
         return next;
     }
@@ -1921,7 +1903,6 @@ export class ClickerGame extends Scene
         }
 
         this.farmBoss = boss;
-        this.farmBySwitch = false;
         this.generation += 1;
         this.hideCountdown();
         this.tweens.killTweensOf(this.monsterParts);
@@ -1935,20 +1916,6 @@ export class ClickerGame extends Scene
 
         this.hideCountdown();
         this.reportFarmWin(boss);
-
-        return this.nextFarmEncounter();
-    }
-
-    //  The same boss again, or the campaign position once the Farmar chefe switch that started this farm was turned off
-    nextFarmEncounter ()
-    {
-        if (this.farmBySwitch && !this.farmToggle.checked)
-        {
-            this.farmBoss = null;
-            this.farmBySwitch = false;
-
-            return this.session.encounter();
-        }
 
         return this.farmEncounterFor(this.farmBoss);
     }
@@ -2002,7 +1969,6 @@ export class ClickerGame extends Scene
     leaveFarm ()
     {
         this.farmBoss = null;
-        this.farmBySwitch = false;
         this.generation += 1;
         this.hideCountdown();
         this.tweens.killTweensOf(this.monsterParts);

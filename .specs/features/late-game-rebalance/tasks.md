@@ -368,7 +368,7 @@ Re-pin:
 
 ---
 
-#### T6: Remove the Farmar chefe switch [ ]
+#### T6: Remove the Farmar chefe switch [x]
 
 **Owner**: game-dev
 **Goal**: The battle bar has no farm switch and the auto click button takes the middle of the free space (LGR-06).
@@ -405,7 +405,7 @@ Re-pin:
 **Gate**: `cd game && npm test && npm run build`
 **Done when**:
 
-- [ ] `git grep -n "farm-toggle\|farmToggle\|farmBySwitch\|FARM_TOGGLE\|Farmar chefe" game/src game/public` prints only the new `shows no farm switch` case.
+- [x] `git grep -n "farm-toggle\|farmToggle\|farmBySwitch\|FARM_TOGGLE\|Farmar chefe" game/src game/public` prints only the new `shows no farm switch` case.
 
 **Commit**: `feat(game): remove the farm switch from the battle bar`
 

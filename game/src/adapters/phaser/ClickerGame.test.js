@@ -291,11 +291,10 @@ const createScene = async ({ wallet, start = progress(), heroes = heroesResponse
 };
 
 describe('ClickerGame scene', () => {
-    it('places the round farm button at 951, 686', async () => {
+    it('shows no farm switch', async () => {
         const ctx = await createScene();
-        const element = ctx.doms.find((dom) => dom.node.querySelector('.farm-toggle'));
 
-        expect([ element.x, element.y ]).toEqual([ 951, 686 ]);
+        expect(ctx.doms.filter((dom) => dom.node.querySelector('.farm-toggle'))).toEqual([]);
     });
 
     it('shows the leader hero and one monster, and no coins yet', async () => {
@@ -1971,12 +1970,6 @@ describe('ClickerGame pause and leave fight', () => {
         expect(ctx.control('.pause-confirm-no').textContent).toBe('Não, ficar');
     });
 
-    it('the farm switch label reads Farmar chefe', async () => {
-        const ctx = await createScene({ start: bossStart() });
-
-        expect(ctx.control('.farm-toggle').textContent.trim()).toBe('Farmar chefe');
-    });
-
     it('does not pause when there is no monster to fight', async () => {
         const ctx = await createScene({ start: new Error('down') });
 
@@ -2030,7 +2023,7 @@ describe('ClickerGame pause and leave fight', () => {
         expect(ctx.control('.pause-continue').hidden).toBe(false);
     });
 
-    it('moves on after a boss kill when farming is off', async () => {
+    it('moves on after a miniboss win and starts no farm', async () => {
         const ctx = await createScene({ start: bossStart() });
 
         killAll(ctx);
@@ -2039,68 +2032,9 @@ describe('ClickerGame pause and leave fight', () => {
         expect(label(ctx)).toBe('Estágio 2/10  Fase 1/5');
     });
 
-    it('reports the miniboss win when farming is on and brings it back as a farm fight', async () => {
+    it('goes back to phase 5 and then to the boss again when the boss times out', async () => {
         const ctx = await createScene({ start: bossStart() });
 
-        ctx.control('.farm-toggle input').checked = true;
-        killAll(ctx);
-        advance(ctx);
-        await ctx.scene.session.flush();
-
-        expect(campaignGateway.report).toHaveBeenCalledWith({ chapter: 1, stage: 1, encounter: 'MINIBOSS', phase: 1 }, 'CLEARED');
-        expect(ctx.scene.farmBoss).toEqual({ kind: 'MINIBOSS', stage: 1 });
-        expect(label(ctx)).toBe('Rever chefe: Miniboss 1');
-        expect(ctx.hud('.boss-timer').textContent).toBe('Tempo: 30s');
-        expect(ctx.scene.monster.health).toBe(ctx.scene.monster.maxHealth);
-    });
-
-    it('reports every later win of the switched farm as a farm win, so each one can drop', async () => {
-        const ctx = await createScene({ start: bossStart() });
-        farmGateway.win.mockResolvedValue({ drop: { heroId: 'kael', heroName: 'Hero kael', stars: 0 }, chapterBossWinsLeft: 10 });
-
-        ctx.control('.farm-toggle input').checked = true;
-        killAll(ctx);
-        advance(ctx);
-        killAll(ctx);
-        await flush();
-        advance(ctx);
-
-        expect(farmGateway.win).toHaveBeenCalledTimes(1);
-        expect(farmGateway.win).toHaveBeenCalledWith({ kind: 'MINIBOSS', stage: 1 });
-        expect(ctx.control('[data-testid="card-notice"]').hidden).toBe(false);
-        expect(label(ctx)).toBe('Rever chefe: Miniboss 1');
-    });
-
-    it('goes back to the campaign after the next win once the switch is turned off', async () => {
-        const ctx = await createScene({ start: bossStart() });
-        farmGateway.win.mockResolvedValue({ drop: null, chapterBossWinsLeft: 10 });
-
-        ctx.control('.farm-toggle input').checked = true;
-        killAll(ctx);
-        advance(ctx);
-        ctx.control('.farm-toggle input').checked = false;
-        killAll(ctx);
-        advance(ctx);
-
-        expect(farmGateway.win).toHaveBeenCalledTimes(1);
-        expect(ctx.scene.farmBoss).toBeNull();
-        expect(label(ctx)).toBe('Estágio 2/10  Fase 1/5');
-    });
-
-    it('still moves on after a phase monster when farming is on', async () => {
-        const ctx = await createScene();
-
-        ctx.control('.farm-toggle input').checked = true;
-        killAll(ctx);
-        advance(ctx);
-
-        expect(label(ctx)).toBe('Estágio 1/10  Fase 2/5');
-    });
-
-    it('goes back to phase 5 and then to the boss again when the farmed boss times out', async () => {
-        const ctx = await createScene({ start: bossStart() });
-
-        ctx.control('.farm-toggle input').checked = true;
         ctx.scene.update(0, 30000);
         ctx.timers.at(-1).callback();
         expect(label(ctx)).toBe('Estágio 1/10  Fase 5/5');
@@ -2444,7 +2378,7 @@ describe('ClickerGame elements', () => {
     it('keeps the attributes on a farmed boss that respawns', async () => {
         const ctx = await createScene({ start: { ...withStats(stats('NATURE'), stats('LIGHT', 4, 6)), encounter: 'MINIBOSS' } });
 
-        ctx.control('.farm-toggle input').checked = true;
+        ctx.scene.startFarm({ kind: 'MINIBOSS', stage: 1 });
         killAll(ctx);
         fade(ctx).onComplete();
         ctx.timers.at(-1).callback();
@@ -4565,10 +4499,10 @@ describe('ClickerGame auto click', () => {
     };
     afterEach(() => attached?.remove());
 
-    it('places the round auto click button at 867, 686 with the key A and the interval under it', async () => {
+    it('places the round auto click button at 887, 686 with the key A and the interval under it', async () => {
         const ctx = await createScene({ start: atChapter(2) });
 
-        expect([ autoClickElement(ctx).x, autoClickElement(ctx).y ]).toEqual([ 867, 686 ]);
+        expect([ autoClickElement(ctx).x, autoClickElement(ctx).y ]).toEqual([ 887, 686 ]);
         expect(ctx.hud('[data-testid="auto-click-key"]').textContent).toBe('A');
         expect(ctx.hud('[data-testid="auto-click-rate"]').textContent).toBe('500 ms');
     });
