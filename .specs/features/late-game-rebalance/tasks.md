@@ -686,7 +686,7 @@ Re-pin:
 
 ### Phase 5: Release
 
-#### T13: Merge, deploy and report [ ]
+#### T13: Merge, deploy and report [x]
 
 **Owner**: gitops
 **Goal**: The feature is live and its report is written.
@@ -709,6 +709,8 @@ Re-pin:
 **Gate**: `node scripts/ci-wait.mjs <release commit>`
 **Done when**:
 
-- [ ] `report.html` is committed and its path was given to the owner; the deploy is live or reported as pending.
+- [x] `report.html` is committed and its path was given to the owner; the deploy is live or reported as pending.
+
+Step 4 note: `GET /progress` at chapter 1 was not checked (no signed-in test account at chapter 1 and none was created); production showed the chapter 1 stage 1 miniboss with 120 health (3 x 40) in a Mapa replay.
 
 **Commit**: `docs(release): late-game-rebalance`
